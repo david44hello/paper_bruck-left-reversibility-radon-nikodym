@@ -1,0 +1,40 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "BruckLeftReversible",
+  "definition_names": [],
+  "theorem_names": [
+    "BruckLeftReversible.sec1_comm_left_reversible",
+    "BruckLeftReversible.sec1_left_amenable_left_reversible",
+    "BruckLeftReversible.sec1_group_left_reversible",
+    "BruckLeftReversible.lemma_2_2_1",
+    "BruckLeftReversible.lemma_2_2_2",
+    "BruckLeftReversible.lemma_2_2_3",
+    "BruckLeftReversible.lemma_2_1_1",
+    "BruckLeftReversible.lemma_2_1_2_weak",
+    "BruckLeftReversible.lemma_2_1_3",
+    "BruckLeftReversible.thm_1_2_isometries",
+    "BruckLeftReversible.thm_1_3_reduction",
+    "BruckLeftReversible.sec8_retract_domain",
+    "BruckLeftReversible.sec8_retraction",
+    "BruckLeftReversible.thm_1_4_1",
+    "BruckLeftReversible.thm_1_5_1",
+    "BruckLeftReversible.thm_1_5_2_shift",
+    "BruckLeftReversible.thm_1_5_2_not_weakly_compact",
+    "BruckLeftReversible.thm_1_5_3_pointwise",
+    "BruckLeftReversible.thm_1_5_4",
+    "BruckLeftReversible.prop_3_1",
+    "BruckLeftReversible.lemma_3_2_1",
+    "BruckLeftReversible.lemma_3_2_2",
+    "BruckLeftReversible.lemma_3_2_3",
+    "BruckLeftReversible.lemma_4_1",
+    "BruckLeftReversible.prop_4_2",
+    "BruckLeftReversible.prop_4_3",
+    "BruckLeftReversible.prop_5_1"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
