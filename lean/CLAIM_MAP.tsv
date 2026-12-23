@@ -1,0 +1,54 @@
+paper_claim	paper_section	lean_declaration	scope_class	scope_notes	comparator
+Theorem 1.1 (1), (2), (3), common fixed points of left reversible semigroups	Section 1.1	BruckLeftReversible.thm_1_1	PROVED	Real and complex Banach spaces. One retraction P serves all closed convex invariant sets M. The Radon-Nikodym property of the closed real span is asked for probability spaces in the lowest universe only, which is the weakest form of the hypothesis.	yes
+Theorem 1.1, the example in its statement: bounded closed convex subsets of reflexive spaces	Section 1.1	BruckLeftReversible.thm_1_1_reflexive	PROVED	Weak compactness of C and all three parts. The space may be nonseparable.	yes
+Section 1.1, conditions (b), (c), (d) are equivalent and (a) implies them	Section 1.1	BruckLeftReversible.sec1_conditions	PROVED	For the closed real span of a nonempty weakly compact convex set. The theorem of Davis and Phelps, (b) if and only if (c), is proved here and not assumed.	yes
+Theorem 1.2, groups of nonexpansive maps	Section 1.1	BruckLeftReversible.thm_1_2	PROVED	All parts: the fixed point, the retraction, the case that the identity acts as the identity map, and the general case.	yes
+Theorem 1.3, directed families of retracts	Section 1.3	BruckLeftReversible.thm_1_3	PROVED	The family is indexed by a nonempty type, with a chosen retraction for each member.	yes
+Theorem 1.4 (1), an example without a retraction with P R_1 = P R_2	Section 1.3	BruckLeftReversible.thm_1_4_1	PROVED	It excludes every map P of C into the fixed-point set that fixes this set, nonexpansive or not. It also says that the right-zero semigroup has no right invariant mean.	yes
+Theorem 1.4 (2), a retraction with Q T_s = T_s Q = Q from a right invariant mean	Section 1.3	BruckLeftReversible.thm_1_4_2	PROVED		yes
+Theorem 1.4 (2), amenable groups and commutative semigroups have a right invariant mean	Section 1.3	BruckLeftReversible.thm_1_4_2_examples	PROVED	An amenable group is a group with a left invariant mean. For commutative semigroups this is a classical fact, proved here. For two-sided amenable semigroups the right invariant mean is part of the definition.	yes
+Theorem 1.5 (1), without left reversibility	Section 1.3	BruckLeftReversible.thm_1_5_1	PROVED	Every free semigroup and every free monoid on at least two generators, of any cardinality. Affine means the restriction of an affine map of the real line.	yes
+Theorem 1.5 (2), without weak compactness	Section 1.3	BruckLeftReversible.thm_1_5_2	PROVED	The Radon-Nikodym property is proved for l^1(N) and for the closed real span of C.	yes
+Theorem 1.5 (3), without the Radon-Nikodym property: Alspach's map	Section 1.3	BruckLeftReversible.thm_1_5_3	PROVED	The theorem also says that the closed real span of C does not have the Radon-Nikodym property.	yes
+Theorem 1.5 (4), topological left reversibility is not enough	Section 1.3	BruckLeftReversible.thm_1_5_4	PROVED	The two rotations are the matrices (C.14), with entries 0, 1, 3/5 and 4/5 up to sign.	yes
+Corollary 1.6, fixed points in closed convex subsets for four classes of spaces	Section 1.3	BruckLeftReversible.cor_1_6	PROVED	A copy of c_0 is taken over the scalars of the space. An action on C and an action on a closed convex subset only are both covered.	yes
+Theorem 7.3, a Lipschitz curve that is differentiable almost nowhere	Section 7	BruckLeftReversible.thm_7_3	PROVED	In every real or complex normed space. Completeness is not needed.	yes
+Abstract, the equivalent form of the fixed-point theorem in any Banach space	Abstract; Section 7	BruckLeftReversible.thm_7_3_abstract	PROVED	For every nonempty weakly compact convex set, not only for a minimal one. Together with prop_B_1 (1) it gives the fixed points of Theorem 1.1 back.	yes
+Section 7, last remark: a curve that is differentiable at no point of [0,1)	Section 7	BruckLeftReversible.sec7_nowhere	PROVED	For every nonempty weakly compact convex set, not only for a minimal one.	yes
+Proposition B.1 (1) and (2), conditions (c) and (d)	Appendix B	BruckLeftReversible.prop_B_1	PROVED	For nonempty bounded closed convex sets, as printed. The set need not be weakly compact.	yes
+Section 1, commutative semigroups are left reversible	Section 1	BruckLeftReversible.sec1_comm_left_reversible	PROVED		no
+Section 1, left amenable semigroups are left reversible	Section 1	BruckLeftReversible.sec1_left_amenable_left_reversible	PROVED		no
+Section 1 and proof of Theorem 1.2, groups are left reversible	Sections 1 and 9	BruckLeftReversible.sec1_group_left_reversible	PROVED		no
+Lemma 2.1 (1), real parts give the real dual	Section 2	BruckLeftReversible.lemma_2_1_1	PROVED		no
+Lemma 2.1 (2), the weak topologies over C and R agree	Section 2	BruckLeftReversible.lemma_2_1_2_weak	PROVED	The other properties named in Lemma 2.1 (2) are used in the proofs but have no statement of their own.	no
+Lemma 2.1 (3), complex and real slices	Section 2	BruckLeftReversible.lemma_2_1_3	PROVED		no
+Lemma 2.2 (1), adjoining an identity	Section 2	BruckLeftReversible.lemma_2_2_1	PROVED		no
+Lemma 2.2 (2), tails	Section 2	BruckLeftReversible.lemma_2_2_2	PROVED		no
+Lemma 2.2 (3), transport of tails	Section 2	BruckLeftReversible.lemma_2_2_3	PROVED		no
+Proposition 3.1, the asymptotic radius is always one	Section 3	BruckLeftReversible.prop_3_1	PROVED	For a minimal invariant set of Chebyshev radius 1, as in the paper. The same holds for the next seven rows, except Lemma 3.2 (2).	no
+Lemma 3.2 (1), upper bound on tails	Section 3	BruckLeftReversible.lemma_3_2_1	PROVED		no
+Lemma 3.2 (2), the barycenter detector	Section 3	BruckLeftReversible.lemma_3_2_2	PROVED	It holds for every point and every finite set with the net property.	no
+Lemma 3.2 (3), far outputs	Section 3	BruckLeftReversible.lemma_3_2_3	PROVED		no
+Lemma 4.1, properties of the operator F	Section 4	BruckLeftReversible.lemma_4_1	PROVED		no
+Proposition 4.2, a family fixed by F	Section 4	BruckLeftReversible.prop_4_2	PROVED		no
+Proposition 4.3, choosing far outputs one by one	Section 4	BruckLeftReversible.prop_4_3	PROVED		no
+Proposition 5.1, an ultrafilter of lifted values	Section 5	BruckLeftReversible.prop_5_1	PROVED		no
+Theorem 6.1, the switching tree	Section 6; Appendix D	BruckLeftReversible.exists_switchTree_of_minimal	PROVED	The tree with its four properties is the structure SwitchTree. Weights may be zero there.	no
+Section 7, from the tree to the curve	Section 7	BruckLeftReversible.exists_curve_of_switchTree	PROVED		no
+Section 8, retractions from fixed points in invariant subsets	Section 8; Appendix C	BruckLeftReversible.sec8_retraction	PROVED	A step of the proof: the fixed points in the invariant subsets are a hypothesis of this statement. Theorem 1.1 (1) supplies them, and thm_1_1 has no such hypothesis.	no
+Section 8, actions on a retract	Section 8	BruckLeftReversible.sec8_retract_domain	PROVED		no
+Theorem 1.2, the isometry clauses	Section 9	BruckLeftReversible.thm_1_2_isometries	PROVED	For any action of a group by nonexpansive maps, without a condition on the set.	no
+Theorem 1.3, the semigroup generated by the retractions	Section 9	BruckLeftReversible.thm_1_3_reduction	PROVED		no
+Theorem 1.5 (2), the simplex and the shift	Section 9	BruckLeftReversible.thm_1_5_2_shift	PROVED		no
+Theorem 1.5 (2), the simplex is not weakly compact	Section 9	BruckLeftReversible.thm_1_5_2_not_weakly_compact	PROVED		no
+Theorem 1.5 (3), pointwise identities behind Alspach's map	Appendix C	BruckLeftReversible.thm_1_5_3_pointwise	PROVED		no
+Remark 1.7, one nonexpansive map	Section 1.3	BruckLeftReversible.single_map_fix	PROVED	The case of the semigroup of natural numbers, stated under condition (d).	no
+Appendix A.1, separable dual spaces have the Radon-Nikodym property	Appendix A	BruckLeftReversible.hasRNP_of_separable_dual	PROVED	For real spaces. The complex case is reduced to it in the proof of Corollary 1.6.	no
+Appendix A.2, spaces with an unconditional basis and without a copy of c_0 are separable dual spaces	Appendix A	BruckLeftReversible.exists_equiv_dual_of_unconditional	PROVED		no
+Davis-Phelps theorem, dentable spaces have the Radon-Nikodym property	Appendix B	BruckLeftReversible.hasRNP_of_isDentable	PROVED	The paper cites it. It is proved here.	no
+Davis-Phelps theorem, spaces with the Radon-Nikodym property are dentable	Appendix B	BruckLeftReversible.HasRNP.isDentable	PROVED	The paper cites it. It is proved here.	no
+Section 1, the monoid of positive braids on three strands	Section 1		NOT FORMALIZED	An example in the text. Not formalized.	no
+Remark 1.7, commuting families and elementary amenable groups	Section 1.3		NOT FORMALIZED	Special cases of Theorem 1.1 and Theorem 1.2: commutative semigroups are left reversible (sec1_comm_left_reversible). No separate statement.	no
+Appendices B.1 to B.3, second proofs of Theorem 1.1 (1) from (a), (b) and (c)	Appendix B		NOT FORMALIZED	The paper does not need them. Not formalized.	no
+Appendix C.8, an action of the free group in a Hilbert space	Appendix C		NOT FORMALIZED	An example in the text. Not formalized.	no
+Section 10, examples, a conjecture and open questions	Section 10		NOT FORMALIZED	Not formalized.	no
