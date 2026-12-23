@@ -1,0 +1,30 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "BruckLeftReversible.thm_1_1",
+    "BruckLeftReversible.thm_1_1_reflexive",
+    "BruckLeftReversible.sec1_conditions",
+    "BruckLeftReversible.thm_1_2",
+    "BruckLeftReversible.thm_1_3",
+    "BruckLeftReversible.thm_1_4_2",
+    "BruckLeftReversible.thm_7_3",
+    "BruckLeftReversible.thm_7_3_abstract",
+    "BruckLeftReversible.sec7_nowhere",
+    "BruckLeftReversible.prop_B_1",
+    "BruckLeftReversible.thm_1_4_1",
+    "BruckLeftReversible.thm_1_4_2_examples",
+    "BruckLeftReversible.thm_1_5_1",
+    "BruckLeftReversible.thm_1_5_2",
+    "BruckLeftReversible.thm_1_5_3",
+    "BruckLeftReversible.thm_1_5_4",
+    "BruckLeftReversible.cor_1_6"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
