@@ -1,27 +1,41 @@
-# Bruck's (1974) Left-Reversibility Problem Solved on Reflexive and Radon–Nikodým Spaces
+# Bruck's (1974) Common Fixed Point Problem Solved in Reflexive Banach Spaces
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Release:** `v1` (December 17, 2026)
+**Release:** `v2` (December 23, 2026). Version 1 (`v1`, December 17, 2026) had the title *Bruck's (1974) Left-Reversibility Problem Solved on Reflexive and Radon–Nikodým Spaces*.
 
-This repository contains the frozen manuscript (`v1`), public LaTeX source, and Lean 4 formalization companion (`lean/` and `comparator/`) for *Bruck's (1974) Left-Reversibility Problem Solved on Reflexive and Radon–Nikodým Spaces*.
+This repository contains the manuscript (PDF and LaTeX source) and a partial Lean 4 formalization (`lean/` and `comparator/`).
 
 ## Summary
 
-We solve Bruck's 1974 left-reversibility problem on every reflexive Banach space, on every weakly compact convex subset of a Banach space with the Radon–Nikodým property, and on any weakly compact convex domain `C` in which every Lipschitz curve `γ : [0, 1] -> C` is norm-differentiable on a set of positive Lebesgue measure. For any nonempty algebraically left reversible semigroup `S` acting on `C` (or on a nonexpansive retract `D ⊆ C`) by arbitrary nonlinear, weakly discontinuous nonexpansive maps, the common fixed-point set `Fix(S)` is nonempty and admits an invariant-subset-preserving nonexpansive retraction — covering every group, including nonamenable groups such as `F_2`. The proof isolates an explicit `1`-Lipschitz almost-everywhere nondifferentiable curve obstruction and gives sharp counterexamples separating algebraic from topological left reversibility in `SO(3)`.
+In 1974 Bruck asked whether his common fixed point theorem for commuting nonexpansive maps extends to left reversible semigroups, in which any two right ideals intersect. We prove that it does on every weakly compact convex set `C` whose closed span has the Radon–Nikodým property, in particular in any reflexive space. So every group, amenable or not, that acts on `C` by nonexpansive maps has a common fixed point. The maps need not be affine or weakly continuous. Some nonexpansive retraction onto the common fixed points maps every closed convex invariant subset of `C` into itself.
 
 ## Repository Contents
 
 | Path | Description |
 | --- | --- |
-| `paper/bruck_left_reversibility_v1.pdf` | Frozen `v1` manuscript PDF (25 pages) |
-| `paper/bruck_left_reversibility_v1.tex` | Public LaTeX source for `v1` |
-| `lean/` | Pure-Mathlib Lean 4 (`v4.35.0`) formalization (`BruckLeftReversible`, `27` unconditional `PROVED` declarations across `18` `.lean` files, `0` custom axioms) |
-| `comparator/` | Sandboxed `lake comparator` challenge file (`Challenge.lean`), configuration (`comparator.json`), and verification guide (`nanoda 0.4.32`) |
-| `SHA256SUMS` | SHA-256 checksums for the manuscript, source, repository metadata, and frozen statement digest |
+| `paper/bruck_left_reversibility_v2.pdf` | Manuscript, version 2 (35 pages) |
+| `paper/bruck_left_reversibility_v2.tex` | LaTeX source of version 2, with the two figures as PDF files |
+| `lean/` | Lean 4 formalization of 27 statements, unchanged since version 1 |
+| `comparator/` | Files and guide for the check with `lake comparator` |
+| `SHA256SUMS` | SHA-256 checksums |
 
-## Lean 4 Verification Scope
+## Lean 4 Verification
 
-- **Scope (`27` unconditional `PROVED` declarations, `0` conditional `PROVED GIVEN`, `0` custom axioms; Theorem 1.1 and results deduced from it kept in paper):** Key steps of the proofs are verified in Lean 4 (`v4.35.0`, Mathlib `v4.35.0`) and checked with `lake comparator` using `nanoda 0.4.32`, including the algebra of left reversibility and restriction of scalars of Lemma 2.1 for duals, weak topologies, and slices; Propositions 3.1, 4.2, 4.3, and 5.1 and Lemmas 3.2 and 4.1 in a minimal invariant set of Chebyshev radius one; the Section 8 passage from common fixed points to an invariant-subset-preserving nonexpansive retraction; the isometry clauses of Theorem 1.2 and reductions in Theorems 1.1(3) and 1.3; Theorem 1.4(1); Theorem 1.5(1), (4), the simplex example of Theorem 1.5(2), and the pointwise identities behind Alspach's map in Theorem 1.5(3). See [`lean/README.md`](lean/README.md), [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv), [`lean/WHAT_TO_READ.md`](lean/WHAT_TO_READ.md), and [`comparator/README.md`](comparator/README.md) for verification instructions and theorem-by-theorem mappings.
+Lean 4 source: https://github.com/david44hello/paper_bruck-left-reversibility-radon-nikodym/tree/v1/lean (checked with `lake comparator` using `nanoda` 0.4.32). All 27 checked statements (covering Propositions 3.1, 4.2, 4.3, and 5.1 and Lemmas 3.2 and 4.1 for a minimal invariant set of Chebyshev radius one, the Section 8 and Appendix C.6 retraction step, Theorems 1.4(1), 1.5(1), and 1.5(4), and algebraic and reduction steps listed in the linked folder) are proved using only Lean's three standard axioms. The retraction step is an implication: it assumes the common fixed points that Theorem 1.1(1) provides. Beyond these 27 statements, nothing in the paper is formalized, in particular not Theorem 1.1 and the results deduced from it, Sections 6 and 7 (including Theorem 7.3), and Appendix D.
+
+So 26 of the 27 checked statements are proved unconditionally, and one, the retraction step, is an implication assuming the common fixed points of Theorem 1.1(1).
+
+**Numbers.** The Lean files cite the numbers of version 1. The numbers they cite are the same in version 2, with five exceptions:
+
+| Version 1 | Version 2 |
+| --- | --- |
+| equation (1.5), the two rotations | equation (C.14) |
+| Corollary 1.7 | Remark 1.7 |
+| Section 6, Lemmas 6.1 and 6.2, Theorem 6.3 | Section 6 (Theorem 6.1) and Appendix D (Lemmas D.1 and D.2, Proposition D.3) |
+| Section 7, closing arguments under (a), (b), (c) | Appendix B |
+| Appendix A, the spaces `ℓ¹(Γ)` | Section 9, proof of Corollary 1.6 |
+
+See [`lean/README.md`](lean/README.md), [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv), [`lean/WHAT_TO_READ.md`](lean/WHAT_TO_READ.md), and [`comparator/README.md`](comparator/README.md).
 
 ## How to Verify
 

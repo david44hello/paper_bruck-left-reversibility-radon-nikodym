@@ -1,0 +1,1455 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,xcolor,microtype,needspace,enumitem,graphicx}
+\usepackage[noadjust]{cite}
+\usepackage[margin=1in]{geometry}
+\dimen\footins=9.2in
+\skip\footins=6pt plus 4pt minus 2pt
+\raggedbottom
+\emergencystretch=1.5em
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.55}
+\usepackage{xurl}
+\usepackage[hypertexnames=false,colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+
+\hypersetup{
+  pdftitle={Bruck's (1974) Common Fixed Point Problem Solved in Reflexive Banach Spaces},
+  pdfauthor={Dave Goel}
+}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Open Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Kfield}{\mathbb{K}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Ffive}{\mathbb{F}_5}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\co}{\operatorname{co}}
+\newcommand{\clco}{\overline{\operatorname{co}}}
+\newcommand{\spann}{\operatorname{span}}
+\newcommand{\clspan}{\overline{\operatorname{span}}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\wlim}{w\text{-}\lim}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\Dcc}{\mathcal{D}_{\mathrm{cc}}}
+\newcommand{\Kconst}{K_{\mathrm{const}}}
+
+\title[Bruck's (1974) Common Fixed Point Problem]{Bruck's (1974) Common Fixed Point Problem Solved in Reflexive Banach Spaces}
+
+\author{Dave Goel}
+
+\subjclass[2020]{Primary 47H09, 47H10, 47H20; Secondary 46B20, 46B22}
+\keywords{nonexpansive mappings, left reversible semigroups, common fixed points, nonexpansive retractions, reflexive Banach spaces, Radon--Nikod\'ym property, nonamenable groups}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25345269}{December 17, 2026, 21:12 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/ESMMM.AIPBO}{mathpreprints.org/ESMMM.AIPBO}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+In 1974 Bruck asked whether his common fixed point theorem for commuting nonexpansive maps extends to left reversible semigroups, in which any two right ideals intersect. We prove that it does on every weakly compact convex set $C$ whose closed span has the Radon--Nikod\'ym property, in particular in any reflexive space. So every group, amenable or not, that acts on $C$ by nonexpansive maps has a common fixed point, which answers a question of Borzdy\'nski on these sets. The maps need not be affine or weakly continuous. Some nonexpansive retraction onto the common fixed points maps every closed convex invariant subset of $C$ into itself. The fixed-point theorem has an equivalent form in any Banach space: if a left reversible semigroup of nonexpansive maps of a weakly compact convex set has no common fixed point, then the set contains a $1$-Lipschitz curve that is norm-differentiable almost nowhere. Left reversibility, weak compactness and the condition on the span cannot be dropped in general.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{Public chronology (UTC):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]
+\item \textbf{2026-12-17, 21:12 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25345269}{doi:10.5281/zenodo.25345269} (latest \href{https://doi.org/10.5281/zenodo.25345268}{25345268}) $\cdot$ \href{https://github.com/david44hello/paper_bruck-left-reversibility-radon-nikodym/tree/v1}{GitHub v1} $\cdot$ \href{https://mathpreprints.org/ESMMM.AIPBO/mv1/}{MathPreprints} $\cdot$ \href{https://hexagonmath.org/2612.03668}{Hexagon 2612.03668}
+\item \textbf{\detokenize{2026-12-23, 01:45} UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25548482}{\detokenize{doi:10.5281/zenodo.25548482}} $\cdot$ \href{https://github.com/david44hello/paper_bruck-left-reversibility-radon-nikodym/tree/v2}{GitHub v2}
+\end{itemize}}
+\footnotetext[2]{Lean~4 source: \url{https://github.com/david44hello/paper_bruck-left-reversibility-radon-nikodym/tree/v1/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32). All 27 checked statements (covering Propositions~3.1, 4.2, 4.3, and~5.1 and Lemmas~3.2 and~4.1 for a minimal invariant set of Chebyshev radius one, the Section~8 and Appendix~\ref{app:retraction} retraction step, Theorems~1.4(1), 1.5(1), and~1.5(4), and algebraic and reduction steps listed in the linked folder) are proved using only Lean's three standard axioms. The retraction step is an implication: it assumes the common fixed points that Theorem~1.1(1) provides. Beyond these 27 statements, nothing in the paper is formalized, in particular not Theorem~1.1 and the results deduced from it, Sections~6 and~7 (including Theorem~7.3), and Appendix~\ref{app:tree}.}
+
+\section{Introduction}\label{sec:intro}
+
+Let $C$ be a nonempty subset of a Banach space $X$. A map $T : C \to C$ is \emph{nonexpansive} if
+\begin{equation}\label{eq:nonexp}
+  \|T x - T y\| \le \|x - y\| \qquad (x, y \in C).
+\end{equation}
+A \emph{nonexpansive representation} of a semigroup $S$ on $C$ is a family of such maps $T_s$ ($s \in S$) with
+\begin{equation}\label{eq:left-action}
+  T_{pu}(x) = T_p(T_u(x)) \qquad (p, u \in S,\; x \in C).
+\end{equation}
+We call $S$ \emph{(algebraically) left reversible} if any two principal right ideals meet:
+\begin{equation}\label{eq:left-rev}
+  aS \cap bS \neq \emptyset \qquad \text{for all } a, b \in S.
+\end{equation}
+All commutative semigroups and all groups have this property. In 1974 Bruck~\cite{Bru74} proved a common fixed point theorem for commuting nonexpansive maps and asked whether it extends to left reversible semigroups (Open Problem~2 in Lau's 2010 survey~\cite{Lau10}). Theorem~\ref{thm:main} answers this question on a large class of sets. \emph{Let $C$ be a weakly compact convex set whose closed real span has the Radon--Nikod\'ym property, for example a bounded closed convex subset of a reflexive space. Then every left reversible semigroup of nonexpansive maps of $C$ has a common fixed point.}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.97\textwidth]{fig1_semigroup_classes.pdf}
+\caption{Which semigroups $S$ have a common fixed point for every nonexpansive action on every weakly compact convex set whose closed span has the Radon--Nikod\'ym property? No weak continuity is assumed. (a)~Known before: the pale green classes, by~\cite{Bru74} and three works of 2026~\cite{Ope26,Tan26,Bor26}. The hatched classes were open; more was known under additional assumptions, see Table~\ref{tab:known}. (b)~This paper: all left reversible semigroups. Each region is a class of discrete semigroups, and each dot is one semigroup. The red crosses are explained in Theorem~\ref{thm:counterexamples}(1); for some semigroups in the white area the answer is not known (Open Question~\ref{q:necessary}). Here $S_r$ and $S_0$ have two elements, $S_3$ is the symmetric group, $F_2$ and $F_2^+$ have two generators, and $B_3^+$ is the monoid of positive braids on three strands. The Grigorchuk group is amenable but not elementary amenable~\cite{Gri85}.}
+\label{fig:classes}
+\end{figure}
+
+In this paper Banach spaces are real or complex, and semigroups are nonempty. Nonexpansive maps are norm continuous, but they need not be affine or weakly continuous. We write $\Fix(S) := \{x \in C : T_s x = x \text{ for all } s \in S\}$ for the common fixed-point set, or $\Fix_D(S)$ when $S$ acts on a set $D$. A nonexpansive map $P : C \to F$ onto $F \subseteq C$ with $P x = x$ on $F$ is a \emph{nonexpansive retraction}, and $F$ is a \emph{nonexpansive retract} of $C$~\cite{Bru73}.
+
+\needspace{5\baselineskip}
+The following semigroups satisfy~\eqref{eq:left-rev}:
+\begin{itemize}
+\item any commutative semigroup, since $ab = ba \in aS \cap bS$;
+\item any discrete left amenable semigroup, because a left invariant mean on $\ell^\infty(S)$ gives mean~$1$ to $\ind_{aS}$ for every $a \in S$;
+\item any group $G$, amenable or not, since $aG = bG = G$;
+\item the monoid $B_3^+$ of positive braids on three strands, because any two positive braids have a common right multiple~\cite{Gar69}. This monoid is not a group, and it is not left amenable: if it had a left invariant mean, then restriction of functions from the braid group $B_3$ to $B_3^+$ would give a left invariant mean on $B_3$, which contains a free group on two generators.
+\end{itemize}
+
+In 1974, Bruck~\cite[Theorem~1, p.~59]{Bru74} studied closed convex subsets $C$ of a Banach space that are weakly compact, or bounded and separable, and that satisfy both the fixed point property (FPP) and the conditional fixed point property (CFPP) for nonexpansive maps. The FPP means that every nonexpansive map $T : C \to C$ has a fixed point. The CFPP means that every such $T$ which has a fixed point has one in each nonempty bounded closed convex set $M \subseteq C$ with $T(M) \subseteq M$. The theorem says that every commuting family of nonexpansive self-maps of $C$ has a nonempty common fixed-point set, and that this set is a nonexpansive retract of $C$. At the close of that paper~\cite[Remark~3, p.~69]{Bru74}, Bruck asked:
+\begin{quote}
+\emph{It is an open question whether the commutativity of $S$ in Theorem~1 can be replaced by the assumption that $S$ is a left reversible semigroup (i.e., that any two right ideals of $S$ intersect).}
+\end{quote}
+
+Lau~\cite[Open Problem~2]{Lau10} adds that the answer was not known even for left amenable semigroups. When we have finitely many commuting maps, we can handle them one at a time: if $T_1$ and $T_2$ commute, then $T_2$ maps the fixed-point set of $T_1$ into itself, and since that set is a nonexpansive retract of $C$, the map $T_2$ has a fixed point in it. Bruck then passes to infinite families by intersecting such retracts. Without commutativity $T_2$ need not preserve the fixed-point set of $T_1$, and already the first step fails.
+
+\begin{table}[!t]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+condition on $C$ & condition on the maps & semigroups & source \\
+\midrule
+normal structure & none & left reversible & Lim~\cite{Lim74b} \\
+none & weakly continuous & left reversible & Hsu~\cite{Hsu85}, Wi\'snicki~\cite{Wis26} \\
+none & affine isometries & all & Ryll-Nardzewski~\cite{RN67} \\
+none & weakly continuous isometries & all & Wi\'snicki~\cite{Wis19} \\
+none & none & finite, left reversible & Borzdy\'nski~\cite{Bor26} \\
+FPP and CFPP & none & commutative & Bruck~\cite{Bru74} \\
+FPP and CFPP & none & elementary amenable groups & Borzdy\'nski~\cite{Bor26} \\
+reflexive span & none & the same two classes & OpenAI~\cite{Bor26,Bru74,Ope26} \\
+span with the RNP & none & the same two classes & Tanaka~\cite{Bor26,Bru74,Tan26} \\
+\midrule
+\textbf{span with the RNP} & \textbf{none} & \textbf{left reversible} & \textbf{Theorem~\ref{thm:main}} \\
+\bottomrule
+\end{tabular}
+\vspace{6pt}
+\caption{Common fixed points of nonexpansive maps on a weakly compact convex set $C$. Each row is a theorem: if $C$ and the maps satisfy the conditions, then every action of such a semigroup has a common fixed point. The span is the closed real span of $C$, and RNP stands for the Radon--Nikod\'ym property. The FPP and the CFPP are defined in Section~\ref{sec:intro}, together with Bruck's theorem. In the rows of OpenAI and Tanaka, the result for a single map comes from their papers, and the step to the two classes comes from Bruck and Borzdy\'nski. The sources~\cite{Bor26,Ope26,Tan26,Wis26} are preprints and notes of 2026.}
+\label{tab:known}
+\end{table}
+We treat the case of weakly compact sets. Several earlier results answer the question under additional assumptions on the set or on the maps. The first assumption is \emph{normal structure}. Brodskii and Milman~\cite{BM48} proved in 1948 that all surjective isometries of a weakly compact convex set with normal structure have a common fixed point, and Kirk~\cite{Kir65} proved in 1965 that every nonexpansive map of such a set has a fixed point. Norm-compact convex sets always have normal structure. On these sets DeMarr~\cite{DeM63} treated commuting families, Takahashi~\cite{Tak69} amenable semigroups, and Mitchell~\cite{Mit70} left reversible semigroups, and in particular all groups. Lim~\cite[Theorem~1, p.~491]{Lim74} obtained common fixed points for commuting families under normal structure, and another paper of Lim~\cite{Lim74b} gives them for left reversible semigroups; see the addendum in~\cite[p.~70]{Bru74} and~\cite[p.~6]{Lau10}. Normal structure is quite restrictive, however: it can fail in a reflexive space, even in $\ell^2$ with an equivalent norm~\cite[p.~153]{Kar76}.
+
+The second assumption is that every map $T_s$ is weakly continuous. Then no condition on the geometry of $C$ is needed. Hsu~\cite{Hsu85} proved that a discrete left reversible semigroup of weakly continuous nonexpansive maps of a weakly compact convex set always has a common fixed point; see~\cite[Section~1]{LZ20}. Wi\'snicki~\cite[Theorem~B]{Wis26} extended this to separately weakly continuous actions of left reversible semitopological semigroups, and showed that the common fixed points form a nonexpansive retract. For weak$^*$-compact convex sets in dual spaces, left reversibility is not enough. The free group $F_2$ acts by translations on the set of means on $\ell^\infty(F_2)$, and a common fixed point would be an invariant mean, which does not exist. In that setting the right condition is left amenability. Lau~\cite{Lau76} raised this problem in 1976. It was solved for sets with the Radon--Nikod\'ym property in~\cite{Wis24}, for elementary amenable groups in~\cite{Bor26}, and in general in~\cite[Theorem~A]{Wis26}.
+
+Bruck's question assumes no weak continuity, and this is the setting of the present paper. The difference is real even in a Hilbert space. The metric projection of $\ell^2$ onto its unit ball is nonexpansive, but it is not weakly continuous: the vectors $e_1 + e_n$ converge weakly to $e_1$, while their projections $(e_1 + e_n)/\sqrt{2}$ converge weakly to $e_1/\sqrt{2}$, and not to the projection $e_1$ of $e_1$.
+
+Without normal structure, Maurey proved in 1981 that every isometry of a bounded closed convex subset of a superreflexive space into itself has a fixed point; see~\cite{ELOS83}. In 2026 an ordered-tree and finite-switching argument settled the problem for a single nonexpansive map in every real reflexive Banach space, in its original norm~\cite[Theorem~1.1]{Ope26}. Weak limits at fixed nodes and a small-slice argument then extended this result to Banach spaces with the Radon--Nikod\'ym property (RNP)~\cite[Theorem~1.1]{Tan26}. Both papers deduced common fixed points only for pairwise commuting families via Bruck's 1974 theorem~\cite[Corollary~1.2]{Ope26},~\cite[Corollary~8.2]{Tan26}.
+
+Borzdy\'nski~\cite{Bor26} treats two classes without weak continuity. For finite left reversible semigroups, \cite[Theorem~3.4]{Bor26} gives common fixed points on every weakly compact convex set. It is stated for weak$^*$-compact convex sets of dual spaces, which includes this case through the bidual, and for finite left amenable semigroups. This is the same class: a finite left reversible semigroup $S$ has a smallest right ideal $R$, and $sR = R$ for every $s \in S$, so the uniform mean on $R$ is left invariant. Inside Bruck's framework, \cite[Theorem~3.10 and Remark~3.11]{Bor26} gives a partial answer to Bruck's question: for weakly compact sets, Bruck's theorem holds for all \emph{elementary amenable} groups. On reflexive spaces, \cite[Corollary~3.14]{Bor26} combines this with~\cite{Ope26} and gives a retraction $P$ with $T_g P = P T_g = P$ that preserves the invariant closed convex sets. The same paper asks~\cite[Question~4]{Bor26} whether elementary amenability can be relaxed in its Theorem~3.10, which gives the common fixed points and a retraction onto them, to amenability, or at least to a class of groups between the two, called retractively amenable there. Figure~\ref{fig:classes} and Table~\ref{tab:known} show what was known and what we prove.
+
+\subsection{Main Results}\label{subsec:results}
+
+We answer Bruck's question for every weakly compact convex set whose closed real span has the Radon--Nikod\'ym property. In particular, the answer covers every bounded closed convex subset of a reflexive space. This settles his question completely in reflexive spaces, because there every set $C$ in his theorem is bounded, closed and convex. On these sets we also answer Borzdy\'nski's Question~4, for all groups and for all left reversible semigroups. The additional identity $P T_g = P$ is a different matter: we obtain it for amenable groups (Theorem~\ref{thm:ergodic}). The proof uses no fixed-point theorem for single maps, so the theorems of~\cite{Ope26} and~\cite{Tan26} are recovered as the case $S = \N$.
+
+\begin{theorem}[Common fixed points of left reversible semigroups]\label{thm:main}
+Let $X$ be a real or complex Banach space, and let $C \subseteq X$ be a nonempty weakly compact convex set whose closed real span $\clspan_{\R}(C)$ has the Radon--Nikod\'ym property. For example, $C$ may be any nonempty bounded closed convex subset of a reflexive space. Let $S$ be an algebraically left reversible semigroup acting on $C$ by a nonexpansive representation $\{T_s\}_{s \in S}$. Then:
+\begin{enumerate}
+\item The common fixed-point set $\Fix(S)$ is nonempty.
+\item There is a nonexpansive retraction $P : C \to \Fix(S)$ such that $P(M) \subseteq M$ for every closed convex $S$-invariant subset $M \subseteq C$.
+\item More generally, let $D \subseteq C$ be a nonempty nonexpansive retract of $C$, and let $S$ act on $D$, instead of $C$, by a nonexpansive representation. Then $\Fix_D(S)$ is nonempty, and there is a nonexpansive retraction $P : C \to \Fix_D(S)$ such that $P(M) \subseteq M$ for every closed convex $S$-invariant subset $M \subseteq D$.
+\end{enumerate}
+\end{theorem}
+
+The hypothesis on $C$ can be stated in several ways. Write $Z := \clspan_{\R}(C)$ and consider the following conditions:
+\begin{enumerate}
+\item[(a)] $Z$ is reflexive;
+\item[(b)] every nonempty bounded subset of $Z$ has nonempty real-linear slices of arbitrarily small diameter (dentability);
+\item[(c)] $Z$ has the Radon--Nikod\'ym property: every countably additive $Z$-valued vector measure $\nu$ on a probability space $(\Omega, \Sigma, \mu)$ with $\|\nu(E)\| \le \mu(E)$ for all $E \in \Sigma$ has a Bochner integrable density;
+\item[(d)] every Lipschitz curve $\gamma : [0, 1] \to C$ is norm-differentiable at every point of some set of positive Lebesgue measure.
+\end{enumerate}
+Conditions~(b), (c) and~(d) are equivalent, and~(a) implies them. Indeed, reflexive spaces have the Radon--Nikod\'ym property~\cite[p.~0.1]{Dav74}, conditions~(b) and~(c) are equivalent by the Davis--Phelps theorem~\cite{DP74},~\cite[p.~0.5]{Dav74},~\cite[p.~314]{Egg80}, and conditions~(c) and~(d) are equivalent by Proposition~\ref{prop:one-class}; for background see~\cite{DU77}. We ask for the Radon--Nikod\'ym property of the span $Z$ and not only of the set $C$. As a set, every weakly compact convex set has this property~\cite[Theorem~3.6.1]{Bou83}, even the set in Theorem~\ref{thm:counterexamples}(3), on which the conclusion of Theorem~\ref{thm:main} fails. The proof in the main text uses~(d). Appendix~\ref{app:direct} also gives second proofs, directly from~(a), (b) and~(c); they are not needed for the theorem. Bruck's question for all weakly compact convex sets with the FPP and the CFPP is broader, and we do not settle it.
+
+\begin{theorem}[Groups of nonexpansive maps]\label{thm:groups}
+Let $X$ and $C \subseteq X$ be as in Theorem~\ref{thm:main}, and let $D$ be $C$ itself or a nonempty nonexpansive retract of $C$. Let $G$ be any group, amenable or not, acting on $D$ by a nonexpansive representation $\{T_g\}_{g \in G}$. Then $\Fix_D(G)$ is nonempty, and there is a nonexpansive retraction $P : C \to \Fix_D(G)$ that maps every closed convex $G$-invariant subset of $D$ into itself.
+
+If the identity $e \in G$ acts as $T_e = \id_D$, then each $T_g$ is a surjective isometry of $D$. In general, $T_e$ is a nonexpansive retraction onto $D_0 := T_e(D)$, and each $T_g$ restricts to a surjective isometry of $D_0$.
+\end{theorem}
+
+Several cases of Theorem~\ref{thm:groups} were known on every weakly compact convex set, without any condition on the space. For affine isometries this is the Ryll-Nardzewski theorem~\cite{RN67}. For weakly continuous maps, affine or not, it is contained in Hsu's theorem, and Wi\'snicki~\cite[Theorem~B]{Wis19} added a retraction for groups of isometries. So, for $D = C$, the new case is that of a group which is not elementary amenable, when some of the maps are not weakly continuous and $C$ does not have normal structure. We know of no earlier fixed-point theorem for this case. It occurs for the free group $F_2$, even in a Hilbert space with an equivalent norm: Appendix~\ref{app:free-group} describes such an action. Its common fixed point is easy to see, but none of the earlier theorems quoted above applies directly. In this example $T_e$ is not the identity map of $C$, and $F_2$ acts by isometries on the smaller set $T_e(C)$, which is not convex. We know of no example of this kind with $T_e = \id_C$ in which the closed real span of $C$ has the Radon--Nikod\'ym property.
+
+\subsection{Idea of the Proof}\label{subsec:arch}
+
+Suppose that there is no common fixed point. Let $K \subseteq C$ be a minimal closed convex invariant set, scaled so that its Chebyshev radius is one. For a single map $T$ one would study the powers $T^n$ for large $n$. Here left reversibility takes the place of $n \to \infty$. We call the right ideals $aS$ \emph{tails}. Any two tails contain a common tail, so it makes sense to speak of the maps $T_u$ for late $u$.
+
+In Section~\ref{sec:radius} we show that, for every norm-compact set $E \subseteq K$ chosen in advance, and for every $\delta > 0$, some late map $T_u$ sends some point of $K$ to a point whose distance from every point of $E$ is at least $1 - \delta$. We may even prescribe nonempty sets $D_u$ from which the inputs of $T_u$ must come, provided that $D_{pu} \subseteq D_u$ for all $p, u \in S$. In Section~\ref{sec:anchor} we find closed convex sets $D_p \subseteq K$ whose points are almost averages of outputs of this kind, with inputs from sets of the same family.
+
+We repeat this step and obtain a tree (Section~\ref{sec:tree}). Each leaf of the tree has two values: its own output, and a second value from Section~\ref{sec:ultrafilter} that we choose only after we have built the tree down to that leaf. The second values fit together along the tree: once we switch all leaves below a node to their second values, its output does not depend on the weights below it. If all leaves take their second values, then the output at the root is a single point of $K$.
+
+We now switch the leaves from the first value to the second, one leaf at a time and from right to left. The root output then moves along a path in $K$. A leaf of weight $W$ moves the root by at most about $W$, so the path has speed at most about one.
+
+Now take any node $v$, and let $W_v$ be the total weight of the leaves below it. Before we switch these leaves, the root output is within about $1 - W_v$ of a point $a_v$. After the switch, its distance from $a_v$ is almost one, and a functional $f_v$ sees this distance, so these leaves together move the root by almost $W_v$, measured by $f_v$. We choose $f_v$ after all earlier levels of the tree, and it hardly distinguishes the root outputs that occurred there. So the path has almost full speed at every scale, each time in a new direction. In the limit we obtain a $1$-Lipschitz curve in $K$ that has no derivative at almost every point (Theorem~\ref{thm:curve}), and this contradicts~(d). Section~\ref{sec:tree} begins with a tree of depth one, where the main estimate takes only a few lines.
+
+The ordered tree and the switching from right to left come from~\cite{Ope26}, and the limit at fixed nodes comes from~\cite{Tan26}. Three more tools come from~\cite{Ope26}: the adaptive choice of the children (Lemma~3.5 there), one functional that separates a point from a whole compact set (Lemma~2.4 there), and the compact set of all root outputs that can still occur (Section~4 there). Those proofs treat one map $T$ and use its resolvent and a sequence of approximate fixed points. Neither is available for a semigroup. In their place we use an asymptotic radius over right ideals (Proposition~\ref{prop:RD}), a minimal family of sets indexed by the elements of $S$ (Proposition~\ref{prop:anchor}), and an ultrafilter that lifts values through the maps $T_t$ (Proposition~\ref{prop:ultra}).
+
+Theorem~\ref{thm:main} assumes algebraic left reversibility~\eqref{eq:left-rev}, as in~\cite[Remark~3]{Bru74}, and not the topological condition $\overline{aS} \cap \overline{bS} \neq \emptyset$ (compare~\cite{Nad17}). Theorem~\ref{thm:counterexamples}(4) shows that the topological condition is not enough for actions without continuity in $s$.
+Section~\ref{sec:retractions} constructs the retractions, and Section~\ref{sec:companions} proves the remaining theorems. Appendix~\ref{app:spaces} treats the classes of spaces in Corollary~\ref{cor:hereditary}, Appendix~\ref{app:direct} treats conditions~(a)--(d), Appendix~\ref{app:postponed} contains the longer routine proofs, and Appendix~\ref{app:tree} builds the tree.
+
+\subsection{Further Results}\label{subsec:further}
+
+The results of this subsection are not used in the proof of Theorem~\ref{thm:main}, which begins in Section~\ref{sec:prelim}.
+
+\begin{theorem}[Directed families of retracts]\label{thm:directed}
+Let $X$ and $C \subseteq X$ be as in Theorem~\ref{thm:main}. Let $\mathcal{F}$ be a nonempty family of nonempty nonexpansive retracts of $C$ that is directed downward: for all $F_1, F_2 \in \mathcal{F}$ there is $F_3 \in \mathcal{F}$ with $F_3 \subseteq F_1 \cap F_2$. For each $F \in \mathcal{F}$ choose a nonexpansive retraction $r_F : C \to F$. Then $\bigcap_{F \in \mathcal{F}} F$ is nonempty, and there is a nonexpansive retraction $P : C \to \bigcap_{F \in \mathcal{F}} F$ such that $P(M) \subseteq M$ for every closed convex subset $M \subseteq C$ with $r_F(M) \subseteq M$ for all $F \in \mathcal{F}$. The sets in $\mathcal{F}$ need not be convex or weakly closed.
+\end{theorem}
+
+The first part of Theorem~\ref{thm:directed}, without the sets $M$, already follows from~\cite[Lemma~3, p.~62]{Bru74} and the case $S = \N$ of Theorem~\ref{thm:main}(1), which was proved in~\cite{Ope26,Tan26}. The new part is that $P$ preserves every closed convex set that is invariant under all the chosen retractions $r_F$. The proof extends an observation in~\cite[Remark~3]{Bru74}: the retractions onto a linearly ordered family of retracts form a left reversible semigroup.
+
+\begin{theorem}[Retractions with $Q T_s = T_s Q = Q$]\label{thm:ergodic}
+\leavevmode
+\begin{enumerate}
+\item \emph{An example without such a retraction.} Let $S_r = \{s_1, s_2\}$ be the two-element right-zero semigroup ($xy = y$ for all $x, y \in S_r$), which is algebraically left reversible. On the square $C = [0, 1]^2 \subset (\R^2, \|\cdot\|_\infty)$, the nonexpansive retractions $R_1(x, y) := (x, 0)$ and $R_2(x, y) := (\max(x, y), 0)$ define a nonexpansive representation of $S_r$ with $\Fix(S_r) = [0, 1] \times \{0\}$. Yet no retraction $P : C \to \Fix(S_r)$ satisfies $P R_1 = P R_2$, so $P R_i = P$ cannot hold for both $i = 1, 2$.
+\item \emph{Existence from a right invariant mean.} Let $X$, $C \subseteq X$, and $\{T_s\}_{s \in S}$ satisfy the hypotheses of Theorem~\ref{thm:main}. Suppose in addition that $S$ admits a right invariant mean on $\ell^\infty(S)$, as holds for every amenable group, every commutative semigroup, and every two-sided amenable semigroup. Then there exists a nonexpansive retraction $Q : C \to \Fix(S)$ satisfying
+\begin{equation}\label{eq:ergodic}
+  Q T_s = T_s Q = Q \qquad \text{for all } s \in S,
+\end{equation}
+and $Q(M) \subseteq M$ for every closed convex $S$-invariant subset $M \subseteq C$.
+\end{enumerate}
+\end{theorem}
+
+For elementary amenable groups, part~(2) is~\cite[Corollary~3.13]{Bor26} on the sets $C$ for which single nonexpansive maps are known to have fixed points in every closed convex subset.
+
+\begin{theorem}[Counterexamples]\label{thm:counterexamples}
+Left reversibility, weak compactness, and the condition on the space cannot be dropped from Theorem~\ref{thm:main} in general:
+\begin{enumerate}
+\item \emph{Without left reversibility.} Let $S$ be a semigroup with a surjective homomorphism onto the two-element left-zero semigroup $S_0 = \{e_1, e_2\}$, in which $xy = x$. Then $S$ acts on $[0, 1] \subset \R$ by weakly continuous affine nonexpansive maps without a common fixed point. Examples are $S_0$ itself, which is finite, right reversible and right amenable, and every free semigroup $F_\kappa^+$ of nonempty words on $\kappa \ge 2$ generators. The free monoid on $\kappa \ge 2$ generators acts in the same way, with its identity acting as the identity map.
+\item \emph{Without weak compactness.} The space $\ell^1(\N)$ is a separable dual space and hence satisfies~(c) (Appendix~\ref{app:sep-dual}), and the set $C = \{x \in \ell^1(\N) : x_n \ge 0,\; \sum_{n=1}^\infty x_n = 1\}$ is norm-closed, bounded and convex. Yet $C$ is not weakly compact, and the affine isometry $T(x_1, x_2, \dots) = (0, x_1, x_2, \dots)$ of $C$ has no fixed point.
+\item \emph{Without the Radon--Nikod\'ym property.} On $L^1[0, 1]$, the set $C = \{f \in L^1[0, 1] : 0 \le f \le 2 \text{ a.e.},\; \int_0^1 f = 1\}$ is nonempty, weakly compact and convex. Yet Alspach's map $(T f)(t) = \min(2, 2 f(2t))$ on $[0, 1/2)$ and $(T f)(t) = \max(0, 2 f(2t - 1) - 2)$ on $[1/2, 1]$ is an isometry of $C$ into itself without a fixed point~\cite{Als81}.
+\item \emph{Topological left reversibility is not enough.} There are two rotations $A, B \in \SO(3)$ with rational entries such that the semigroup $S \subset \SO(3)$ of all nonempty words in $A$ and $B$, with the topology of $\SO(3)$, has the following properties. Every principal right ideal $s S$ is dense in $S$, so the only nonempty closed right ideal is $S$ itself, and any two nonempty closed right ideals intersect. Nevertheless $A S \cap B S = \emptyset$, and $S$ acts on $[0, 1]$ by affine nonexpansive maps without a common fixed point.
+\end{enumerate}
+\end{theorem}
+
+The condition on the space is not necessary in each individual case. For instance, $c_0$ does not have the RNP, but every nonexpansive map of a weakly compact convex subset of $c_0$ has a fixed point by a theorem of Maurey~\cite{Mau81}; see~\cite{Bar26} for all equivalent norms on $c_0$. We note two consequences of Theorem~\ref{thm:main}.
+
+\begin{corollary}[Fixed points in closed convex subsets]\label{cor:hereditary}
+Let $C$ be a nonempty bounded closed convex subset of a real or complex reflexive Banach space. Or let $C$ be a nonempty weakly compact convex subset of a separable dual space, of $\ell^1(\Gamma)$ for any index set $\Gamma$, or of a real or complex Banach space with a countable unconditional Schauder basis that contains no isomorphic copy of $c_0$. Then every nonexpansive representation of a left reversible semigroup on a nonempty closed convex subset of $C$ has a common fixed point. In particular, if a left reversible semigroup $S$ acts on $C$ by nonexpansive maps, then every nonempty closed convex $S$-invariant subset of $C$ contains a common fixed point.
+\end{corollary}
+
+\begin{remark}\label{cor:recovery}
+For the sets $C$ of Theorem~\ref{thm:main}, several earlier theorems are special cases: the fixed-point theorems for single maps in~\cite[Theorem~1.1]{Ope26} and~\cite[Theorem~1.1]{Tan26} (take $S = \N$), Bruck's theorem for commuting families~\cite[Theorem~1]{Bru74}, and Borzdy\'nski's theorem for elementary amenable groups~\cite[Theorem~3.10]{Bor26}.
+\end{remark}
+
+\section{Preliminaries}\label{sec:prelim}
+
+We first reduce complex Banach spaces to real Banach spaces and record the basic ideal algebra of left reversible semigroups.
+
+\begin{lemma}[Restriction of scalars]\label{lem:scalars}
+Let $X$ be a complex Banach space, and let $X_{\R}$ denote $X$ regarded as a real Banach space with the same norm. Then:
+\begin{enumerate}
+\item The map $\varphi \mapsto \operatorname{Re}\varphi$ is an isometric $\R$-linear isomorphism between the complex dual $X^*$ and the real dual $(X_{\R})^*$.
+\item The weak topologies of $X$ and $X_{\R}$ coincide. Convexity, norm-closedness, boundedness, weak compactness, reflexivity, nonexpansiveness, Bochner measurability and integrability, and norm differentiability of curves $[0, 1] \to X$ are identical over $\C$ and over $\R$.
+\item A bounded nonempty set $B \subseteq X$ has a complex slice $\{x \in B : \operatorname{Re}\varphi(x) > a\}$ ($\varphi \in X^*$, $a \in \R$) of diameter below $\varepsilon$ if and only if $B$ has a real slice $\{x \in B : f(x) > a\}$ ($f \in (X_{\R})^*$, $a \in \R$) of diameter below $\varepsilon$.
+\end{enumerate}
+\end{lemma}
+
+The proof is routine and is given in Appendix~\ref{app:scalars}.
+
+By Lemma~\ref{lem:scalars} and the Hahn--Banach theorem, the weak topology of the closed real subspace $\clspan_{\R}(C)$ agrees with the relative weak topology inherited from $X$. We replace $X$ by $\clspan_{\R}(C)$ and assume throughout Sections~\ref{sec:radius}--\ref{sec:retractions} that $X$ is a real Banach space and $C \subseteq X$ is a set as in Theorem~\ref{thm:main}.
+
+\begin{lemma}[Adding an identity; tails]\label{lem:tails}
+Let $S$ be a nonempty algebraically left reversible semigroup acting on $C$ by $\{T_s\}_{s \in S}$. Adjoin a new symbol $1 \notin S$ to form the monoid $S^1 := S \cup \{1\}$ with $1 \cdot s = s \cdot 1 = s$ and $1 \cdot 1 = 1$, and set $T_1 := \id_C$. Then:
+\begin{enumerate}
+\item $S^1$ is an algebraically left reversible monoid with $\Fix(S^1) = \Fix(S)$ and with the same invariant subsets as $S$.
+\item Call a principal right ideal $a S^1$ ($a \in S^1$) a \emph{tail}. Every finite intersection of tails contains a tail.
+\item For every fixed $p \in S^1$ and every tail $a S^1$, there is a tail $b S^1$ such that $p t \in a S^1$ for all $t \in b S^1$. Conversely, $\{p t : t \in b S^1\} = p b S^1$ for all $p, b \in S^1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(1), take $a, b \in S^1$. If $a = 1$, then $1 S^1 \cap b S^1 = b S^1 \neq \emptyset$. If $a, b \in S$, then $a S^1 \cap b S^1 \supseteq a S \cap b S \neq \emptyset$. Because $T_1 = \id_C$, the extended action preserves~\eqref{eq:left-action}, $\Fix(S)$, and all invariant subsets.
+
+For~(2), if $c \in a_1 S^1 \cap a_2 S^1$, then right multiplication yields
+\begin{equation}\label{eq:tail-inter}
+  c S^1 \subseteq a_1 S^1 \cap a_2 S^1.
+\end{equation}
+Finite induction extends~\eqref{eq:tail-inter} to any finite intersection of tails.
+
+For~(3), given $p, a \in S^1$, pick $b, c \in S^1$ with $p b = a c \in p S^1 \cap a S^1$. Every $t = b r \in b S^1$ then satisfies $p t = p b r = a c r \in a S^1$. Associativity gives the converse $\{p t : t \in b S^1\} = p b S^1$ immediately.
+\end{proof}
+
+We now replace $S$ by $S^1$ via Lemma~\ref{lem:tails}. Throughout Sections~\ref{sec:radius}--\ref{sec:contradictions}, we therefore assume that $S$ is an algebraically left reversible monoid with identity~$1$ acting as $T_1 = \id_C$, and we call any principal right ideal $a S$ ($a \in S$) a \emph{tail}.
+
+\section{Minimal Sets and the Asymptotic Radius}\label{sec:radius}
+
+In the tree of Section~\ref{sec:tree} we shall need points $T_u z$ that are far from a given compact set. This section shows that such points exist whenever $S$ has no common fixed point.
+
+Suppose for contradiction that $\Fix(S) = \emptyset$. Consider the family $\mathcal{K}$ of all nonempty norm-closed convex $S$-invariant subsets of $C$, ordered by reverse inclusion: $M_1 \preceq M_2$ iff $M_2 \subseteq M_1$. Every norm-closed convex subset of $C$ is weakly closed and therefore weakly compact. Any chain in $(\mathcal{K}, \preceq)$ has nonempty intersection in $\mathcal{K}$, which is an upper bound for the chain. By Zorn's lemma, $(\mathcal{K}, \preceq)$ has a maximal element $K \subseteq C$: an inclusion-minimal nonempty norm-closed convex $S$-invariant subset of $C$. Because $\Fix(S) = \emptyset$, $K$ is not a singleton and $\diam(K) > 0$.
+
+For each $y \in K$, set
+\begin{equation}\label{eq:cheb-radius}
+  s(y) := \sup_{z \in K} \|y - z\|, \qquad r_K := \inf_{y \in K} s(y).
+\end{equation}
+For any $z_1, z_2, y \in K$, the triangle inequality gives $\|z_1 - z_2\| \le 2 s(y)$, so $r_K \ge \frac{1}{2}\diam(K) > 0$. Rescaling the norm of $X$ by $1/r_K$ preserves nonexpansiveness, weak compactness, and conditions~(a)--(d); we return to the original norm at the end of the proof of Theorem~\ref{thm:curve}. We therefore work in the rescaled norm with
+\begin{equation}\label{eq:unit-radius}
+  r_K = \inf_{y \in K} \sup_{z \in K} \|y - z\| = 1.
+\end{equation}
+We do not assume $\diam(K) = 1$; we only know $1 \le \diam(K) \le 2$.
+
+Let $\mathcal{D}$ be the collection of all families $D = (D_u)_{u \in S}$ of nonempty subsets $D_u \subseteq K$ that are \emph{prefix-decreasing}:
+\begin{equation}\label{eq:prefix-dec}
+  D_{pu} \subseteq D_u \qquad \text{for all } p, u \in S.
+\end{equation}
+This condition is what makes the radius $R_D$, which we define next, non-increasing under every map $T_p$; see~\eqref{eq:RD-mono}. The constant family $\Kconst := (K)_{u \in S}$ belongs to $\mathcal{D}$. We need more general families, because the input $z$ of $T_u$ will later be a point at which the construction continues, and only certain points of $K$ are suitable for this. For $D \in \mathcal{D}$ and $y \in K$, define the \emph{asymptotic radius}
+\begin{equation}\label{eq:RD-def}
+  R_D(y) := \inf_{a \in S} \sup_{\substack{u \in aS \\ z \in D_u}} \|T_u z - y\|.
+\end{equation}
+We call the points $T_u z$ with $z \in D_u$ the \emph{outputs} of $D$, and we think of an output as \emph{late} when $u$ lies in a small tail. So $R_D(y)$ is the largest distance from $y$ that outputs still reach, up to a small error, however late they are.
+
+The next proposition takes the place of the Goebel--Karlovitz lemma, which is used for single maps; see~\cite[Lemma~2.3]{Ope26}.
+
+\begin{proposition}[The asymptotic radius is always one]\label{prop:RD}
+For every prefix-decreasing family $D = (D_u)_{u \in S} \in \mathcal{D}$, we have $R_D(y) = 1$ for every $y \in K$.
+\end{proposition}
+
+For example, let $D_u = \{z\}$ for all $u$, with a fixed $z \in K$. Then the proposition says that the upper limit of $\|T_u z - y\|$ along the tails equals $1$, whatever the points $y, z \in K$ are.
+
+\begin{proof}
+For each $a \in S$, set $\phi_a(y) := \sup_{u \in aS,\, z \in D_u} \|T_u z - y\|$. Each $\phi_a : K \to [0, \infty)$ is convex and $1$-Lipschitz. Whenever $c S \subseteq a S \cap b S$ by Lemma~\ref{lem:tails}(2), we have $\phi_c \le \min(\phi_a, \phi_b)$. Thus $\{\phi_a\}_{a \in S}$ is a downward-directed net of convex $1$-Lipschitz functions, so its pointwise infimum $R_D$ is convex, $1$-Lipschitz, and weakly lower semicontinuous on $K$.
+
+Fix $p \in S$, $y \in K$, and $a \in S$. We restrict the supremum to the tail $p a S$ and use $D_{pt} \subseteq D_t$ together with nonexpansiveness of $T_p$:
+\begin{equation}\label{eq:RD-mono}
+  R_D(T_p y) \le \sup_{\substack{u \in p a S \\ z \in D_u}} \|T_u z - T_p y\|
+  = \sup_{\substack{t \in a S \\ z \in D_{pt}}} \|T_p(T_t z) - T_p y\|
+  \le \sup_{\substack{t \in a S \\ z \in D_t}} \|T_t z - y\| = \phi_a(y).
+\end{equation}
+Since this bound holds for every $a \in S$, we obtain $R_D(T_p y) \le R_D(y)$ for all $p \in S$ and $y \in K$. Because $R_D$ is weakly lower semicontinuous on the weakly compact set $K$, it attains a minimum $m := \min_{y \in K} R_D(y)$. The set $M := \{y \in K : R_D(y) \le m\}$ is nonempty, norm-closed, convex, and $S$-invariant. Inclusion-minimality of $K$ forces $M = K$, so $R_D \equiv m$ on $K$.
+
+For every $y \in K$, we have $m = R_D(y) \le \phi_1(y) \le s(y)$, and hence $m \le r_K = 1$. For the reverse inequality, pick one point $z_u \in D_u$ for each $u \in S$. By Lemma~\ref{lem:tails}(2), the sets $\{T_u z_u : u \in aS\}$ ($a \in S$) form a filter base on the weakly compact set $K$, so they admit a weak cluster point
+\begin{equation}\label{eq:weak-cluster}
+  b \in \bigcap_{a \in S} \overline{\{T_u z_u : u \in aS\}}^{w} \subseteq K.
+\end{equation}
+Fix $y \in K$ and $a \in S$. Every $u \in aS$ satisfies $T_u z_u \in \overline{B}(y, \phi_a(y))$, and closed balls are weakly closed, so $\|b - y\| \le \phi_a(y)$. Because $a \in S$ was arbitrary, $\|b - y\| \le R_D(y) = m$ for all $y \in K$. Hence $1 = r_K \le s(b) \le m$, and therefore $m = 1$.
+\end{proof}
+
+Part~(2) of the next lemma is the argument of~\cite[Lemma~2.4]{Ope26}.
+
+\begin{lemma}[Outputs almost at distance one from a compact set]\label{lem:detector}
+Let $E \subseteq K$ be a nonempty norm-compact subset and let $\delta > 0$.
+\begin{enumerate}
+\item \emph{Upper bound for late outputs.} There exists a tail $a_0 S$ such that
+\begin{equation}\label{eq:tail-upper}
+  \|T_u z - y\| \le 1 + \delta \qquad \text{for all } u \in a_0 S,\; z \in K,\; y \in E.
+\end{equation}
+\item \emph{One functional for the whole set.} Let $N = \{y_1, \dots, y_m\} \subseteq E$ be a finite $(\delta/2)$-net for $E$, put $\bar{y} := \frac{1}{m}\sum_{i=1}^m y_i \in K$, and pick $0 < \varepsilon < \min(1, \delta/(4m))$. Suppose $x \in K$ satisfies $\|x - \bar{y}\| \ge 1 - \varepsilon$ and $\|x - y_i\| \le 1 + \varepsilon$ for all $1 \le i \le m$. Then any unit functional $f \in S_{X^*}$ norming $x - \bar{y}$ (meaning $f(x - \bar{y}) = \|x - \bar{y}\|$) satisfies
+\begin{equation}\label{eq:bary-det}
+  f(x - y) \ge 1 - \delta \qquad \text{for all } y \in E.
+\end{equation}
+\item \emph{Some late outputs are that far.} For every family $D \in \mathcal{D}$, every fixed prefix $p \in S$, and every tail $b S$, there exist $t \in b S$, $z \in D_{pt}$, and a unit functional $f \in S_{X^*}$ such that
+\begin{equation}\label{eq:far-out}
+  f(T_{pt} z - y) \ge 1 - \delta \qquad \text{for all } y \in E.
+\end{equation}
+In particular, $\|T_{pt} z - y\| \ge 1 - \delta$ for all $y \in E$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(1), choose a finite $(\delta/2)$-net $\{y_1, \dots, y_m\} \subseteq E$. Applying Proposition~\ref{prop:RD} to $\Kconst$, pick for each $i$ a tail $a_i S$ with $\sup_{u \in a_i S,\, z \in K} \|T_u z - y_i\| \le 1 + \delta/2$. By Lemma~\ref{lem:tails}(2), choose a tail $a_0 S \subseteq \bigcap_{i=1}^m a_i S$. Given any $y \in E$, pick $y_i$ with $\|y - y_i\| \le \delta/2$; the triangle inequality gives~\eqref{eq:tail-upper}.
+
+For~(2), let $f \in S_{X^*}$ satisfy $f(x - \bar{y}) = \|x - \bar{y}\| \ge 1 - \varepsilon$. For every $1 \le i \le m$, we have $f(x - y_i) \le \|x - y_i\| \le 1 + \varepsilon$. Since $\frac{1}{m}\sum_{i=1}^m f(x - y_i) = f(x - \bar{y}) \ge 1 - \varepsilon$, for every $j \in \{1, \dots, m\}$ we find
+\begin{equation}\label{eq:bary-calc}
+  f(x - y_j) = m f(x - \bar{y}) - \sum_{i \neq j} f(x - y_i) \ge m(1 - \varepsilon) - (m - 1)(1 + \varepsilon) = 1 - (2m - 1)\varepsilon > 1 - \frac{\delta}{2}.
+\end{equation}
+For any $y \in E$, pick $y_j \in N$ with $\|y - y_j\| \le \delta/2$. Then $f(x - y) \ge f(x - y_j) - \|y - y_j\| > 1 - \delta$.
+
+For~(3), fix a $(\delta/2)$-net $N = \{y_1, \dots, y_m\} \subseteq E$, its barycenter $\bar{y} \in K$, and $0 < \varepsilon < \min(1, \delta/(4m))$. By part~(1), pick a tail $a_0 S$ with $\|T_u z - y_i\| \le 1 + \varepsilon$ for all $u \in a_0 S$, $z \in K$, and $1 \le i \le m$. By Lemma~\ref{lem:tails}(2)--(3), choose a tail $c S \subseteq b S$ with $p c S \subseteq a_0 S$. Proposition~\ref{prop:RD} gives $R_D(\bar{y}) = 1$, so $\sup_{u \in p c S,\, z \in D_u} \|T_u z - \bar{y}\| \ge 1$. Pick $t \in c S \subseteq b S$ and $z \in D_{pt}$ such that $\|T_{pt} z - \bar{y}\| \ge 1 - \varepsilon$. Because $pt \in a_0 S$, we also have $\|T_{pt} z - y_i\| \le 1 + \varepsilon$ for every $1 \le i \le m$. Part~(2) applied to $x = T_{pt} z$ yields a unit functional $f \in S_{X^*}$ satisfying~\eqref{eq:far-out}.
+\end{proof}
+
+\section{Averages of Far Outputs}\label{sec:anchor}
+
+In the tree of Section~\ref{sec:tree}, every node $v$ carries a point $x_v \in K$, called its \emph{anchor}. The outputs of the children of $v$ must have a convex combination close to $x_v$. At the same time each output, when we look at it from the root of the tree, must be far from a compact set that is given in advance. In this section we construct closed convex sets $D_p \subseteq K$, indexed by $p \in S$, from which such anchors can be taken at every level.
+
+Let $\Dcc \subseteq \mathcal{D}$ be the subcollection of prefix-decreasing families $D = (D_u)_{u \in S}$ whose components $D_u \subseteq K$ are nonempty, norm-closed, and convex, hence weakly compact. For $D \in \Dcc$, $p \in S$, a tail $a S$, a finite subset $E \subseteq K$ (possibly empty, in which case the distance condition is vacuous), and $\delta > 0$, define
+\begin{equation}\label{eq:Ap-def}
+  A_{p; a, E, \delta}(D) := \bigl\{ T_t z : t \in aS,\; z \in D_{pt},\; \text{and } \|T_{pt} z - y\| \ge 1 - \delta \text{ for all } y \in E \bigr\},
+\end{equation}
+and set
+\begin{equation}\label{eq:Bp-def}
+  B_p(D) := \bigcap_{\substack{a \in S,\; E \subseteq K \text{ finite} \\ \delta > 0}} \overline{A_{p; a, E, \delta}(D)}^{w},
+  \qquad
+  F(D)_p := \clco\bigl(B_p(D)\bigr).
+\end{equation}
+
+\begin{lemma}[Basic properties of $F$]\label{lem:F-op}
+For every $D \in \Dcc$:
+\begin{enumerate}
+\item For every $p \in S$, $B_p(D)$ is nonempty and weakly closed, so $F(D)_p$ is a nonempty norm-closed convex subset of $K$.
+\item For all $q, p \in S$, $B_{qp}(D) \subseteq B_p(D)$ and $F(D)_{qp} \subseteq F(D)_p$. Thus $F : \Dcc \to \Dcc$.
+\item If $D, D' \in \Dcc$ satisfy $D_u \subseteq D'_u$ for all $u \in S$, then $F(D)_p \subseteq F(D')_p$ for all $p \in S$.
+\end{enumerate}
+\end{lemma}
+
+The set $A_{p; a, E, \delta}(D)$ collects the points $T_t z$, but the condition is about $T_{pt} z = T_p(T_t z)$. In the tree, $p$ is the product of the labels on the path from the root to a node, and $t$ is the label of a new child. Then $T_t z$ is the output of the child as its parent sees it, and $T_{pt} z$ is the same output as the root sees it. We average the first and we need the second to be far away.
+
+\medskip
+\noindent\emph{Idea of the proof.} By Lemma~\ref{lem:detector}(3) the sets $A_{p; a, E, \delta}(D)$ are nonempty, and any finite number of them contain another set of this form. So part~(1) follows from weak compactness. For part~(2), the map $T_q$ does not increase distances. If $T_{qpt} z$ is far from $T_q(E)$, then $T_{pt} z$ is far from $E$, and hence $A_{qp; a, T_q(E), \delta}(D) \subseteq A_{p; a, E, \delta}(D)$. Part~(3) is clear from the definition. Appendix~\ref{app:anchor} gives the details.
+
+We want a family with $D = F(D)$, for the following reason. A point $x \in D_p$ is then almost an average of points $T_t z$ with inputs $z \in D_{pt}$. In the tree, $z$ becomes the anchor of the new child, and we can repeat the step with $z$ and $pt$ in place of $x$ and $p$.
+
+\begin{proposition}[A family fixed by $F$]\label{prop:anchor}
+There exists a family $D = (D_u)_{u \in S} \in \Dcc$ such that
+\begin{equation}\label{eq:fixed-anchor}
+  D_p = F(D)_p = \clco\bigl(B_p(D)\bigr) \qquad \text{for every } p \in S.
+\end{equation}
+\end{proposition}
+
+\noindent\emph{Idea of the proof.} By weak compactness and Zorn's lemma, there is a minimal family $D$ among all $D \in \Dcc$ with $F(D)_u \subseteq D_u$ for every $u$. By Lemma~\ref{lem:F-op}(3), the family $F(D)$ has the same property, and so $F(D) = D$. Appendix~\ref{app:anchor} gives the details.
+
+Fix once and for all a family $D \in \Dcc$ satisfying~\eqref{eq:fixed-anchor}.
+
+The next proposition adapts~\cite[Lemma~3.5]{Ope26} to the sets $D_p$.
+
+\begin{proposition}[Choosing far outputs one by one]\label{prop:adaptive}
+Fix $p \in S$, $x \in D_p$, and $\tau > 0$. Suppose an adaptive rule prescribes, at each step $n \ge 1$ after $(t_1, z_1), \dots, (t_{n-1}, z_{n-1})$ have been chosen, a tail $c_n S$, a nonempty norm-compact subset $E_n \subseteq K$, and a tolerance $\delta_n > 0$. Then there exist an integer $N \ge 1$, pairs $(t_1, z_1), \dots, (t_N, z_N)$ with $t_n \in c_n S$ and $z_n \in D_{p t_n}$, unit functionals $f_1, \dots, f_N \in S_{X^*}$, and weights $\alpha_1, \dots, \alpha_N \ge 0$ with $\sum_{n=1}^N \alpha_n = 1$ such that:
+\begin{enumerate}
+\item For every $1 \le n \le N$,
+\begin{equation}\label{eq:adapt-det}
+  f_n(T_{p t_n} z_n - y) \ge 1 - \delta_n \qquad \text{for all } y \in E_n;
+\end{equation}
+\item The convex combination of outputs $y_n := T_{t_n} z_n$ approximates $x$:
+\begin{equation}\label{eq:adapt-approx}
+  \left\| \sum_{n=1}^N \alpha_n T_{t_n} z_n - x \right\| \le \tau.
+\end{equation}
+\end{enumerate}
+Discarding indices with $\alpha_n = 0$ after termination leaves strictly positive weights summing to~$1$ that satisfy~\eqref{eq:adapt-det}--\eqref{eq:adapt-approx}.
+\end{proposition}
+
+\noindent\emph{Idea of the proof.} The point $x$ is close to a convex combination of points $d_1, \dots, d_M \in B_p(D)$. By the definition of $B_p(D)$, each $d_j$ is a weak limit of outputs $T_t z$ for which $t$ lies in any prescribed tail and $T_{pt} z$ is almost at distance one from any prescribed finite set. We visit the targets $d_1, \dots, d_M$ in turn. At step $n$ we choose an output that agrees with its target up to $1/n$ on a finite set of functionals, and we let this finite set grow. If the procedure never stopped, then the outputs aimed at $d_j$ would converge weakly to $d_j$ for every $j$, and by Mazur's theorem some finite convex combination of outputs would be close to $x$ in norm. So the procedure stops. The complete proof is in Appendix~\ref{app:adaptive}.
+
+\section{Lifting Values through the Maps}\label{sec:ultrafilter}
+
+In Section~\ref{sec:tree} we give a value to every node of the tree, and later we switch each leaf to the value of its parent. These values need to fit together: if a child carries the label $t \in S$, then $T_t$ must send the value at the child to the value at its parent. Here we show that such values exist on every finite tree. Since we choose the nodes of our tree before we know these values, we put all compatibility conditions into one ultrafilter so that we can work with all possible values in advance.
+
+Two children of the same node may carry the same label $t$. To tell them apart we add a number to the label. So put $\Sigma := S \times \N_{>0}$ and let $\Sigma^{<\omega}$ be the set of all finite words $w = ((t_1, m_1), \dots, (t_k, m_k))$ over $\Sigma$, including the empty word $\varnothing$. Write $w \cdot (t, m)$ for right concatenation. Let $\Omega := K^{\Sigma^{<\omega}}$ be the space of all assignments $b = (b_w)_{w \in \Sigma^{<\omega}}$ with $b_w \in K$.
+
+\begin{proposition}[An ultrafilter of lifted values]\label{prop:ultra}
+There exists an ultrafilter $\mathcal{U}$ on $\Omega = K^{\Sigma^{<\omega}}$ such that:
+\begin{enumerate}
+\item For every fixed word $w \in \Sigma^{<\omega}$ and every pair $(t, m) \in \Sigma$,
+\begin{equation}\label{eq:ultra-lift}
+  \bigl\{ b \in \Omega : b_w = T_t(b_{w \cdot (t, m)}) \bigr\} \in \mathcal{U}.
+\end{equation}
+\item For every fixed word $w \in \Sigma^{<\omega}$ and every $a \in S$,
+\begin{equation}\label{eq:ultra-range}
+  \bigl\{ b \in \Omega : b_w \in T_a(K) \bigr\} \in \mathcal{U}.
+\end{equation}
+\item Consequently, for every fixed $w \in \Sigma^{<\omega}$, every $y \in K$, and every $\delta > 0$,
+\begin{equation}\label{eq:ultra-ball}
+  \bigl\{ b \in \Omega : \|b_w - y\| \le 1 + \delta \bigr\} \in \mathcal{U}.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By the ultrafilter lemma, it suffices to check the finite intersection property for the sets in~\eqref{eq:ultra-lift} and~\eqref{eq:ultra-range}. Take any finite subcollection of these conditions. Let $\mathcal{T} \subset \Sigma^{<\omega}$ be the prefix closure of all words occurring in them, adjoining $\varnothing$, so $\mathcal{T}$ is a finite rooted tree with root $\varnothing$. For each $w \in \mathcal{T}$, let $A_w \subseteq S$ be the finite set of elements $a \in S$ for which the condition $b_w \in T_a(K)$ appears.
+
+Assign an element $h_w \in S$ to each $w \in \mathcal{T}$ by upward induction from the leaves to the root. At a leaf $w \in \mathcal{T}$, pick $h_w \in S$ with $h_w S \subseteq \bigcap_{a \in A_w} a S$ by Lemma~\ref{lem:tails}(2), setting $h_w = 1$ if $A_w = \emptyset$. At an internal node $w \in \mathcal{T}$ with children $w_i = w \cdot (t_i, m_i) \in \mathcal{T}$ ($1 \le i \le d$) for which $h_{w_1}, \dots, h_{w_d}$ are already chosen, apply Lemma~\ref{lem:tails}(2) to select $h_w \in S$ satisfying
+\begin{equation}\label{eq:hw-select}
+  h_w S \subseteq \Bigl(\bigcap_{a \in A_w} a S\Bigr) \cap \bigcap_{i=1}^d t_i h_{w_i} S.
+\end{equation}
+For each child $w_i$, choose $r_{w_i} \in S$ with $h_w = t_i h_{w_i} r_{w_i}$.
+
+Now fix any $x_\varnothing \in K$ and set $b_\varnothing := T_{h_\varnothing}(x_\varnothing)$. Define $x_w, b_w \in K$ for all $w \in \mathcal{T}$ by downward induction: once $b_w = T_{h_w}(x_w)$ ($x_w \in K$) is set and $w_i = w \cdot (t_i, m_i) \in \mathcal{T}$ is a child of $w$, put
+\begin{equation}\label{eq:bw-down}
+  x_{w_i} := T_{r_{w_i}}(x_w) \in K, \qquad b_{w_i} := T_{h_{w_i}}(x_{w_i}) \in T_{h_{w_i}}(K).
+\end{equation}
+By the left-action law~\eqref{eq:left-action},
+\begin{equation}\label{eq:bw-check}
+  T_{t_i}(b_{w_i}) = T_{t_i} T_{h_{w_i}} T_{r_{w_i}}(x_w) = T_{t_i h_{w_i} r_{w_i}}(x_w) = T_{h_w}(x_w) = b_w.
+\end{equation}
+Moreover, for every $a \in A_w$, the inclusion $h_w \in a S$ gives $b_w \in T_{h_w}(K) \subseteq T_a(K)$. Extending $b$ arbitrarily to $\Sigma^{<\omega} \setminus \mathcal{T}$ verifies finite satisfiability.
+
+For~(3), fix $w \in \Sigma^{<\omega}$, $y \in K$, and $\delta > 0$. Lemma~\ref{lem:detector}(1) supplies $a \in S$ with $\|T_a z - y\| \le 1 + \delta$ for all $z \in K$. Then $\{b \in \Omega : b_w \in T_a(K)\} \subseteq \{b \in \Omega : \|b_w - y\| \le 1 + \delta\}$, placing the latter set in $\mathcal{U}$.
+\end{proof}
+
+Fix once and for all an ultrafilter $\mathcal{U}$ on $\Omega$ satisfying Proposition~\ref{prop:ultra}. Because $K$ is weakly compact, every function $\Phi : \Omega \to K$ admits a unique weak ultralimit $\wlim_{b \to \mathcal{U}} \Phi(b) \in K$. The maps $T_s$ need not be weakly continuous, so we never interchange them with a weak limit. Below we first compute a point of $K$ for each $b$, and only then take the weak ultralimit.
+
+\section{The Switching Tree}\label{sec:tree}
+
+The rest of the proof uses one result about trees, Theorem~\ref{thm:tree} below. In this section we state it and explain why it is true. Appendix~\ref{app:tree} contains the construction and the complete proof. The scheme adapts~\cite[Sections~4--5]{Ope26} to semigroups; see also the exposition in~\cite[Sections~4--6]{Tan26}.
+
+\subsection{A Tree of Depth One}\label{subsec:depth-one}
+
+We first look at a tree of depth one, where the main estimate is short. Let the root have children $1, \dots, L$ from left to right, with outputs $y_h \in K$ and weights $\alpha_h > 0$ of sum one, and let $b \in K$ be the switched value of every child. We switch the children from right to left. Let $U_v$ and $V_v$ be the root outputs immediately before and after we switch the child~$v$. Then
+\begin{equation}\label{eq:depth-one}
+  U_v = \sum_{h \le v} \alpha_h y_h + \Bigl( \sum_{h > v} \alpha_h \Bigr) b,
+  \qquad
+  V_v = \sum_{h < v} \alpha_h y_h + \Bigl( \sum_{h \ge v} \alpha_h \Bigr) b .
+\end{equation}
+We choose the children one after another, so that $y_v$ has distance at most about one from $b$ and from every earlier $y_h$. Since $U_v$ contains $y_v$ with weight $\alpha_v$, this gives $\|y_v - U_v\| \le 1 - \alpha_v$, up to a small error. We also choose $y_v$ and a unit functional $f_v$ such that $f_v(y_v - z) \ge 1$, again up to a small error, for every convex combination $z$ of $b$ and the earlier $y_h$. The point $V_v$ is such a combination. Subtracting the two estimates, we obtain
+\[
+  f_v(U_v - V_v) = f_v(y_v - V_v) - f_v(y_v - U_v) \ge 1 - (1 - \alpha_v) = \alpha_v,
+\]
+up to a small error. So switching the child $v$ moves the root output by almost its full weight $\alpha_v$, measured by $f_v$. We need the same estimate for every node of a deep tree.
+
+\subsection{Deep Trees}\label{subsec:tree-not}
+
+Let $\mathcal{V}$ be a rooted tree in which every node has at least one child and only finitely many children, ordered from left to right. We write $\varnothing$ for the root, $|v|$ for the depth of a node $v$ (so $|\varnothing| = 0$), and $\hat{v}$ for the parent of a nonroot node $v$. A node $s$ lies \emph{below} $v$ if $s = v$ or $v$ is an ancestor of $s$. Every nonroot node $v$ carries a weight $\alpha_v > 0$, and the weights of the children of each node have sum one. Let $W_v$ be the product of the weights on the path from the root to $v$, with $W_\varnothing = 1$. For every $N \ge |v|$, the weights $W_s$ of the nodes $s$ of depth $N$ below $v$ then have sum $W_v$.
+
+Every nonroot node $v$ also carries a label $t_v \in S$ and a point $y_v \in K$, its \emph{own output}. Outputs move up the tree as follows. If the children $c$ of a nonroot node $v$ have the outputs $H_c$, then $v$ has the output $T_{t_v}(\sum_c \alpha_c H_c)$. At the root we only take the average $\sum_c \alpha_c H_c$, and we call it the \emph{root output}.
+
+Now fix a depth $N \ge 1$ and cut the tree there. Let $s_1, \dots, s_L$ be the nodes of depth $N$ from left to right; they are the leaves of the cut tree. At first, every leaf $s$ has its own output $y_s$. By Section~\ref{sec:ultrafilter} we can give every node $l$ of the cut tree a value $b_l \in K$, depending on $N$, such that $T_{t_c}(b_c) = b_l$ for every child $c$ of $l$. We \emph{switch} a leaf $s$ by changing its output from $y_s$ to $b_{\hat{s}}$, and we switch the leaves one at a time, from right to left. If all leaves below a nonroot node $h$ are switched, then $h$ has the output $b_{\hat{h}}$, whatever the weights are.
+
+For $0 \le r \le L$, let $R_r^{(N)} \in K$ be the root output after the $r$ rightmost leaves have been switched. Let $\mathcal{R}_k$ be the set of all points $R_r^{(N)}$ with $1 \le N \le k$, and put $\mathcal{R}_0 := \emptyset$. If $v$ is a nonroot node of depth at most $N$, then the leaves below $v$ are switched directly one after another. Let $U_v^{(N)}$ and $V_v^{(N)}$ be the root outputs immediately before the first and immediately after the last of them is switched; see Figure~\ref{fig:tree}. In particular, $U_s^{(N)} = R_{r-1}^{(N)}$ and $V_s^{(N)} = R_r^{(N)}$ for the leaf $s = s_{L-r+1}$.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.97\textwidth]{fig2_switching_tree.pdf}
+\caption{The tree just before the leaves below $v$ are switched, drawn for $|v| = 2$ and $N = 3$. Every subtree to the right of the path to $v$ is fully switched, and its output is the value $b_l$ of its parent~$l$. Every subtree to the left is untouched, and its output is close to $y_h$, where $h$ is its top node. Switching the leaves below $v$ takes the root output from $U_v^{(N)}$ to $V_v^{(N)}$, and so moves it by $W_v$, up to the small error in Theorem~\ref{thm:tree}(2). The point $a_v$ is defined in Subsection~\ref{subsec:tree-idea}.}
+\label{fig:tree}
+\end{figure}
+
+\begin{theorem}[The switching tree]\label{thm:tree}
+Suppose that $\Fix(S) = \emptyset$, and let $K$ be the minimal set of Section~\ref{sec:radius}, with the norm scaled as in~\eqref{eq:unit-radius}. Then there are a tree $\mathcal{V}$ with weights, labels and own outputs as above, values $b_l$ for every depth $N \ge 1$, and for every nonroot node $v$ a unit functional $f_v \in X^*$ and a number $e_v > 0$, such that the following holds with $\delta_N := 2^{-N-10}$.
+\begin{enumerate}
+\item The numbers $e_v$ have sum at most $2^{-10}$.
+\item For every nonroot node $v$ and every $N \ge |v|$,
+\begin{equation}\label{eq:block-gap}
+  f_v\bigl(U_v^{(N)} - V_v^{(N)}\bigr) \ge W_v - 5 e_v.
+\end{equation}
+\item For every $N \ge 1$ and every node $s$ of depth $N$,
+\begin{equation}\label{eq:leaf-step}
+  \bigl\|U_s^{(N)} - V_s^{(N)}\bigr\| \le W_s (1 + \delta_N).
+\end{equation}
+\item For every nonroot node $v$ and all $r_1, r_2 \in \mathcal{R}_{|v|-1}$,
+\begin{equation}\label{eq:late-blind}
+  |f_v(r_1 - r_2)| \le 2 e_v.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+Part~(2) says that every block of leaves moves the root output by at least its full weight, up to the error $5 e_v$, and by part~(1) these errors have a small sum. Part~(3) says that a single leaf does not move it by more than about its weight. By part~(4), the functional $f_v$ hardly distinguishes the root outputs of smaller depths. Section~\ref{sec:contradictions} and Appendix~\ref{app:direct} use only the tree with its weights, the points $R_r^{(N)}$ and these four statements.
+
+\subsection{Why the Theorem Holds}\label{subsec:tree-idea}
+
+We build the tree level by level. After each level~$k$ we switch the leaves of depth~$k$, and only then do we choose level $k + 1$. The own output of $v$ has the form $y_v = T_{t_v}(x_v)$ with an anchor $x_v$ from Section~\ref{sec:anchor}, and by Proposition~\ref{prop:adaptive} we can choose the children $c$ of $v$ such that $\sum_c \alpha_c y_c$ is very close to $x_v$. So the output of an untouched subtree with top node $h$ is close to $y_h$. For an ancestor $l$ of $v$, let the \emph{image of $y_v$ at $l$} be the point that we obtain from $y_v$ when we apply the maps $T_{t_c}$ of all nodes $c$ strictly between $v$ and $l$, from the bottom to the top. Let $a_v$ be the image of $y_v$ at the root. When we choose a node $v$, we make two demands. They are the two demands of the tree of depth one.
+
+\smallskip
+\noindent\textbf{Demand 1 (Not too far from finished outputs).}
+Every finished subtree to the left of the path to $v$ hangs at some ancestor $l$ of $v$. The image of $y_v$ at $l$ must have distance at most $1 + e_v$ from the output of this subtree. Also, $a_v$ must have distance at most $1 + e_v$ from every point of $\mathcal{R}_{|v|-1}$. By Lemmas~\ref{lem:tails} and~\ref{lem:detector}(1), this holds as soon as $t_v$ lies in a suitable tail.
+
+\smallskip
+\noindent\textbf{Demand 2 (Far from every root output that can still occur).}
+When we choose $v$, we do not yet know the weights of $v$ and its siblings. We also do not know the switched values, because they are chosen only after the tree is complete down to depth $N$. But $V_v^{(N)}$ will be within $e_v$ of a point $z_v \in K$ that depends only on these weights and on the switched values. For each choice of the weights we take the weak ultralimit of $z_v$ along the ultrafilter $\mathcal{U}$ of Section~\ref{sec:ultrafilter}. These limits form a norm-compact set, and we add the finite set $\mathcal{R}_{|v|-1}$ to it. Proposition~\ref{prop:adaptive} gives one unit functional $f_v$ with $f_v(a_v - z) \ge 1 - e_v$ for every point $z$ of this larger set. Since $f_v$ is weakly continuous, we can later choose the switched values such that $f_v(a_v - z_v) \ge 1 - 2 e_v$ for every nonroot node $v$ of depth at most $N$.
+
+\smallskip
+Part~(4) follows at once. For $r \in \mathcal{R}_{|v|-1}$, the two demands give $1 - e_v \le f_v(a_v - r) \le \|a_v - r\| \le 1 + e_v$, and we subtract these estimates for $r_1$ and $r_2$. For part~(3), only one term of weight $W_s$ changes when we switch the leaf $s$. It changes from $y_s$ to $b_{\hat{s}}$, and these points have distance at most $1 + \delta_N$.
+
+For part~(2), consider the moment in Figure~\ref{fig:tree}. A subtree to the right of the path hangs at some ancestor $l$ of $v$ and has the output $b_l$, and the values $b_l$ can be chosen within $1 + e_v$ of the image of $y_v$ at $l$. A subtree to the left satisfies almost the same bound by Demand~1. The subtree of $v$ itself is untouched, so its output is almost $y_v$, and it enters the root output with weight $W_v$. The maps are nonexpansive, and therefore
+\begin{equation}\label{eq:U-near}
+  \bigl\|U_v^{(N)} - a_v\bigr\| \le 1 - W_v + 2 e_v.
+\end{equation}
+After the leaves below $v$ have been switched, Demand~2 applies. The point $z := z_v$ satisfies
+\begin{equation}\label{eq:V-far}
+  \bigl\|V_v^{(N)} - z\bigr\| \le e_v
+  \qquad \text{and} \qquad
+  f_v(a_v - z) \ge 1 - 2 e_v.
+\end{equation}
+We subtract as in the tree of depth one and use $\|f_v\| = 1$:
+\begin{equation}\label{eq:gap-calc}
+\begin{aligned}
+  f_v\bigl(U_v^{(N)} - V_v^{(N)}\bigr)
+  &= f_v(a_v - z) + f_v\bigl(z - V_v^{(N)}\bigr) - f_v\bigl(a_v - U_v^{(N)}\bigr) \\
+  &\ge (1 - 2 e_v) - e_v - (1 - W_v + 2 e_v) = W_v - 5 e_v.
+\end{aligned}
+\end{equation}
+Appendix~\ref{app:tree} constructs the tree and proves~\eqref{eq:U-near} and~\eqref{eq:V-far}.
+
+\section{The Lipschitz Curve and the End of the Proof}\label{sec:contradictions}
+
+The end of the proof rests on a conflict between two facts. The functionals $f_v$ of deep nodes hardly see the space $Y$ spanned by the differences of root outputs (Lemma~\ref{lem:vanish}). But each node $v$ has a vector $d_v \in Y$, minus the slope of the path of root outputs across the block below $v$, and $f_v(d_v)$ is almost one for most nodes, counted with their weights (Lemma~\ref{lem:convex-tree}). Precisely, let
+\begin{equation}\label{eq:Y-def}
+  Y := \clspan\left\{ r_1 - r_2 : r_1, r_2 \in \bigcup_{N=1}^\infty \mathcal{R}_N \right\} \subseteq X.
+\end{equation}
+
+The next lemma is as in~\cite[Section~5]{Ope26}; see also~\cite[Lemma~8.1]{Tan26}.
+
+\begin{lemma}[The functionals $f_v$ tend to zero at each point of $Y$]\label{lem:vanish}
+For every fixed vector $y \in Y$,
+\begin{equation}\label{eq:fv-vanish}
+  \lim_{k \to \infty} \sup_{\substack{v \in \mathcal{V} \\ |v| = k}} |f_v(y)| = 0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $r_1, r_2 \in \mathcal{R}_{N_0}$, and let $v \in \mathcal{V}$ be a node of depth $k > N_0$. Both points lie in $\mathcal{R}_{k-1}$, so Theorem~\ref{thm:tree}(4) yields
+\begin{equation}\label{eq:fv-sand}
+  |f_v(r_1 - r_2)| \le 2 e_v.
+\end{equation}
+By Theorem~\ref{thm:tree}(1) the numbers $e_v$ have a finite sum, so $\sup_{|v|=k} e_v \to 0$ as $k \to \infty$. Thus~\eqref{eq:fv-vanish} holds on finite linear combinations of differences $r_1 - r_2$. Since $\|f_v\| = 1$, it extends by continuity to all of $Y$.
+\end{proof}
+
+The weak limits at fixed nodes in the next lemma adapt~\cite[Section~7]{Tan26}. Up to and including that lemma, we use only that $C$ is weakly compact and that $\Fix(S) = \emptyset$.
+
+Fix a free ultrafilter $\mathcal{W}$ on $\N$. For each nonroot node $v \in \mathcal{V}$ and every $N \ge |v|$, set
+\begin{equation}\label{eq:dvN-def}
+  d_v^{(N)} := \frac{U_v^{(N)} - V_v^{(N)}}{W_v} \in Y \cap \frac{K - K}{W_v}.
+\end{equation}
+For fixed $v$, we have $W_v > 0$, the rescaled set $(K - K)/W_v$ is weakly compact, and $Y$ is weakly closed. Therefore the weak ultralimit
+\begin{equation}\label{eq:dv-def}
+  d_v := \wlim_{N \to \mathcal{W}} d_v^{(N)} \in Y
+\end{equation}
+exists for every nonroot node $v \in \mathcal{V}$.
+
+\begin{lemma}[The limit vectors $d_v$]\label{lem:convex-tree}
+The family $\{d_v : v \in \mathcal{V} \setminus \{\varnothing\}\} \subseteq Y$ has the following properties.
+\begin{enumerate}
+\item $\|d_v\| \le 1$ for every nonroot $v \in \mathcal{V}$;
+\item $d_v = \sum_{\hat{h}=v} \alpha_h d_h$ for every nonroot $v \in \mathcal{V}$, and hence for every $n > |v|$,
+\begin{equation}\label{eq:dv-avg}
+  d_v = \sum_{\substack{w \text{ below } v \\ |w|=n}} \frac{W_w}{W_v} d_w;
+\end{equation}
+\item The numbers $f_v(d_v)$ satisfy
+\begin{equation}\label{eq:deficit-sum}
+  0 \le W_v \bigl(1 - f_v(d_v)\bigr) \le 5 e_v \quad (v \in \mathcal{V} \setminus \{\varnothing\}),
+  \qquad
+  \sum_{n=1}^\infty \sum_{|v|=n} W_v \bigl(1 - f_v(d_v)\bigr) \le 5 \cdot 2^{-10} < \infty.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For any $N \ge |v|$, the block below $v$ telescopes to $U_v^{(N)} - V_v^{(N)} = \sum_{s \text{ below } v,\, |s|=N} (U_s^{(N)} - V_s^{(N)})$. By~\eqref{eq:leaf-step},
+\begin{equation}\label{eq:dvN-norm}
+  \|d_v^{(N)}\| \le \frac{1}{W_v} \sum_{\substack{s \text{ below } v \\ |s|=N}} W_s (1 + \delta_N) = 1 + \delta_N.
+\end{equation}
+Weak lower semicontinuity of the norm yields $\|d_v\| \le \lim_{N \to \mathcal{W}} (1 + \delta_N) = 1$. For any $N > |v|$, the child blocks partition the block below $v$, so $U_v^{(N)} - V_v^{(N)} = \sum_{\hat{h}=v} (U_h^{(N)} - V_h^{(N)})$. Dividing by $W_v$ and taking the weak ultralimit gives $d_v = \sum_{\hat{h}=v} \alpha_h d_h$, and induction produces~\eqref{eq:dv-avg}. Finally,~\eqref{eq:block-gap} gives $f_v(d_v^{(N)}) \ge 1 - 5 e_v / W_v$ for all $N \ge |v|$. Passing to $\mathcal{W}$ gives $f_v(d_v) \ge 1 - 5 e_v / W_v$. Since $f_v(d_v) \le \|d_v\| \le 1$, summing over all nonroot nodes proves~\eqref{eq:deficit-sum}.
+\end{proof}
+
+We now let $N \to \infty$ and obtain a curve from the paths of root outputs. Assign to each node $v \in \mathcal{V}$ a half-open interval $I_v = [\ell_v, r_v) \subseteq [0, 1)$ of length $W_v$ inductively. Set $I_\varnothing := [0, 1)$. For each node $u$ with children $h_1, \dots, h_m$, listed from left to right, partition $I_u = [\ell_u, r_u)$ into consecutive half-open subintervals of lengths $W_{h_m}, W_{h_{m-1}}, \dots, W_{h_1}$ in reverse (right-to-left switching) order:
+\begin{equation}\label{eq:Iv-part}
+  I_{h_m} = [\ell_u, \ell_u + W_{h_m}), \quad \dots, \quad I_{h_1} = [r_u - W_{h_1}, r_u).
+\end{equation}
+
+\begin{theorem}[A Lipschitz curve that is differentiable almost nowhere]\label{thm:curve}
+Let $X$ be an arbitrary Banach space, and let $K \subseteq X$ be an inclusion-minimal nonempty weakly compact convex $S$-invariant subset for a fixed-point-free nonexpansive representation of an algebraically left reversible semigroup $S$ on $K$. Then there exists a $1$-Lipschitz curve $\widetilde{\gamma} : [0, 1] \to K$ in the original norm of $X$ that is norm-nondifferentiable at Lebesgue-almost every point of $[0, 1]$.
+\end{theorem}
+
+\begin{proof}
+The idea is as follows. The slope of the curve $\gamma$ over the interval $I_v$ will be $-d_v$. By Lemma~\ref{lem:convex-tree}(3) the number $f_v(d_v)$ is close to one for most deep nodes, counted with their weights. If $\gamma$ had a derivative at a point $t$, then the slopes over the intervals that contain $t$ would converge to it. So the derivative would lie in $Y$, where the functionals $f_v$ tend to zero by Lemma~\ref{lem:vanish}. Then $f_v(d_v)$ would tend to zero along these intervals, and this is impossible for almost every $t$. For this argument we must first know that the intervals $I_v$ shrink to $t$.
+
+By Lemmas~\ref{lem:scalars} and~\ref{lem:tails} we may assume that $X$ is a real space and that $S$ has an identity which acts as $\id_K$. We work first in the rescaled norm of~\eqref{eq:unit-radius}, where $r_K = 1$. As noted earlier, Sections~\ref{sec:radius}--\ref{sec:tree}, Appendix~\ref{app:tree} and Lemmas~\ref{lem:vanish}--\ref{lem:convex-tree} use only weak compactness of $K$ and $\Fix(S) = \emptyset$. Retain the reverse-ordered intervals $I_v = [\ell_v, r_v) \subseteq [0, 1)$ from~\eqref{eq:Iv-part}; for every internal node $u$, the closed child intervals $[\ell_h, r_h]$ cover $[\ell_u, r_u]$. At depth $N \ge 1$, the leaf intervals $I_{s_L}, I_{s_{L-1}}, \dots, I_{s_1}$ partition $[0, 1)$ left to right in exact switching order, with endpoints $0 = t_0 < t_1 < \dots < t_L = 1$ such that $I_{s_{L-r+1}} = [t_{r-1}, t_r)$ has length $W_{s_{L-r+1}}$. Let $\gamma_N : [0, 1] \to K$ be the piecewise-linear curve with $\gamma_N(t_r) := R_r^{(N)}$ ($0 \le r \le L$), linear on each $[t_{r-1}, t_r]$. On $I_s = [t_{r-1}, t_r)$ with $s = s_{L-r+1}$, we have $\gamma_N(t_{r-1}) = U_s^{(N)}$ and $\gamma_N(t_r) = V_s^{(N)}$. By~\eqref{eq:leaf-step}, $\gamma_N$ is $(1 + \delta_N)$-Lipschitz on $[0, 1]$ and maps into the convex set $K$.
+
+Using our free ultrafilter $\mathcal{W}$ on $\N$ and weak compactness of $K$, put
+\begin{equation}\label{eq:gamma-def}
+  \gamma(t) := \wlim_{N \to \mathcal{W}} \gamma_N(t) \in K \qquad (t \in [0, 1]).
+\end{equation}
+Weak lower semicontinuity of the norm gives $\|\gamma(t) - \gamma(t')\| \le \lim_{N \to \mathcal{W}} (1 + \delta_N)|t - t'| = |t - t'|$, so $\gamma : [0, 1] \to K$ is $1$-Lipschitz in the rescaled norm. For any nonroot node $v \in \mathcal{V}$ and any $N \ge |v|$, the closed interval $[\ell_v, r_v]$ is the union of the closures of the consecutive leaf intervals below $v$, so $\gamma_N(\ell_v) = U_v^{(N)}$ and $\gamma_N(r_v) = V_v^{(N)}$. Passing to $\mathcal{W}$ gives
+\begin{equation}\label{eq:gamma-secant}
+  \frac{\gamma(\ell_v) - \gamma(r_v)}{r_v - \ell_v}
+  = \wlim_{N \to \mathcal{W}} \frac{U_v^{(N)} - V_v^{(N)}}{W_v} = d_v \in Y \qquad (v \in \mathcal{V} \setminus \{\varnothing\}).
+\end{equation}
+
+We claim that $W_{v_k} \to 0$ along every infinite branch $\varnothing = v_0, v_1, v_2, \dots$ of $\mathcal{V}$. Suppose instead that $W_{v_k} \ge \eta > 0$ for all $k \ge 1$. Because $[\ell_{v_{k+1}}, r_{v_{k+1}}] \subseteq [\ell_{v_k}, r_{v_k}]$, the monotone endpoints converge to limits $\ell^* := \lim \ell_{v_k}$ and $r^* := \lim r_{v_k}$ with $r^* - \ell^* \ge \eta > 0$. Since $\gamma$ is $1$-Lipschitz, $\gamma(\ell_{v_k}) \to \gamma(\ell^*)$ and $\gamma(r_{v_k}) \to \gamma(r^*)$ in norm. By~\eqref{eq:gamma-secant}, $d_{v_k} \to d^* := (\gamma(\ell^*) - \gamma(r^*))/(r^* - \ell^*) \in Y$ in norm. Lemma~\ref{lem:vanish} gives $f_{v_k}(d^*) \to 0$, so $f_{v_k}(d_{v_k}) = f_{v_k}(d^*) + f_{v_k}(d_{v_k} - d^*) \to 0$. On the other hand, Lemma~\ref{lem:convex-tree}(3) gives $f_{v_k}(d_{v_k}) \ge 1 - 5 e_{v_k}/W_{v_k} \ge 1 - 5 e_{v_k}/\eta \to 1$, a contradiction. Thus $r_{v_k} - \ell_{v_k} = W_{v_k} \to 0$ along every infinite branch.
+
+Let $E_0 \subset [0, 1]$ be the countable set of all endpoints $\{\ell_v, r_v : v \in \mathcal{V}\} \cup \{0, 1\}$. For each $n \ge 1$, put $g_n(t) := 1 - f_{v_n(t)}(d_{v_n(t)}) \ge 0$ for $t \in [0, 1] \setminus E_0$ (where $v_n(t) \in \mathcal{V}$ is the unique level-$n$ node with $t \in (\ell_{v_n(t)}, r_{v_n(t)})$) and $g_n(t) := 0$ on $E_0$. Each $g_n$ is measurable. By Lemma~\ref{lem:convex-tree}(3) and monotone convergence,
+\begin{equation}\label{eq:mct-curve}
+  \int_0^1 \sum_{n=1}^\infty g_n(t)\,dt = \sum_{n=1}^\infty \sum_{|v|=n} W_v \bigl(1 - f_v(d_v)\bigr) \le 5 \cdot 2^{-10} < \infty.
+\end{equation}
+Hence there exists a Lebesgue-conull set $G \subseteq [0, 1] \setminus E_0$ on which
+\begin{equation}\label{eq:conull-G}
+  \lim_{n \to \infty} f_{v_n(t)}(d_{v_n(t)}) = 1, \qquad \lim_{n \to \infty} \bigl(r_{v_n(t)} - \ell_{v_n(t)}\bigr) = 0.
+\end{equation}
+Suppose $\gamma$ were norm-differentiable at some $t \in G$ with derivative $\gamma'(t) \in X$. Writing $\ell_n := \ell_{v_n(t)} < t < r_n := r_{v_n(t)}$, norm differentiability gives
+\begin{equation}\label{eq:diff-split}
+  \gamma(r_n) - \gamma(\ell_n) = \bigl(\gamma(r_n) - \gamma(t)\bigr) + \bigl(\gamma(t) - \gamma(\ell_n)\bigr) = (r_n - \ell_n)\gamma'(t) + o(r_n - \ell_n).
+\end{equation}
+By~\eqref{eq:gamma-secant}, $d_{v_n(t)} = -(\gamma(r_n) - \gamma(\ell_n))/(r_n - \ell_n) \to -\gamma'(t)$ in norm. Because $Y$ is norm-closed, $-\gamma'(t) \in Y$. Lemma~\ref{lem:vanish} then implies $f_{v_n(t)}(-\gamma'(t)) \to 0$, and hence
+\begin{equation}\label{eq:curve-contra}
+  f_{v_n(t)}(d_{v_n(t)}) = f_{v_n(t)}(-\gamma'(t)) + f_{v_n(t)}\bigl(d_{v_n(t)} + \gamma'(t)\bigr) \xrightarrow{n \to \infty} 0,
+\end{equation}
+contradicting~\eqref{eq:conull-G}. Thus $\gamma$ is norm-nondifferentiable at every $t \in G$. Finally, in the original unrescaled norm of $X$, $\gamma$ is $r_K$-Lipschitz. Setting $\widetilde{\gamma}(t) := \gamma(0) + \min(1, 1/r_K)(\gamma(t) - \gamma(0))$ stays inside $K$ by convexity and gives a $1$-Lipschitz curve in the original norm that is norm-nondifferentiable at every point of $G$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(1)]
+If $\Fix(S) = \emptyset$, Theorem~\ref{thm:curve} constructs a $1$-Lipschitz curve $\widetilde{\gamma} : [0, 1] \to K \subseteq C$ whose set of norm-differentiability points has Lebesgue measure zero, which contradicts condition~(d).
+\end{proof}
+
+Conversely, Theorem~\ref{thm:main}(1) and Proposition~\ref{prop:one-class}(2) together imply that a fixed-point-free action as in Theorem~\ref{thm:curve} forces a Lipschitz curve in $K$ that is differentiable at no point of $[0,1)$. In this sense the two theorems are equivalent.
+
+\section{Retractions onto the Fixed Points}\label{sec:retractions}
+
+We now prove parts~(2) and~(3) of Theorem~\ref{thm:main} together with Theorem~\ref{thm:ergodic}. The argument adapts Bruck's compact-semigroup pairwise-distance minimization~\cite{Bru73b},~\cite[Theorem~3 and Remark~1]{Bru74} and Saeidi's averaging over an invariant mean~\cite{Sae12},~\cite[Corollaries~3.12--3.13]{Bor26}.
+
+We also use that Theorem~\ref{thm:main}(1) applies to every nonempty closed convex $S$-invariant subset $M$ of $C$. Such a set is weakly compact, and it satisfies condition~(d), because every Lipschitz curve in $M$ is a Lipschitz curve in $C$.
+
+\medskip
+\noindent\emph{Idea of the proof of Theorem~\ref{thm:main}(2).} This is Bruck's argument. Let $F := \Fix(S)$, and let $\mathcal{C}$ be the set of all nonexpansive maps $P : C \to C$ that fix every point of $F$ and map every closed convex $S$-invariant set into itself. The set $\mathcal{C}$ is convex, closed under composition, and compact for pointwise weak convergence. By Zorn's lemma it contains a map $P$ with the following minimality property: if $Q \in \mathcal{C}$ and $\|Qx - Qy\| \le \|Px - Py\|$ for all $x, y \in C$, then equality holds for all $x, y$. Now let $a \in C$. The set $\{Q(Pa) : Q \in \mathcal{C}\}$ is closed, convex and $S$-invariant, so by part~(1) it contains a point $c = Q(Pa) \in F$. The map $Q \circ P$ belongs to $\mathcal{C}$ and fixes $c$. By minimality, $\|Pa - c\| = \|QPa - QPc\| = 0$, and so $Pa = c \in F$. Hence $P$ is the required retraction. Appendix~\ref{app:retraction} gives the details.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(3)]
+Let $D \subseteq C$ be a nonempty nonexpansive retract of $C$ with nonexpansive retraction $R : C \to D$, and let $\{T_s\}_{s \in S}$ act nonexpansively on $D$. Define $\widetilde{T}_s : C \to C$ by $\widetilde{T}_s(x) := T_s(R x)$. Each $\widetilde{T}_s$ is nonexpansive. Since $T_u(R x) \in D$ and $R|_D = \id_D$,
+\begin{equation}\label{eq:tilde-action}
+  \widetilde{T}_p(\widetilde{T}_u x) = T_p(R(T_u(R x))) = T_p(T_u(R x)) = T_{pu}(R x) = \widetilde{T}_{pu}(x) \qquad (p, u \in S,\; x \in C).
+\end{equation}
+Thus $\{\widetilde{T}_s\}_{s \in S}$ is a nonexpansive representation of $S$ on $C$ with $\Fix_C(\widetilde{S}) = \Fix_D(S)$, because $x = T_s(R x) \in D$ forces $R x = x$ and $T_s x = x$. Parts~(1) and~(2) give a nonexpansive retraction $P : C \to \Fix_D(S)$ preserving every closed convex $\widetilde{S}$-invariant subset of $C$. Set $P_D := P|_D : D \to \Fix_D(S)$. Because $D = \{x \in C : R x = x\}$ is norm-closed in $C$, every relatively norm-closed convex $S$-invariant subset $M \subseteq D$ is norm-closed and convex in $C$, and satisfies $\widetilde{T}_s(x) = T_s(R x) = T_s x \in M$ for all $x \in M$. Therefore $P_D(M) = P(M) \subseteq M$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ergodic}]
+(1) We have $s_1 S_r = s_2 S_r = S_r$, so $S_r$ is left reversible. Right translation by $s_i$ turns every function $\phi$ into the constant $\phi(s_i)$. A right invariant mean would therefore give $\phi(s_1) = \phi(s_2)$ for all $\phi$, so none exists. The maps $R_1$ and $R_2$ are nonexpansive retractions onto $F = [0, 1] \times \{0\}$ with $R_i \circ R_j = R_j$, so they form a representation of $S_r$ with $\Fix(S_r) = F$. Every retraction $P : C \to F$ satisfies $P R_i = R_i$, because $R_i(C) \subseteq F$. Since $R_1(0, 1) = (0, 0)$ and $R_2(0, 1) = (1, 0)$, we obtain $P R_1 \neq P R_2$.
+
+(2) Let $\mu$ be a right invariant mean on $\ell^\infty(S)$. For $x \in C$ let $B(x) \in C$ be the point with $\varphi(B(x)) = \mu(s \mapsto \varphi(T_s x))$ for all $\varphi \in X^*$. The map $B$ is nonexpansive, fixes every point of $\Fix(S)$, maps every closed convex $S$-invariant set into itself, and satisfies $B \circ T_t = B$ for all $t \in S$, because $\mu$ is right invariant. Appendix~\ref{app:mean} gives the details. Let $P$ be the retraction of Theorem~\ref{thm:main}(2), and put $Q := P \circ B$. Then $Q T_t = P B T_t = P B = Q$, and $T_t Q = Q$ because $Q(C) \subseteq \Fix(S)$. The map $Q$ preserves the closed convex $S$-invariant sets because $P$ and $B$ do.
+\end{proof}
+
+\section{Remaining Proofs}\label{sec:companions}
+
+\begin{proof}[Proof of Theorem~\ref{thm:groups}]
+Every group $G$ satisfies $a G = G = b G$ for all $a, b \in G$ and is therefore algebraically left reversible. When $T_e = \id_D$, the identities $T_g \circ T_{g^{-1}} = T_{g^{-1}} \circ T_g = \id_D$ together with nonexpansiveness of $T_g$ and $T_{g^{-1}}$ force each $T_g$ to be a surjective isometry of $D$. In general, $T_e^2 = T_e$ is a nonexpansive retraction onto $D_0 := T_e(D)$ on which each $T_g$ restricts to a surjective isometry. Theorem~\ref{thm:main}(3) applies directly to $\{T_g\}_{g \in G}$ on $D$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:directed}]
+Let $S$ be the subsemigroup of nonexpansive self-maps of $C$ generated under composition by $\{r_F : F \in \mathcal{F}\}$. To check algebraic left reversibility, take any two words $w_1, w_2 \in S$:
+\begin{equation}\label{eq:ret-words}
+  w_1 = r_{A_1} \circ \cdots \circ r_{A_p}, \qquad w_2 = r_{B_1} \circ \cdots \circ r_{B_q} \qquad (A_i, B_j \in \mathcal{F}).
+\end{equation}
+Because $\mathcal{F}$ is directed downward by inclusion, finite induction yields $F_0 \in \mathcal{F}$ with
+\begin{equation}\label{eq:F0-inter}
+  F_0 \subseteq \Bigl(\bigcap_{i=1}^p A_i\Bigr) \cap \Bigl(\bigcap_{j=1}^q B_j\Bigr).
+\end{equation}
+For every $x \in C$, we have $r_{F_0}(x) \in F_0 \subseteq A_i$ for all $i$. Every $r_{A_i}$ fixes $r_{F_0}(x)$, so $w_1 \circ r_{F_0} = r_{F_0}$. By the same argument, $w_2 \circ r_{F_0} = r_{F_0}$, which places $r_{F_0} \in w_1 S \cap w_2 S$. Also, $x \in \Fix(S)$ iff $r_F(x) = x$ for all $F \in \mathcal{F}$, which holds iff $x \in \bigcap_{F \in \mathcal{F}} F$ (whether or not the sets $F$ are convex or weakly closed). A closed convex set $M \subseteq C$ is $S$-invariant iff $r_F(M) \subseteq M$ for all $F \in \mathcal{F}$. Theorem~\ref{thm:main}(1)--(2) applied to $S$ on $C$ then yields the nonempty intersection and retraction $P$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:counterexamples}]
+(1) On $\ell^\infty(S_0)$ all right translations are the identity, so every mean is right invariant and $S_0$ is right amenable. The constant maps $T_{e_1} := 0$ and $T_{e_2} := 1$ on $[0,1]$ satisfy $T_x T_y = T_x = T_{xy}$, and they have no common fixed point. If $\pi : S \to S_0$ is a surjective homomorphism, then $s \mapsto T_{\pi(s)}$ is an action of $S$ without a common fixed point. For $F_\kappa^+$ fix a generator $g_0$, and send a word to $e_1$ if its first letter is $g_0$ and to $e_2$ otherwise.
+
+(2) The space $\ell^1(\N) \cong c_0^*$ is a separable dual space, so it satisfies~(c) by Appendix~\ref{app:sep-dual}. The simplex $C$ is not weakly compact, because a weak cluster point of the unit vectors $e_n \in C$ would have all coordinates equal to~$0$. The shift $T$ is an affine isometry of $C$, and a fixed point of $T$ would also have all coordinates equal to~$0$.
+
+(3) This is Alspach's map~\cite{Als81}. Put $\phi_1(u) := \min(2, 2u)$ and $\phi_2(u) := \max(0, 2u - 2)$. Both functions are nondecreasing on $[0,2]$ and $\phi_1(u) + \phi_2(u) = 2u$, which makes $T$ an isometry of $C$. A fixed point $f$ could take only the values $0$ and $2$, and its integral over every dyadic interval would equal the length of that interval, which is impossible. Appendix~\ref{app:alspach} gives the details.
+
+(4) The rotations $A$ and $B$ are given in~\eqref{eq:so3-mats}. Modulo~$5$ the integer matrices $5A$ and $5B$ have rank one, and the column space of a word modulo~$5$ depends only on its first letter. Hence $AS \cap BS = \emptyset$, and part~(1) gives the action on $[0,1]$. The right ideal $sS$ is dense because the powers of $s$ return arbitrarily close to the identity in the compact group $\SO(3)$. Appendix~\ref{app:rotations} gives the details.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:hereditary} and Remark~\ref{cor:recovery}]
+If $C$ is weakly compact and convex and satisfies one of the conditions~(a)--(d), then every nonempty closed convex subset of $C$ is weakly compact and satisfies~(d), as we saw in Section~\ref{sec:retractions}. Theorem~\ref{thm:main}(1) therefore applies to every nonexpansive representation on such a subset, and it remains to check the condition for the sets in Corollary~\ref{cor:hereditary}.
+
+Closed subspaces of reflexive spaces are reflexive, so the sets of the first kind satisfy~(a). Appendix~\ref{app:spaces} proves the Radon--Nikod\'ym property for separable duals and for spaces with a countable unconditional Schauder basis that contain no copy of $c_0$. By Proposition~\ref{prop:one-class}(1), every weakly compact convex subset of such a space satisfies~(d). The space $\ell^1(\Gamma)$ has the Schur property, so its weakly compact subsets are norm compact. The elements of a norm-compact subset have countable joint support, so $C$ lies in a copy of the separable dual space $\ell^1(\N)$ and satisfies~(d). (For such sets the result also follows from normal structure and Lim's theorem.) Finally, for Remark~\ref{cor:recovery} we apply Theorem~\ref{thm:main} to $\N$, to commutative semigroups (with $\id_C$ for the empty family), and to elementary amenable groups.
+\end{proof}
+
+\section{Discussion}\label{sec:discussion}
+
+Theorem~\ref{thm:main} answers Bruck's question on the weakly compact convex sets whose closed real span has the Radon--Nikod\'ym property. On these sets amenability plays no role for common fixed points or for retractions that preserve the invariant closed convex sets; right amenability enters only when we also ask for $Q T_s = Q$ (Theorem~\ref{thm:ergodic}).
+
+The method stops at the curve of Theorem~\ref{thm:curve}, which is an obstruction and not a characterization. For example, $\gamma(t) := (\sin(nt)/n)_{n \ge 1}$ is a $1$-Lipschitz curve in $c_0$ without a derivative at any point, because $\cos(nt)$ does not tend to~$0$ for any~$t$. Its closed convex hull is norm compact, so it has normal structure, and every left reversible semigroup of nonexpansive maps of this set has a common fixed point.
+
+Our first problem concerns topological semigroups: Theorem~\ref{thm:counterexamples}(4) rules out the topological form of left reversibility for actions without continuity in $s$, and we expect that continuity in $s$ repairs this.
+
+\begin{conjecture}\label{conj:topological}
+Let $S$ be a semitopological semigroup (a semigroup with a Hausdorff topology in which all translations are continuous) in which any two nonempty closed right ideals intersect. Let $S$ act by nonexpansive maps on a set $C$ as in Theorem~\ref{thm:main}, and suppose that $s \mapsto T_s x$ is norm continuous for every $x \in C$. Then $S$ has a common fixed point in $C$.
+\end{conjecture}
+
+This is a special case of a conjecture that Naderi~\cite{Nad17} states for all spaces with the weak fixed point property, under the name \emph{Bruck's generalized conjecture}, and proves for nearly uniformly convex spaces. (The closed real span of $C$ has the weak fixed point property by Theorem~\ref{thm:main}(1) with $S = \N$.) Two more cases are known. When every $T_s$ is weakly continuous, the conjecture follows from~\cite[Theorem~B]{Wis26}; it also holds when all orbits $\{T_s x : s \in S\}$ are relatively norm compact. In that case the closure $\overline{S}$ of $\{T_s : s \in S\}$ for pointwise norm convergence is a compact semigroup of nonexpansive maps with jointly continuous composition. If $c$ lies in the closures of $sS$ and of $tS$, then continuity in $s$ and compactness give $T_c = T_s U = T_t V$ with $U, V \in \overline{S}$, and passing to limits in $s$ and $t$ shows that any two principal right ideals of $\overline{S}$ intersect, so we can apply Theorem~\ref{thm:main} to $\overline{S}$. In general, the sets $D_u$ of Section~\ref{sec:anchor} may change abruptly with $u$, and this is where our proof does not carry over.
+
+\begin{question}\label{q:c0}
+Every nonexpansive map of a weakly compact convex subset of $c_0$ has a fixed point~\cite{Mau81}. Does every left reversible semigroup of nonexpansive maps of such a set have a common fixed point? More generally, and this is Bruck's own question for weakly compact sets, does his theorem hold for left reversible semigroups on every weakly compact convex set with the FPP and the CFPP?
+\end{question}
+
+\begin{question}\label{q:necessary}
+Which discrete semigroups have a common fixed point for every nonexpansive action on every set $C$ as in Theorem~\ref{thm:main}? Left reversibility is sufficient, and Theorem~\ref{thm:counterexamples}(1) excludes every semigroup that maps onto the left-zero semigroup $S_0$, with or without an added identity. Between these two cases lies, for example, the semigroup
+\[
+  S_{1,1} := \langle e, a, b, c, d \mid ac = bd = e \rangle
+\]
+with identity $e$, which is not left reversible~\cite[Section~2]{LZ20}. Does it have a common fixed point for every such action?
+\end{question}
+
+When $X$ is strictly convex, the answer is yes for $S_{1,1}$ on every weakly compact convex set $C$. In that case $C_e := T_e(C)$ is the fixed-point set of $T_e$, so it is closed and convex, and $T_a T_c = T_b T_d = \id$ on $C_e$. Hence $T_c$ and $T_d$ are isometries of $C_e$ into itself; since $X$ is strictly convex, they are affine. A norm-continuous affine map of $C_e$ is also weakly continuous, so by the Ryll-Nardzewski theorem they have a common fixed point $x \in C_e$, giving $T_a x = T_a T_c x = x$ and $T_b x = T_b T_d x = x$.
+
+\begin{question}\label{q:separable}
+Bruck's theorem also covers bounded separable sets that are not weakly compact. Lin~\cite{Lin08} constructed an equivalent norm on $\ell^1$ for which every nonexpansive map of a bounded closed convex set has a fixed point. Does every left reversible semigroup of nonexpansive maps of such a set have a common fixed point? For commuting families the answer is yes by Bruck's theorem.
+\end{question}
+
+\appendix
+
+\section{Spaces with the Radon--Nikod\'ym Property}\label{app:spaces}
+
+We verify directly that two of the classes in Corollary~\ref{cor:hereditary} satisfy condition~(c), over both $\R$ and $\C$.
+
+\subsection{Separable Dual Spaces}\label{app:sep-dual}
+
+Let $X = E^*$ be a separable dual Banach space over $\R$ or $\C$ (compare~\cite[p.~0.1]{Dav74}). By Lemma~\ref{lem:scalars}(1), $(E^*)_{\R} \cong (E_{\R})^*$ isometrically with the same separability, so we may assume $E$ is a real Banach space with $E^*$ separable. If $E = \{0\}$, then~(c) holds trivially with $H \equiv 0$. Otherwise pick a countable dense subset $\{f_n\}_{n \ge 1}$ of $S_{E^*}$, choose $x_n \in B_E$ with $f_n(x_n) > 1/2$, and set $E_1 := \clspan_{\R}\{x_n : n \ge 1\} \subseteq E$. Any $f \in S_{E^*}$ vanishing on $E_1$ satisfies $f_n(x_n) = (f_n - f)(x_n) \le \|f_n - f\|$, contradicting density of $\{f_n\}$. Hence $E_1 = E$ is separable, and $E_0 := \spann_{\Q}\{x_n : n \ge 1\}$ is a countable dense $\Q$-subspace of $E$.
+
+Let $(\Omega, \Sigma, \mu)$ be a probability space and let $\nu : \Sigma \to E^*$ be countably additive with $\|\nu(A)\| \le \mu(A)$ for all $A \in \Sigma$. For each $u \in E_0$, the scalar signed measure $\nu_u(A) := \nu(A)(u)$ satisfies $|\nu_u(A)| \le \|u\|\mu(A)$ and therefore has a $\Sigma$-measurable scalar Radon--Nikod\'ym density $g_u \in L^1(\mu)$ with $\nu(A)(u) = \int_A g_u\,d\mu$.
+
+For every $A \in \Sigma$, $u, v \in E_0$, and $q \in \Q$, we have
+\[
+  \int_A \bigl(g_{u + qv} - g_u - q g_v\bigr)\,d\mu = 0, \qquad \left|\int_A g_u\,d\mu\right| \le \|u\|\mu(A).
+\]
+Because $E_0$ and $\Q$ are countable, there is a single null set $N \in \Sigma$ ($\mu(N) = 0$) such that for every $t \in \Omega \setminus N$, the map $u \mapsto g_u(t)$ is $\Q$-linear on $E_0$ and satisfies $|g_u(t)| \le \|u\|$. By continuity, $u \mapsto g_u(t)$ extends uniquely to a bounded functional $H(t) \in B_{E^*}$ for $t \in \Omega \setminus N$. We set $H(t) := 0$ on $N$.
+
+For each fixed $f \in E^*$, density of $E_0 \cap B_E$ in $B_E$ gives
+\begin{equation}\label{eq:sep-dual-meas}
+  \|H(t) - f\| = \sup_{u \in E_0 \cap B_E} |g_u(t) - f(u)| \qquad (t \in \Omega \setminus N),
+\end{equation}
+which is a countable supremum of $\Sigma$-measurable functions and hence $\Sigma$-measurable. Fix a countable dense set $\{h_k\}_{k \ge 1} \subset E^*$. For each $m \ge 1$, the measurable balls $B_k^{(m)} := \{t \in \Omega : \|H(t) - h_k\| < 1/m\}$ cover $\Omega$. Pick $K_m$ with $\mu(\Omega \setminus \bigcup_{k=1}^{K_m} B_k^{(m)}) < 2^{-m}$, and define $\widetilde{S}_m(t) := h_k$ on $B_k^{(m)} \setminus \bigcup_{j < k} B_j^{(m)}$ ($1 \le k \le K_m$) and $0$ elsewhere. By Borel--Cantelli, $\widetilde{S}_m \to H$ $\mu$-a.e., so $H$ is strongly $\Sigma$-measurable and Bochner integrable ($\|H(t)\| \le 1$). For all $A \in \Sigma$ and $u \in E_0$, $(\int_A H\,d\mu)(u) = \int_A H(t)(u)\,d\mu(t) = \int_A g_u(t)\,d\mu(t) = \nu(A)(u)$. Density of $E_0$ in $E$ yields $\nu(A) = \int_A H\,d\mu$, verifying~(c).
+
+\subsection{Unconditional Bases without a Copy of \texorpdfstring{$c_0$}{c0}}\label{app:unc-basis}
+
+Let $X$ be a Banach space over $\Kfield \in \{\R, \C\}$ with a countable unconditional Schauder basis $(e_j)_{j \ge 1}$, coordinate functionals $(e_j^*)_{j \ge 1} \subset X^*$, and partial-sum projections $P_n(x) := \sum_{j=1}^n e_j^*(x) e_j$ (compare~\cite[Theorem~6.1, proof, Steps~1--2]{Bar26} for a direct real-scalar RNP proof). By unconditionality and the uniform boundedness principle, $\beta_1 := \sup_{\varepsilon \in \{-1, 1\}^{\N},\, N \ge 1} \|\sum_{j=1}^N \varepsilon_j e_j^*(\cdot) e_j\| < \infty$ and $\beta_2 := \sup_{n \ge 1} \|P_n\| < \infty$. Writing real multipliers in $[-1, 1]^N$ as convex combinations of $\{-1, 1\}^N$ and splitting complex multipliers into real and imaginary parts gives
+\begin{equation}\label{eq:unc-mult}
+  \left\| \sum_{j=1}^N \lambda_j a_j e_j \right\| \le U \left\| \sum_{j=1}^N a_j e_j \right\|
+  \qquad \bigl(U := 2\beta_1,\; |\lambda_j| \le 1,\; a_j \in \Kfield\bigr).
+\end{equation}
+
+We check that $(e_j)$ is boundedly complete. Suppose a scalar sequence $(a_j)$ satisfies $M := \sup_n \|\sum_{j=1}^n a_j e_j\| < \infty$ while its partial sums are not Cauchy. Pick $\delta > 0$ and indices $0 = n_0 < n_1 < n_2 < \dots$ such that the blocks $u_k := \sum_{j=n_{k-1}+1}^{n_k} a_j e_j$ satisfy $\|u_k\| \ge \delta$. (If two later partial sums have distance at least $2\delta$, then one of them has distance at least $\delta$ from the partial sum up to $n_{k-1}$.) Applying~\eqref{eq:unc-mult} with indicator multipliers on single blocks and with block-constant multipliers $c_k / \max_i |c_i|$ gives
+\begin{equation}\label{eq:c0-copy}
+  \frac{\delta}{U} \max_{1 \le k \le m} |c_k|
+  \le \left\| \sum_{k=1}^m c_k u_k \right\|
+  \le U M \max_{1 \le k \le m} |c_k|
+  \qquad (c_1, \dots, c_m \in \Kfield).
+\end{equation}
+This embeds $c_0$ isomorphically into $X$, a contradiction. Thus $(e_j)$ is boundedly complete.
+
+Put $V := \clspan_{\Kfield}\{e_j^* : j \ge 1\} \subseteq X^*$ and define $J : X \to V^*$ by $(J x)(f) := f(x)$ ($f \in V$). Clearly $\|J x\|_{V^*} \le \|x\|$. Conversely, for any $x \in X$, $n \ge 1$, and $f \in B_{X^*}$, the functional $P_n^* f = \sum_{j=1}^n f(e_j) e_j^*$ lies in $V$ with $\|P_n^* f\| \le \beta_2$, so $|f(P_n x)| = |(J x)(P_n^* f)| \le \beta_2 \|J x\|_{V^*}$. Taking the supremum over $f \in B_{X^*}$ and letting $n \to \infty$ gives $\|x\| \le \beta_2 \|J x\|_{V^*}$. For surjectivity, take any $L \in V^*$ and set $a_j := L(e_j^*)$. For every $n \ge 1$ and $f \in B_{X^*}$, $|f(\sum_{j=1}^n a_j e_j)| = |L(P_n^* f)| \le \beta_2 \|L\|_{V^*}$, so $\sup_n \|\sum_{j=1}^n a_j e_j\| \le \beta_2 \|L\|_{V^*} < \infty$. Bounded completeness implies $x := \sum_{j=1}^\infty a_j e_j$ converges in $X$ and satisfies $(J x)(e_j^*) = a_j = L(e_j^*)$ for all $j$, so $J x = L$. Thus $J : X \xrightarrow{\sim} V^*$ is a linear isomorphism onto the separable dual $V^*$. Because~(c) passes across linear isomorphisms, Subsection~\ref{app:sep-dual} establishes~(c) for $X$.
+
+\section{Conditions (a)--(d)}\label{app:direct}
+
+In this appendix we first show that conditions~(c) and~(d) of Section~\ref{subsec:results} are equivalent. Then we give second proofs of Theorem~\ref{thm:main}(1), directly from each of~(a), (b) and~(c), without using any relation between the conditions. These second proofs are not needed for the theorem.
+
+The equivalence of~(b) and~(c) is the Davis--Phelps theorem~\cite[p.~0.5, Section~2, Theorem~{[6]}]{Dav74},~\cite[p.~314, Theorem]{Egg80}. Dentability of a nonempty bounded set $B$ is often defined with points instead of slices: for every $\varepsilon > 0$ there is a point $x \in B$ with $x \notin \clco(B \setminus \overline{B}(x, \varepsilon))$. By strict Hahn--Banach separation this holds if and only if $B$ has nonempty slices of arbitrarily small diameter, as in~(b).
+
+\begin{proposition}[Conditions (c) and (d) are equivalent]\label{prop:one-class}
+Let $C$ be a nonempty bounded closed convex subset of a real Banach space $X$, and let $Z$ be the closed linear span of $C$.
+\begin{enumerate}
+\item If $X$ or $Z$ has the Radon--Nikod\'ym property, then every Lipschitz curve $\gamma : [0,1] \to C$ is norm-differentiable almost everywhere.
+\item If $Z$ does not have the Radon--Nikod\'ym property, then some Lipschitz curve $\gamma : [0,1] \to C$ is norm-differentiable at no point of $[0,1)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Let $\gamma$ be Lipschitz with constant $\Lambda > 0$, and let $\mu$ be Lebesgue measure on $[0,1)$. Put $\nu([s,t)) := \gamma(t) - \gamma(s)$ and extend $\nu$ additively to finite unions of such intervals. Then $\|\nu(A)\| \le \Lambda \mu(A)$. As in Subsection~\ref{subsec:rnp} below, $\nu$ extends to a countably additive measure on the Borel sets with the same bound. We apply the Radon--Nikod\'ym property to $\nu/\Lambda$. So $\nu$ has a Bochner integrable density $H$ with values in $X$ or in $Z$, and $\gamma(t) = \gamma(0) + \int_0^t H\,d\mu$ for all $t$. By Lebesgue's differentiation theorem for Bochner integrals, $\gamma'(t) = H(t)$ for almost every $t$.
+
+(2) \emph{A tree of differences.} The space $Z_0 := \clspan(C - C)$ has codimension at most one in $Z$, so $Z_0$ does not have the Radon--Nikod\'ym property either. By the Davis--Phelps theorem, $Z_0$ has a nonempty bounded subset $A$ whose slices all have diameter greater than $8\delta$, for some $\delta > 0$. Then
+\[
+  x \in \clco\bigl(A \setminus \overline{B}(x, 4\delta)\bigr) \qquad (x \in A),
+\]
+since otherwise a hyperplane would cut off a slice of $A$ inside $\overline{B}(x, 4\delta)$. We start from any point $x_\varnothing \in A$ and build a finitely branching tree. A node $w$ of depth $k-1$ with point $x_w \in A$ receives children $w1, \dots, wm$ with points $x_{wi} \in A$ and weights $\lambda_{wi} > 0$ of sum one, such that
+\[
+  \|x_{wi} - x_w\| \ge 4\delta \quad (1 \le i \le m), \qquad \Bigl\| \sum_{i=1}^m \lambda_{wi} x_{wi} - x_w \Bigr\| \le 2^{-k-1}\delta .
+\]
+Put $u_{wi} := x_{wi} - \sum_{j} \lambda_{wj} x_{wj}$. Then $\sum_i \lambda_{wi} u_{wi} = 0$ and $\|u_{wi}\| \ge 3\delta$. The sum of the vectors $u$ along a path from the root to a node $w$ differs from $x_w - x_\varnothing$ by at most $\delta$, so these sums are bounded. Since $\spann(C - C)$ is dense in $Z_0$, we may change the finitely many vectors of depth $k$ by at most $2^{-k}\delta/4$ each, keep $\sum_i \lambda_{wi} u_{wi} = 0$, and assume that $u_{wi} \in \spann(C - C)$. Then we still have $\|u_{wi}\| \ge 2\delta$, and the sums along paths remain bounded.
+
+\emph{Room inside $C$.} Choose $c_1, c_2, \dots \in C$ such that every $u_w$ is a finite linear combination of differences $c_i - c_j$, and put $c := \sum_{i \ge 1} 2^{-i} c_i \in C$. Let $F_k$ be the span of the finitely many vectors $u_w$ with $w$ of depth $k$. Fix a basis of $F_k$ among these vectors, and write each basis vector as a finite sum $\sum_i a_i c_i$ with $\sum_i a_i = 0$. In this way every $v \in F_k$ becomes such a sum, with coefficients $a_i$ that depend linearly on $v$. Since $F_k$ has finite dimension, there is $\rho_k > 0$ such that $|a_i| \le 2^{-i}$ for all $i$ whenever $\|v\| \le \rho_k$. In that case $c + v = \sum_i (2^{-i} + a_i) c_i$ lies in $C$.
+
+\emph{The curve.} The interval $[0,1)$ has level $0$ and belongs to the root. Suppose that every interval $J$ of level $k-1$ belongs to a node $w$ of depth $k-1$. Divide $J$ into $n_k$ equal pieces. Divide each piece into consecutive intervals whose lengths have the proportions $\lambda_{w1}, \dots, \lambda_{wm}$. These are the intervals of level $k$, the $i$-th one belongs to $wi$, and we set $d_k := u_{wi}$ on it. Put $D_k(t) := \int_0^t d_k\,d\mu \in F_k$. This function vanishes at the end points of all pieces. For $n_k \ge 2$ large enough we therefore have $\|D_k(t)\| \le 2^{-k} \rho_k$ for all $t$. Now set
+\[
+  \gamma(t) := c + \sum_{k=1}^\infty D_k(t) = \sum_{k=1}^\infty 2^{-k} \bigl( c + 2^k D_k(t) \bigr) \in C .
+\]
+The functions $M_k := d_1 + \dots + d_k$ are the sums along paths, so they are uniformly bounded, and $\gamma$ is Lipschitz.
+
+\emph{No derivative.} Let $t \in [0,1)$, and let $[\ell, r)$ be the interval of level $k$ that contains $t$. The functions $d_1, \dots, d_k$ are constant on it, and the integral of $d_j$ over it is zero for $j > k$. Hence
+\[
+  \frac{\gamma(r) - \gamma(\ell)}{r - \ell} = M_k(t) .
+\]
+The lengths $r - \ell$ tend to zero as $k \to \infty$. If $\gamma$ were differentiable at $t$, then $M_k(t)$ would converge to $\gamma'(t)$. But $\|M_k(t) - M_{k-1}(t)\| = \|d_k(t)\| \ge 2\delta$ for every $k$, a contradiction.
+\end{proof}
+
+\subsection{A Second Proof from Reflexivity}\label{subsec:reflexive}
+
+This proof follows~\cite[Section~5]{Ope26}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(1) from condition~(a)]
+Write $2 B_Y := \{d \in Y : \|d\| \le 2\}$ for the closed ball of radius~$2$ in $Y$, and fix $N \ge 1$. Each depth-$N$ leaf $s$ satisfies $\|d_s^{(N)}\| \le 1 + \delta_N \le 2$, so $d_s^{(N)} \in 2 B_Y$ and $1 + \delta_N - f_v(d_s^{(N)}) \ge 0$ for every nonroot $v$. Telescoping $U_v^{(N)} - V_v^{(N)} = \sum_{s \text{ below } v,\, |s|=N} W_s d_s^{(N)}$ and inserting~\eqref{eq:block-gap} yields
+\begin{equation}\label{eq:refl-node}
+  \sum_{\substack{s \text{ below } v \\ |s|=N}} W_s \bigl(1 + \delta_N - f_v(d_s^{(N)})\bigr)
+  = W_v(1 + \delta_N) - f_v\!\bigl(U_v^{(N)} - V_v^{(N)}\bigr) \le 5 e_v + \delta_N W_v.
+\end{equation}
+Sum~\eqref{eq:refl-node} over all nonroot nodes $v$ with $1 \le |v| \le N$ and exchange the sums:
+\begin{equation}\label{eq:refl-sum}
+  \sum_{|s|=N} W_s \sum_{\substack{v \text{ nonroot} \\ s \text{ below } v}} \bigl(1 + \delta_N - f_v(d_s^{(N)})\bigr)
+  \le 5 \sum_{1 \le |v| \le N} e_v + N \delta_N \le 5 \cdot 2^{-10} + N \cdot 2^{-N-10} < \frac{1}{2}.
+\end{equation}
+Because $\sum_{|s|=N} W_s = 1$, at least one leaf $s^*$ at depth~$N$ satisfies $f_v(d_{s^*}^{(N)}) > 1/2 + \delta_N > 1/2$ along every nonroot ancestor $v$ of $s^*$. Hence the finitely branching subtree of nodes $u \in \mathcal{V}$ admitting a point $d \in 2 B_Y$ with $f_v(d) \ge 1/2$ for $u$ itself and for all its nonroot ancestors $v$ reaches arbitrary depth. By K\H{o}nig's lemma, this subtree contains an infinite branch $\varnothing = v_0, v_1, v_2, \dots$. Since $X$ is reflexive and $Y$ is a closed subspace, $2 B_Y$ is weakly compact. The nested nonempty weakly closed sets $\{d \in 2 B_Y : f_{v_j}(d) \ge 1/2 \text{ for } 1 \le j \le k\}$ therefore share a common point $d^* \in 2 B_Y$, so $f_{v_k}(d^*) \ge 1/2$ for all $k \ge 1$. That contradicts Lemma~\ref{lem:vanish}.
+\end{proof}
+
+\subsection{A Second Proof from Dentability}\label{subsec:dentable}
+
+This proof follows~\cite[Section~8]{Tan26}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(1) from condition~(b)]
+Set $B := \{d_v : v \in \mathcal{V} \setminus \{\varnothing\}\} \subseteq Y$. This set is bounded, because $\|d_v\| \le 1$. By dentability of bounded subsets of $X$, there exist $g \in X^*$ and $a \in \R$ such that the slice $S(B, g, a) := \{d \in B : g(d) > a\}$ is nonempty and has diameter strictly below $1/2$. Pick a nonroot node $u \in \mathcal{V}$ with $d_u \in S(B, g, a)$ and put $M := \sup_{d \in B} g(d) \ge g(d_u) > a$.
+
+For every level $n > |u|$, define $A_n := \{v \in \mathcal{V} : v \text{ below } u,\; |v| = n,\; g(d_v) > a\}$ and $p_n := \sum_{v \in A_n} W_v / W_u$. Applying $g$ to~\eqref{eq:dv-avg} at $v = u$ gives
+\begin{equation}\label{eq:dent-markov}
+  g(d_u) = \sum_{\substack{v \text{ below } u \\ |v|=n}} \frac{W_v}{W_u} g(d_v) \le p_n M + (1 - p_n) a = a + p_n(M - a),
+\end{equation}
+and therefore
+\begin{equation}\label{eq:dent-mass}
+  \sum_{v \in A_n} W_v = W_u p_n \ge \kappa := W_u \frac{g(d_u) - a}{M - a} > 0 \qquad (n > |u|).
+\end{equation}
+By Lemma~\ref{lem:vanish} applied to $d_u \in Y$, pick $n_0 > |u|$ such that $|f_v(d_u)| < 1/4$ whenever $|v| = n \ge n_0$. For every $n \ge n_0$ and $v \in A_n$, we have $\|d_v - d_u\| < 1/2$, so $f_v(d_v) = f_v(d_u) + f_v(d_v - d_u) < 3/4$ and $1 - f_v(d_v) > 1/4$. Consequently,
+\begin{equation}\label{eq:dent-contra}
+  \sum_{|v|=n} W_v \bigl(1 - f_v(d_v)\bigr) \ge \frac{1}{4} \sum_{v \in A_n} W_v \ge \frac{\kappa}{4} > 0 \qquad (n \ge n_0),
+\end{equation}
+contradicting~\eqref{eq:deficit-sum}.
+\end{proof}
+
+\subsection{A Second Proof from the Radon--Nikod\'ym Property}\label{subsec:rnp}
+
+Take the intervals $I_v$ from~\eqref{eq:Iv-part}. Let $\mathcal{A}_n$ be the finite algebra generated by $\{I_v : |v| = n\}$, put $\mathcal{A} := \bigcup_{n=0}^\infty \mathcal{A}_n$, and let $\Sigma := \sigma(\mathcal{A})$ carry restricted Lebesgue probability measure $\mu$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(1) from condition~(c)]
+Define $\nu : \mathcal{A} \to Y$ by setting $\nu(I_v) := W_v d_v$ for $|v| \ge 1$ and $\nu([0, 1)) := \sum_{|v|=1} W_v d_v$, and extend $\nu$ finitely additively on each $\mathcal{A}_n$. By parent--child averaging in Lemma~\ref{lem:convex-tree}(2), this definition is consistent across levels. Given $A \in \mathcal{A}$, choose $n \ge 1$ with $A \in \mathcal{A}_n$ and split $A$ into level-$n$ cells $I_v$. Lemma~\ref{lem:convex-tree}(1) then gives $\|\nu(A)\| \le \sum_{|v|=n,\, I_v \subseteq A} W_v \|d_v\| \le \mu(A)$, so
+\begin{equation}\label{eq:nu-lip}
+  \|\nu(A) - \nu(B)\| = \|\nu(A \setminus B) - \nu(B \setminus A)\| \le \mu(A \triangle B) \qquad (A, B \in \mathcal{A}).
+\end{equation}
+
+Let $\mathcal{M} \subseteq \Sigma$ consist of all sets $E$ with $\inf_{A \in \mathcal{A}} \mu(E \triangle A) = 0$. Clearly $\mathcal{A} \subseteq \mathcal{M}$. By continuity of the finite measure $\mu$, the family $\mathcal{M}$ is closed under complements and countable unions, hence $\mathcal{M} = \Sigma$. Since $Y$ is complete, $\nu$ extends uniquely to $\nu : \Sigma \to Y$ satisfying $\|\nu(E) - \nu(F)\| \le \mu(E \triangle F)$ and $\|\nu(E)\| \le \mu(E)$ for all $E, F \in \Sigma$.
+
+To verify finite additivity, take disjoint $E_1, E_2 \in \Sigma$ and sequences $A_{1, j}, A_{2, j} \in \mathcal{A}$ with $\mu(E_i \triangle A_{i, j}) \to 0$. Because union and intersection are continuous in the symmetric-difference pseudometric, we have $\mu((E_1 \cup E_2) \triangle (A_{1, j} \cup A_{2, j})) \to 0$ and $\mu(A_{1, j} \cap A_{2, j}) \to \mu(E_1 \cap E_2) = 0$. We pass to the limit in
+\[
+  \nu(A_{1, j} \cup A_{2, j}) + \nu(A_{1, j} \cap A_{2, j}) = \nu(A_{1, j}) + \nu(A_{2, j})
+\]
+to conclude that $\nu(E_1 \cup E_2) = \nu(E_1) + \nu(E_2)$. Now let $(E_k)$ be any pairwise disjoint sequence in $\Sigma$. Finite additivity gives
+\[
+  \Bigl\|\nu\Bigl(\bigsqcup_{k=1}^\infty E_k\Bigr) - \sum_{k=1}^M \nu(E_k)\Bigr\| = \Bigl\|\nu\Bigl(\bigsqcup_{k>M} E_k\Bigr)\Bigr\| \le \mu\Bigl(\bigsqcup_{k>M} E_k\Bigr) \to 0.
+\]
+Hence $\nu$ is a countably additive $Y$-valued vector measure satisfying $\|\nu(E)\| \le \mu(E)$.
+
+By condition~(c), there is a $\Sigma$-measurable Bochner integrable function $H \in L^1([0, 1), \Sigma, \mu; X)$ with $\nu(E) = \int_E H\,d\mu$ for all $E \in \Sigma$. For each $n \ge 1$, the conditional average $\mathbb{E}_n[H] := \sum_{|v|=n} \ind_{I_v} \frac{1}{\mu(I_v)} \int_{I_v} H\,d\mu$ equals
+\begin{equation}\label{eq:Hn-def}
+  H_n := \sum_{|v|=n} \ind_{I_v} d_v.
+\end{equation}
+Each $\mathbb{E}_n$ is a contraction on $L^1([0, 1), \Sigma, \mu; X)$ and fixes every $\mathcal{A}$-simple function once $n$ is large enough. Because $\mathcal{M} = \Sigma$, the $\mathcal{A}$-simple functions are dense in $L^1([0, 1), \Sigma, \mu; X)$, so $\|H_n - H\|_{L^1(\mu; X)} \to 0$. We pass to a $\mu$-a.e.\ convergent subsequence to see that $H(t) \in Y$ for $\mu$-a.e.\ $t \in [0, 1)$, since $H_n(t) \in Y$ everywhere and $Y$ is norm-closed.
+
+For each $n \ge 1$, set $F_n(t) := \sum_{|v|=n} \ind_{I_v}(t) f_v$. Then $t \mapsto F_n(t)(H(t))$ is $\Sigma$-measurable with $|F_n(t)(H(t))| \le \|H(t)\| \in L^1(\mu)$, and Lemma~\ref{lem:vanish} yields $F_n(t)(H(t)) \to 0$ for $\mu$-a.e.\ $t$. Dominated convergence gives $\int_0^1 F_n(t)(H(t))\,d\mu(t) \to 0$. Therefore
+\begin{equation}\label{eq:rnp-contra}
+  \left| \sum_{|v|=n} W_v f_v(d_v) \right|
+  = \left| \int_0^1 F_n(t)(H_n(t))\,d\mu(t) \right|
+  \le \left| \int_0^1 F_n(t)(H(t))\,d\mu(t) \right| + \|H_n - H\|_{L^1(\mu; X)} \xrightarrow{n \to \infty} 0.
+\end{equation}
+This contradicts $\sum_{|v|=n} W_v f_v(d_v) \ge 1 - 5 \sum_{|v|=n} e_v \to 1$ from~\eqref{eq:deficit-sum}.
+\end{proof}
+
+\needspace{8\baselineskip}
+\section{Postponed Proofs}\label{app:postponed}
+
+\subsection{Restriction of Scalars: Proof of Lemma~\ref{lem:scalars}}\label{app:scalars}
+
+\begin{proof}
+Each $f \in (X_{\R})^*$ lifts uniquely to $\varphi \in X^*$ via
+\begin{equation}\label{eq:complex-lift}
+  \varphi(x) := f(x) - i f(ix) \qquad (x \in X),
+\end{equation}
+which satisfies $\operatorname{Re}\varphi = f$ and $\|\varphi\|_{X^*} = \|f\|_{(X_{\R})^*}$. Basic weak neighborhoods depend only on finitely many real and imaginary parts of complex functionals, so the two weak topologies coincide. Hence weak compactness is the same over $\C$ and over $\R$, and so is reflexivity, which means that the closed unit ball is weakly compact. Bochner integrability and norm differentiability of curves depend only on the norm and real-linear structure, which gives~(2) and~(3).
+\end{proof}
+
+\subsection{The Operator \texorpdfstring{$F$}{F}: Proofs of Lemma~\ref{lem:F-op} and Proposition~\ref{prop:anchor}}\label{app:anchor}
+
+\begin{proof}[Proof of Lemma~\ref{lem:F-op}]
+For~(1), take finitely many triples $(a_i, E_i, \delta_i)_{i=1}^k$. Choose a tail $a S \subseteq \bigcap_{i=1}^k a_i S$ by Lemma~\ref{lem:tails}(2), put $E := \bigcup_{i=1}^k E_i$, and set $\delta := \min_{1 \le i \le k} \delta_i > 0$. Then
+\begin{equation}\label{eq:A-fip}
+  \bigcap_{i=1}^k A_{p; a_i, E_i, \delta_i}(D) \supseteq A_{p; a, E, \delta}(D).
+\end{equation}
+The right-hand side is nonempty: if $E = \emptyset$, pick any $t \in aS$ and $z \in D_{pt}$; if $E \neq \emptyset$, apply Lemma~\ref{lem:detector}(3). Weak compactness of $K$ ensures that $B_p(D)$ is nonempty and weakly closed.
+
+For~(2), fix $q, p \in S$, a tail $a S$, a finite set $E \subseteq K$, and $\delta > 0$, and put $E' := T_q(E) \subseteq K$. Take any $t \in a S$ and $z \in D_{qpt}$. By~\eqref{eq:prefix-dec}, $z \in D_{pt}$, and nonexpansiveness of $T_q$ yields
+\begin{equation}\label{eq:left-shift-A}
+  \|T_{pt} z - y\| \ge \|T_q(T_{pt} z) - T_q y\| = \|T_{qpt} z - T_q y\| \qquad (y \in E).
+\end{equation}
+Hence $A_{qp; a, E', \delta}(D) \subseteq A_{p; a, E, \delta}(D)$. We take weak closures and intersect over all $(a, E, \delta)$ to obtain $B_{qp}(D) \subseteq B_p(D)$, and closed convex hulls then yield $F(D)_{qp} \subseteq F(D)_p$. Part~(3) follows directly from $A_{p; a, E, \delta}(D) \subseteq A_{p; a, E, \delta}(D')$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:anchor}]
+Define $\mathcal{P} := \{D \in \Dcc : F(D)_u \subseteq D_u \text{ for all } u \in S\}$. This set is nonempty because $\Kconst \in \mathcal{P}$. Order $\mathcal{P}$ by componentwise reverse inclusion: $D \preceq D'$ iff $D'_u \subseteq D_u$ for all $u \in S$.
+
+Let $\{D^{(\alpha)}\}$ be a chain in $(\mathcal{P}, \preceq)$ and put $D^*_u := \bigcap_\alpha D^{(\alpha)}_u$. Weak compactness of $K$ makes each $D^*_u$ nonempty, norm-closed, and convex, and $D^*_{pu} \subseteq D^*_u$ is immediate, so $D^* \in \Dcc$. By Lemma~\ref{lem:F-op}(3), we have $F(D^*)_u \subseteq F(D^{(\alpha)})_u \subseteq D^{(\alpha)}_u$ for every $\alpha$ and $u$, so
+\begin{equation}\label{eq:zorn-ub}
+  F(D^*)_u \subseteq \bigcap_\alpha D^{(\alpha)}_u = D^*_u \qquad (u \in S).
+\end{equation}
+Thus $D^* \in \mathcal{P}$ is an upper bound for the chain. By Zorn's lemma, $(\mathcal{P}, \preceq)$ has a maximal element $D \in \mathcal{P}$. Then $F(D) \in \Dcc$ satisfies $D \preceq F(D)$, so Lemma~\ref{lem:F-op}(3) yields $F(F(D))_u \subseteq F(D)_u$ for all $u \in S$. Hence $F(D) \in \mathcal{P}$, and maximality of $D$ forces $F(D) = D$.
+\end{proof}
+
+\subsection{Choosing Far Outputs: Proof of Proposition~\ref{prop:adaptive}}\label{app:adaptive}
+
+\begin{proof}
+Since $x \in D_p = \clco(B_p(D))$, choose points $d_1, \dots, d_M \in B_p(D)$ and weights $\beta_1, \dots, \beta_M > 0$ with $\sum_{j=1}^M \beta_j = 1$ such that
+\begin{equation}\label{eq:x-approx}
+  \left\| x - \sum_{j=1}^M \beta_j d_j \right\| < \frac{\tau}{2}.
+\end{equation}
+Because $K$ is nontrivial, $X \neq \{0\}$. For every $v \in X$, fix one unit functional $\psi_v \in S_{X^*}$ with $\psi_v(v) = \|v\|$ (picking any $\psi_0 \in S_{X^*}$ for $v = 0$).
+
+We construct pairs $(t_n, z_n)$ and functionals $f_n \in S_{X^*}$ inductively for $n = 1, 2, \dots$, cycling through targets $d_{j(n)}$ where $j(n) \in \{1, \dots, M\}$ satisfies $j(n) \equiv n \pmod{M}$. Stop at the first $N \ge 1$ with $\dist(x, \co\{T_{t_1} z_1, \dots, T_{t_N} z_N\}) \le \tau$.
+
+Set $\Phi_{-1} := \emptyset$. At the start of step $n \ge 1$, put $A_{n-1} := \{d_1, \dots, d_M\} \cup \{T_{t_1} z_1, \dots, T_{t_{n-1}} z_{n-1}\}$ and form the finite set
+\begin{equation}\label{eq:Phi-def}
+  \Phi_{n-1} := \Phi_{n-2} \cup \left\{ \psi_v : v = \sum_{u \in A_{n-1}} \frac{r_u}{s_u} u,\; r_u, s_u \in \Z,\; |r_u| \le n,\; 1 \le s_u \le n \right\} \subset S_{X^*}.
+\end{equation}
+Then $\Phi_0 \subseteq \Phi_1 \subseteq \Phi_2 \subseteq \cdots$ is an increasing chain of finite subsets of $S_{X^*}$.
+
+At step~$n$, let $(c_n S, E_n, \delta_n)$ be the data returned by the adaptive rule. Pick a finite $(\delta_n / 2)$-net $N_n = \{y_1, \dots, y_m\} \subseteq E_n$ with barycenter $\bar{y}_n := \frac{1}{m}\sum_{i=1}^m y_i \in K$, and fix $0 < \varepsilon_n < \min(1, \delta_n / (4m))$. By Lemma~\ref{lem:detector}(1) and Lemma~\ref{lem:tails}(2)--(3), pick a tail $c'_n S \subseteq c_n S$ such that $\|T_{pt} z - y_i\| \le 1 + \varepsilon_n$ for all $t \in c'_n S$, $z \in K$, and $1 \le i \le m$. By~\eqref{eq:Bp-def}, $d_{j(n)} \in B_p(D)$ lies in the weak closure of $A_{p; c'_n, \{\bar{y}_n\}, \varepsilon_n}(D)$. Hence the weak neighborhood
+\begin{equation}\label{eq:weak-nbhd}
+  U_n := \left\{ w \in X : |\psi(w - d_{j(n)})| < \frac{1}{n} \text{ for all } \psi \in \Phi_{n-1} \right\}
+\end{equation}
+meets $A_{p; c'_n, \{\bar{y}_n\}, \varepsilon_n}(D)$. Pick $t_n \in c'_n S \subseteq c_n S$ and $z_n \in D_{p t_n}$ such that $w_n := T_{t_n} z_n \in U_n$ and $\|T_{p t_n} z_n - \bar{y}_n\| \ge 1 - \varepsilon_n$. Because $t_n \in c'_n S$, we also have $\|T_{p t_n} z_n - y_i\| \le 1 + \varepsilon_n$ for all $1 \le i \le m$. Lemma~\ref{lem:detector}(2) supplies a unit functional $f_n \in S_{X^*}$ satisfying~\eqref{eq:adapt-det}.
+
+Suppose for contradiction that this procedure never stops. Set $Z := \clspan(\{d_1, \dots, d_M\} \cup \{w_n : n \ge 1\}) \subseteq X$ and $\Phi := \bigcup_{k=0}^\infty \Phi_k \subset S_{X^*}$. Take any $u \in Z$ and $\eta > 0$. Approximate $u$ within $\eta$ by a finite rational linear combination $v$ of elements of $\{d_1, \dots, d_M\} \cup \{w_n\}$. For $k$ large enough that all summands lie in $A_k$ and all numerators and denominators are bounded by $k + 1$, the functional $\psi_v \in \Phi_k \subset \Phi$ satisfies
+\begin{equation}\label{eq:Phi-sep}
+  \psi_v(u) = \psi_v(v) + \psi_v(u - v) \ge \|v\| - \eta \ge \|u\| - 2\eta.
+\end{equation}
+Thus $\Phi$ separates points of $Z$. Fix $j \in \{1, \dots, M\}$. By weak compactness of $K$, the subsequence $(w_{kM + j})_{k \ge 0}$ has a weak cluster point $w^* \in K$, which lies in the weakly closed subspace $Z$. For any fixed $\psi \in \Phi_{n_0}$ and every $n = kM + j > n_0$, we have $\psi \in \Phi_{n_0} \subseteq \Phi_{n-1}$ and hence $|\psi(w_n - d_j)| < 1/n$ by~\eqref{eq:weak-nbhd}. Therefore $\psi(w^* - d_j) = 0$ for all $\psi \in \Phi$, which forces $w^* = d_j$. Thus $w_{kM + j} \to d_j$ weakly for each $j$. By Mazur's theorem,
+\begin{equation}\label{eq:mazur}
+  d_j \in \clco^{w}\{w_n : n \ge 1\} = \clco^{\|\cdot\|}\{w_n : n \ge 1\} \qquad (1 \le j \le M).
+\end{equation}
+Consequently $\sum_{j=1}^M \beta_j d_j \in \clco^{\|\cdot\|}\{w_n : n \ge 1\}$. By~\eqref{eq:x-approx}, $\dist(x, \co\{w_1, \dots, w_N\}) < \tau$ for some finite $N$, contradicting non-termination.
+\end{proof}
+
+\subsection{Alspach's Map: Proof of Theorem~\ref{thm:counterexamples}(3)}\label{app:alspach}
+
+\begin{proof}
+We give a self-contained check of Alspach's map~\cite[pp.~423--424]{Als81} (compare~\cite[p.~2]{Bar26}). In $L^1[0, 1]$, the hyperplane section $C = \{f \in L^1[0, 1] : 0 \le f \le 2 \text{ a.e.},\; \int_0^1 f = 1\}$ is the image under the continuous linear inclusion $L^2[0, 1] \hookrightarrow L^1[0, 1]$ of the closed bounded convex (hence weakly compact) set $\{f \in L^2[0, 1] : 0 \le f \le 2 \text{ a.e.},\; \int_0^1 f = 1\}$. Thus $C$ is nonempty, weakly compact, and convex in $L^1[0, 1]$. Put $\phi_1(u) := \min(2, 2u)$ and $\phi_2(u) := \max(0, 2u - 2)$ on $[0, 2]$, and define
+\begin{equation}\label{eq:alspach-map}
+  (T f)(t) := \begin{cases}
+    \phi_1(f(2t)), & t \in [0, 1/2), \\
+    \phi_2(f(2t - 1)), & t \in [1/2, 1].
+  \end{cases}
+\end{equation}
+Both $\phi_1$ and $\phi_2$ are nondecreasing on $[0, 2]$ with $\phi_1(u) + \phi_2(u) = 2u$. For $f, g \in C$,
+\begin{equation}\label{eq:alspach-int}
+  \int_0^1 T f = \frac{1}{2} \int_0^1 \bigl(\phi_1(f) + \phi_2(f)\bigr) = \int_0^1 f = 1,
+\end{equation}
+so $T(C) \subseteq C$. Because $\phi_1(u) - \phi_1(v)$ and $\phi_2(u) - \phi_2(v)$ share the same sign on $[0, 2]$,
+\begin{equation}\label{eq:alspach-iso}
+  \|T f - T g\|_{L^1} = \frac{1}{2} \int_0^1 \bigl(|\phi_1(f) - \phi_1(g)| + |\phi_2(f) - \phi_2(g)|\bigr) = \frac{1}{2} \int_0^1 |2 f - 2 g| = \|f - g\|_{L^1}.
+\end{equation}
+Thus $T$ is an isometry of $C$. It is not surjective because every $h \in T(C)$ satisfies $h(t + 1/2) > 0 \implies h(t) = 2$ for a.e.\ $t \in [0, 1/2)$, excluding the constant function~$1$. Direct inspection on $[0, 1]$ and $[1, 2]$ gives $\frac{1}{2}(\phi_1(u)^2 + \phi_2(u)^2) - u^2 = u^2$ on $[0, 1]$ and $(2 - u)^2$ on $[1, 2]$, which is strictly positive for $0 < u < 2$. If $T f = f$, integrating $f^2$ yields
+\begin{equation}\label{eq:alspach-sq}
+  \int_0^1 f^2 = \int_0^1 (T f)^2 = \frac{1}{2} \int_0^1 \bigl(\phi_1(f)^2 + \phi_2(f)^2\bigr),
+\end{equation}
+which forces $f \in \{0, 2\}$ a.e. Then $\phi_1(f) = \phi_2(f) = f$ a.e., so $f(t) = f(2t \bmod 1)$ a.e. Induction on $k \ge 0$ shows every dyadic interval $I = [j 2^{-k}, (j+1) 2^{-k})$ satisfies $\int_I f = 2^{-k} \int_0^1 f = 2^{-k}$. Density of dyadic step functions in $L^1[0, 1]$ contradicts $f \in \{0, 2\}$ a.e., so $\Fix(T) = \emptyset$.
+\end{proof}
+
+\subsection{Two Rotations: Proof of Theorem~\ref{thm:counterexamples}(4)}\label{app:rotations}
+
+\begin{proof}
+Let $A, B \in \SO(3)$ be the rotations
+\begin{equation}\label{eq:so3-mats}
+  A = \frac{1}{5} \begin{pmatrix} 3 & -4 & 0 \\ 4 & 3 & 0 \\ 0 & 0 & 5 \end{pmatrix}, \qquad
+  B = \frac{1}{5} \begin{pmatrix} 5 & 0 & 0 \\ 0 & 3 & -4 \\ 0 & 4 & 3 \end{pmatrix},
+\end{equation}
+and let $S \subset \SO(3)$ be the semigroup of nonempty positive words in $A$ and $B$ with the subspace topology. Put $\widetilde{A} := 5 A$ and $\widetilde{B} := 5 B$ in $M_3(\Z)$. Modulo~$5$,
+\begin{equation}\label{eq:so3-mod5}
+  \widetilde{A} \equiv \begin{pmatrix} 3 \\ 4 \\ 0 \end{pmatrix} \begin{pmatrix} 1 & 2 & 0 \end{pmatrix} \pmod{5},
+  \qquad
+  \widetilde{B} \equiv \begin{pmatrix} 0 \\ 3 \\ 4 \end{pmatrix} \begin{pmatrix} 0 & 1 & 2 \end{pmatrix} \pmod{5}.
+\end{equation}
+All four row--column products modulo~$5$ are nonzero:
+\begin{align*}
+  (1,2,0)(3,4,0)^t &\equiv 1, & (1,2,0)(0,3,4)^t &\equiv 1, \\
+  (0,1,2)(3,4,0)^t &\equiv 4, & (0,1,2)(0,3,4)^t &\equiv 1 \pmod{5}.
+\end{align*}
+By induction on word length $m \ge 1$, every word $w = M_1 \cdots M_m$ in $\{\widetilde{A}, \widetilde{B}\}$ is nonzero modulo~$5$. Its column space modulo~$5$ equals $\spann_{\Ffive}((3, 4, 0)^t)$ when $M_1 = \widetilde{A}$, and $\spann_{\Ffive}((0, 3, 4)^t)$ when $M_1 = \widetilde{B}$.
+
+Suppose two words $w, w'$ in $\{A, B\}$ of lengths $m, m'$ coincided in $\SO(3)$. Multiplying by $5^{\max(m, m')}$ forces $m = m'$, since otherwise one side vanishes modulo~$5$ while the other does not. Their column spaces modulo~$5$ must also match, so they share the same first letter. Thus $A S \cap B S = \emptyset$, and the first-letter map $S \to S_0$ gives a fixed-point-free affine nonexpansive action of $S$ on $[0, 1]$ by part~(1).
+
+For the converse, fix any $s \in S$. Compactness of $\SO(3)$ gives a convergent subsequence $s^{n_j}$ of $\{s^n : n \ge 1\}$. We thin the subsequence so that $k_j := n_{j+1} - n_j \ge 2$, which gives $s^{k_j} = s^{n_{j+1}}(s^{n_j})^{-1} \to I$ in $\SO(3)$. For every $t \in S$, the elements $s^{k_j} t = s \cdot (s^{k_j - 1} t) \in s S$ converge to $t$. Hence every principal right ideal $s S$ is dense in $S$, and every nonempty closed right ideal equals $S$.
+\end{proof}
+
+\subsection{Retractions: Proof of Theorem~\ref{thm:main}(2)}\label{app:retraction}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(2)]
+By Section~\ref{sec:contradictions}, $F := \Fix(S)$ is a nonempty norm-closed subset of $C$. Let $\mathcal{C}$ be the class of all maps $P : C \to C$ such that:
+\begin{enumerate}
+\item $P$ is nonexpansive on $C$;
+\item $P x = x$ for every $x \in F$;
+\item $P(M) \subseteq M$ for every closed convex $S$-invariant subset $M \subseteq C$.
+\end{enumerate}
+Clearly $\id_C \in \mathcal{C}$, and $\mathcal{C}$ is both convex and a semigroup under composition. For any $s \in S$ and $Q \in \mathcal{C}$, we also have $T_s \circ Q \in \mathcal{C}$, because $T_s$ is nonexpansive, fixes $F$ pointwise, and leaves every $S$-invariant set invariant.
+
+Equip $C^C$ with the product of the weak topologies on $C$. By Tychonoff's theorem, $C^C$ is compact. The subset $\mathcal{C}$ is closed in $C^C$ and therefore compact. Indeed, for each $x, y \in C$, the condition $\|P x - P y\| \le \|x - y\|$ defines a closed set by weak lower semicontinuity of the norm. For each $x \in F$, the set $\{P : P x = x\}$ is closed because the weak topology is Hausdorff. Likewise, for each closed convex $S$-invariant $M \subseteq C$ and $x \in M$, the set $\{P : P x \in M\}$ is closed because $M$ is weakly closed.
+
+Define a preorder $\preceq$ on $\mathcal{C}$ by writing $Q \preceq P$ iff
+\begin{equation}\label{eq:dist-preorder}
+  \|Q x - Q y\| \le \|P x - P y\| \qquad \text{for all } x, y \in C.
+\end{equation}
+We pass to the quotient poset $\mathcal{C}/{\sim}$ of pairwise distance profiles, where $P \sim Q$ iff $P \preceq Q$ and $Q \preceq P$. For each $P \in \mathcal{C}$, the lower section $\{Q \in \mathcal{C} : Q \preceq P\}$ is closed in $\mathcal{C}$ by weak lower semicontinuity of the norm, and hence compact. Every decreasing chain $\{[P_\alpha]\}$ in $(\mathcal{C}/{\sim}, \preceq)$ therefore has a lower bound $[Q_0]$, obtained from any $Q_0 \in \bigcap_\alpha \{Q \in \mathcal{C} : Q \preceq P_\alpha\} \neq \emptyset$. By Zorn's lemma on the reversed poset, some $P \in \mathcal{C}$ has minimal distance profile: every $Q \in \mathcal{C}$ with $Q \preceq P$ satisfies $\|Q x - Q y\| = \|P x - P y\|$ for all $x, y \in C$.
+
+Fix any $a \in C$ and set
+\begin{equation}\label{eq:Ma-def}
+  M_a := \{ Q(P a) : Q \in \mathcal{C} \} \subseteq C.
+\end{equation}
+The evaluation map $Q \mapsto Q(P a)$ from $\mathcal{C}$ (with the pointwise weak topology) to $(C, \text{weak})$ is continuous and affine. Thus $M_a$ is nonempty, weakly compact, and convex, and hence norm-closed. For every $s \in S$ and $Q \in \mathcal{C}$, we have $T_s \circ Q \in \mathcal{C}$, so $T_s(Q(P a)) = (T_s \circ Q)(P a) \in M_a$. Therefore $M_a$ is $S$-invariant.
+
+Since $M_a$ satisfies~(d), as noted at the start of Section~\ref{sec:retractions}, Theorem~\ref{thm:main}(1) applied to $S$ on $M_a$ gives a common fixed point $c \in M_a \cap F$. Pick $Q \in \mathcal{C}$ with $Q(P a) = c$. Then $Q \circ P \in \mathcal{C}$ and $Q \circ P \preceq P$ because $Q$ is nonexpansive. Minimality of $P$ forces $\|Q(P x) - Q(P y)\| = \|P x - P y\|$ for all $x, y \in C$. We set $x = a$ and $y = c \in F$ (where $P c = c$ and $Q c = c$) to obtain
+\begin{equation}\label{eq:Pa-fixed}
+  \|P a - c\| = \|Q(P a) - Q(P c)\| = \|c - c\| = 0,
+\end{equation}
+so $P a = c \in F$. Since $a \in C$ was arbitrary, $P : C \to F$ is a nonexpansive retraction preserving every closed convex $S$-invariant subset of $C$.
+\end{proof}
+
+\subsection{Averaging: Proof of Theorem~\ref{thm:ergodic}(2)}\label{app:mean}
+
+\begin{proof}
+Suppose that $S$ is algebraically left reversible and admits a right invariant mean $\mu \in \ell^\infty(S)^*$: $\mu \ge 0$, $\mu(1) = 1$, and $\mu(R_t \phi) = \mu(\phi)$ for all $\phi \in \ell^\infty(S)$ and $t \in S$, where $(R_t \phi)(s) = \phi(st)$. Then $\mu$ lies in the weak$^*$-closure of $\co\{\delta_s : s \in S\}$ inside $\ell^\infty(S)^*$: otherwise weak$^*$ Hahn--Banach separation would yield $\phi \in \ell^\infty(S)$ with $\mu(\phi) > \sup_{s \in S} \phi(s)$, contradicting $\mu \ge 0$ and $\mu(1) = 1$. Pick a net of finite convex combinations $\mu_\alpha = \sum_i \lambda_{\alpha, i} \delta_{s_{\alpha, i}}$ converging weak$^*$ to $\mu$. For each $x \in C$, the averages $x_\alpha := \sum_i \lambda_{\alpha, i} T_{s_{\alpha, i}} x$ lie in $\co\{T_s x : s \in S\} \subseteq C$. By weak compactness of $C$, $(x_\alpha)$ has a weak cluster point $B(x) \in C$ satisfying
+\begin{equation}\label{eq:bary-mean}
+  \varphi(B(x)) = \lim_\alpha \varphi(x_\alpha) = \lim_\alpha \mu_\alpha\bigl(s \mapsto \varphi(T_s x)\bigr) = \mu\bigl(s \mapsto \varphi(T_s x)\bigr) \qquad (\varphi \in X^*),
+\end{equation}
+which pins down $B(x)$ uniquely. If $M \subseteq C$ is any closed convex $S$-invariant subset containing $x$, then $x_\alpha \in M$ for all $\alpha$, so weak closedness of $M$ gives $B(x) \in M$. For all $x, y \in C$ and $\varphi \in B_{X^*}$,
+\begin{equation}\label{eq:B-nonexp}
+  |\varphi(B(x) - B(y))| = \bigl|\mu\bigl(s \mapsto \varphi(T_s x - T_s y)\bigr)\bigr| \le \sup_{s \in S} \|T_s x - T_s y\| \le \|x - y\|,
+\end{equation}
+so $B : C \to C$ is nonexpansive. Right invariance of $\mu$ yields, for every $t \in S$, $x \in C$, and $\varphi \in X^*$,
+\begin{equation}\label{eq:B-erg}
+  \varphi(B(T_t x)) = \mu\bigl(s \mapsto \varphi(T_s T_t x)\bigr) = \mu\bigl(s \mapsto \varphi(T_{st} x)\bigr) = \mu\bigl(R_t(s \mapsto \varphi(T_s x))\bigr) = \varphi(B(x)).
+\end{equation}
+Hence $B \circ T_t = B$ on $C$, and $B x = x$ for every $x \in \Fix(S)$. Let $P : C \to \Fix(S)$ be the invariant-preserving retraction from Theorem~\ref{thm:main}(2) and set $Q := P \circ B : C \to \Fix(S)$. Then $Q$ is a nonexpansive retraction onto $\Fix(S)$ satisfying $Q T_t = P(B T_t) = P B = Q$, $T_t Q = Q$ since $Q(C) \subseteq \Fix(S)$, and $Q(M) = P(B(M)) \subseteq P(M) \subseteq M$ for every closed convex $S$-invariant $M \subseteq C$.
+\end{proof}
+
+\subsection{An Action of the Free Group outside the Earlier Theorems}\label{app:free-group}
+
+We describe the action mentioned after Theorem~\ref{thm:groups}. Let $F_2$ act on $\ell^2(F_2)$ by the translations $U_g$, and use the norm $|x| := \max(\|x\|_2, \sqrt{2}\,\|x\|_\infty)$, a multiple of the norm in~\cite[p.~153]{Kar76}. Let $B$ be the unit ball for this norm, let $C := B \times [0,1]$ with the norm $\max(|x|, |s|)$, and put
+\[
+  T_g(x, s) := (U_g x, |x|) \qquad (g \in F_2,\; x \in B,\; s \in [0,1]).
+\]
+Then $T_g T_h = T_{gh}$, and every $T_g$ is nonexpansive, because $U_g$ preserves the norm and $\bigl| |x| - |x'| \bigr| \le |x - x'|$.
+
+The maps are not weakly continuous. If $e_1, e_2, \dots$ are the unit vectors of $\ell^2(F_2)$ in some order, then the points $(e_n/\sqrt{2}, 0)$ converge weakly to $(0,0)$, but their images $(U_g e_n/\sqrt{2}, 1)$ converge weakly to $(0,1)$ and not to $T_g(0,0) = (0,0)$.
+
+The set $C$ does not have normal structure. The set $H := \{x \ge 0 : \|x\|_2 \le 1\}$ has diameter $\sqrt{2}$, every $x \in H$ satisfies $\sup_n |x - e_n| = \sqrt{2}$, and $B$ contains $H/\sqrt{2}$.
+
+In this example $(0,0)$ is a common fixed point, as one sees directly. The map $T_e$ is not the identity. It is a retraction of $C$ onto the set $\{(x, |x|) : x \in B\}$, which is not convex, and $F_2$ acts on this set by surjective isometries. The example only shows that none of the earlier theorems quoted in Section~\ref{sec:intro} applies directly to such an action.
+
+\section{Building the Tree}\label{app:tree}
+
+In this appendix we prove Theorem~\ref{thm:tree}. We assume that $\Fix(S) = \emptyset$ and keep the set $K$ and the norm of Section~\ref{sec:radius}, the family $D$ fixed in Section~\ref{sec:anchor}, and the ultrafilter $\mathcal{U}$ fixed in Section~\ref{sec:ultrafilter}. The conventions of Section~\ref{sec:prelim} remain in force: $X$ is real, and $S$ has an identity that acts as $\id_C$. The construction adapts~\cite[Sections~4--5]{Ope26} to semigroups; see also~\cite[Sections~4--6]{Tan26}. The following symbols are used in addition to those of Section~\ref{sec:tree}.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+$m_v$, $w_v$ & number of $v$ among the candidates at its parent; address of $v$, a word over $\Sigma = S \times \N_{>0}$ \\
+$p_v$, $q_{v,l}$ & product of the labels from the root down to $v$; from below the ancestor $l$ down to $v$ \\
+$x_v \in D_{p_v}$ & anchor of $v$; the own output is $y_v = T_{t_v}(x_v)$ \\
+$a_{v,l}$ & image of $y_v$ at the ancestor $l$; $a_v$ is the image at the root \\
+$j(v)$, $e_v$ & number of $v$ among all candidates of the construction; error term $2^{-j(v)-10}$ \\
+$\varepsilon_k$, $\tau_k$ & smallest error term down to depth $k$; tolerance for the averages at depth $k$ \\
+$Y_{h,k}$ & output of a finished subtree with top node $h$, cut at depth $k$ \\
+$\Theta_v$, $Q_v$, $\overline{Q}_v$ & parameters of the root outputs that can still occur; these outputs; their weak ultralimits \\
+$\theta^{(v)}$ & the parameter in $\Theta_v$ given by the actual weights \\
+$b^{(N)}$ & the assignment in $\Omega$ that gives the switched values at depth $N$; $b_l$ in Section~\ref{sec:tree} is $b^{(N)}_{w_l}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Notation}\label{subsec:tree-symbols}
+
+During the construction we generate \emph{candidates} for the children of a node. Those that receive a positive weight are \emph{retained} and become nodes of $\mathcal{V}$; the others are discarded. The candidates at a node are ordered from left to right as they are created. Each nonroot node $v$ carries a label $t_v \in S$, a number $m_v \in \N_{>0}$ (distinct among all candidates generated at $\hat{v}$, so that deletions may leave gaps), an anchor $x_v \in D_{p_v}$, and a weight $\alpha_v > 0$ with $\sum_{\hat{h}=u} \alpha_h = 1$ at every $u \in \mathcal{V}$.
+
+For any node $v \in \mathcal{V}$ with root-to-node path $\varnothing = v_0, v_1, \dots, v_k = v$:
+\begin{itemize}
+\item $w_v := ((t_{v_1}, m_{v_1}), \dots, (t_{v_k}, m_{v_k})) \in \Sigma^{<\omega}$ is its unique word address ($w_\varnothing = \varnothing$);
+\item $p_v := t_{v_1} t_{v_2} \cdots t_{v_k} \in S$ is the product of the labels along the path ($p_\varnothing = 1$);
+\item $W_v = \prod_{i=1}^k \alpha_{v_i} > 0$ is its path weight, as in Section~\ref{sec:tree}.
+\end{itemize}
+
+For each nonroot node $v$ and each ancestor $l$ strictly above $v$, let $q_{v, l} \in S$ be the product of the labels strictly below $l$ down to $v$ (so $q_{v, \varnothing} = p_v$ and $q_{v, \hat{v}} = t_v$). Put
+\begin{equation}\label{eq:avl-def}
+  a_{v, l} := T_{q_{v, l}}(x_v) \in K, \qquad y_v := a_{v, \hat{v}} = T_{t_v}(x_v), \qquad a_v := a_{v, \varnothing} = T_{p_v}(x_v).
+\end{equation}
+Then $T_{t_l}(a_{v, l}) = a_{v, \hat{l}}$ for every nonroot ancestor $l$ of $v$.
+
+Given a cutoff level $k \ge 1$ and values $(H_h)_{|h|=k}$ in $K$, propagate outputs upward to the root via
+\begin{equation}\label{eq:upward-prop}
+  H_v := T_{t_v}\!\left( \sum_{h : \hat{h}=v} \alpha_h H_h \right) \quad (1 \le |v| \le k - 1),
+  \qquad
+  H_\varnothing := \sum_{h : \hat{h}=\varnothing} \alpha_h H_h.
+\end{equation}
+By~\eqref{eq:nonexp} and upward induction, any two level-$k$ inputs $(H_h)_{|h|=k}$ and $(H'_h)_{|h|=k}$ satisfy the sensitivity bound
+\begin{equation}\label{eq:sens}
+  \|H_\varnothing - H'_\varnothing\| \le \sum_{|h|=k} W_h \|H_h - H'_h\|.
+\end{equation}
+
+\subsection{Choosing the Nodes}\label{subsec:tree-ind}
+
+Fix an arbitrary root anchor $x_\varnothing \in D_1$. We build the levels $k = 1, 2, \dots$ one after another, and at each level we treat the parents $u$ of depth $k - 1$ from left to right. We number all candidates of the whole construction, including those that we discard later, in the order in which they are created. Let $j(v) \in \{1, 2, \dots\}$ be the number of the candidate $v$, and put
+\begin{equation}\label{eq:ev-def}
+  e_v := 2^{-j(v) - 10},
+\end{equation}
+so that $\sum_{v \in \mathcal{V} \setminus \{\varnothing\}} e_v \le \sum_{j=1}^\infty 2^{-j - 10} = 2^{-10}$.
+
+Set $\tau_0 := 1$. (This large value does no harm, because Lemma~\ref{lem:subtrees} uses $\tau_i$ only for $i \ge 1$.) When all nodes of the levels $1, \dots, k$ have been chosen, define
+\begin{equation}\label{eq:mk-tauk}
+  \varepsilon_k := \min \{ e_v : v \in \mathcal{V},\; 1 \le |v| \le k \} > 0, \qquad \tau_k := 2^{-k - 1} \varepsilon_k,
+\end{equation}
+and switch the leaves at depth~$k$ as in Subsection~\ref{subsec:switching}. This gives the root outputs of depth $k$, and hence the finite set $\mathcal{R}_k \subseteq K$.
+
+Assume levels $0, 1, \dots, k - 1$ ($k \ge 1$) and $\mathcal{R}_{k-1}$ are complete. For each parent $u \in \mathcal{V}$ of depth $k - 1$ from left to right, we apply Proposition~\ref{prop:adaptive} to the point $x_u \in D_{p_u}$, with $p = p_u$ and $\tau = \tau_{k-1}$. Its adaptive rule consists of two demands on each candidate $v$ at $u$. Here $m_v$ is the number of $v$ among the candidates at $u$. The weights at $u$ are not known until all candidates have been chosen.
+
+\medskip
+\noindent\textbf{Demand 1 (Not too far from finished outputs).}
+Let $\varnothing = v_0, \dots, v_{k-1} = u$ be the path to $u$. For each ancestor $l$ on this path, let $c_l$ be the path child of $l$, with $c_u := v$. Consider every sibling $h$ of $c_l$ strictly to the left of $c_l$. When $l = u$, the node $h$ ranges over earlier candidates generated at $u$ before $v$. When $|l| < k - 1$, $h$ ranges over retained earlier siblings of $c_l$ at depth $|l| + 1 < k$, whose full subtrees down to level~$k$ are already complete, because we work from left to right.
+
+Let $Y_{h, k} \in K$ be the output of $h$ computed by~\eqref{eq:upward-prop} when we cut off its subtree at depth~$k$ with the own outputs $y_w$ at all level-$k$ descendants $w$ of $h$ (and $Y_{h, k} := y_h$ when $l = u$). Let $q_{u, l} \in S$ be the product of the labels strictly below $l$ down to and including $t_u$ when $l \neq u$, with $q_{u, u} := 1$, so that $a_{v, l} = T_{q_{u, l} t_v}(x_v)$. By Lemma~\ref{lem:detector}(1) and Lemma~\ref{lem:tails}(2)--(3), we pick a tail $c'_v S$ such that for all $t \in c'_v S$ and $z \in K$,
+\begin{equation}\label{eq:demand1-sib}
+  \|T_{q_{u, l} t}(z) - Y_{h, k}\| \le 1 + e_v
+\end{equation}
+for every such pair $(l, h)$, together with
+\begin{equation}\label{eq:demand1-R}
+  \|T_{p_u t}(z) - r\| \le 1 + e_v \qquad \text{for every } r \in \mathcal{R}_{k-1}.
+\end{equation}
+
+\medskip
+\noindent\textbf{Demand 2 (Far from every root output that can still occur).}
+Define the compact parameter cube $\Theta_v$ as the product over all depth-$(k-1)$ parents $l \in \mathcal{V}$ of
+\begin{equation}\label{eq:Delta-vl}
+  \Delta_{v, l} := \left\{ (\theta_h)_{h \in \mathcal{E}_{v, l}} : \theta_h \ge 0,\; \sum_{h \in \mathcal{E}_{v, l}} \theta_h \le 1 \right\},
+\end{equation}
+where $\mathcal{E}_{v, l}$ lists all depth-$k$ candidates with parent $l$ generated strictly before $v$. This set $\mathcal{E}_{v, l}$ is empty when $l$ lies strictly right of $u$, complete when $l$ lies strictly left of $u$, and consists of earlier candidates at $u$ when $l = u$. For $b \in \Omega$ and $\theta \in \Theta_v$, we assign to each depth-$(k-1)$ parent $l$ the convex combination
+\begin{equation}\label{eq:Ivl-def}
+  I_{v, l}(b, \theta) := b_{w_l} + \sum_{h \in \mathcal{E}_{v, l}} \theta_h \bigl(y_h - b_{w_l}\bigr)
+  = \Bigl(1 - \sum_{h \in \mathcal{E}_{v, l}} \theta_h\Bigr) b_{w_l} + \sum_{h \in \mathcal{E}_{v, l}} \theta_h y_h \in K.
+\end{equation}
+Propagate these values upward to the root via~\eqref{eq:upward-prop} to form $Q_v(b, \theta) \in K$: when $k = 1$ we set $Q_v(b, \theta) := I_{v, \varnothing}(b, \theta)$, and when $k \ge 2$ we apply $T_{t_l}$ to $I_{v, l}(b, \theta)$ at depth $k - 1$ and propagate via~\eqref{eq:upward-prop}. Define the weak ultralimit
+\begin{equation}\label{eq:Qv-bar}
+  \overline{Q}_v(\theta) := \wlim_{b \to \mathcal{U}} Q_v(b, \theta) \in K \qquad (\theta \in \Theta_v).
+\end{equation}
+For fixed $b \in \Omega$ and $\theta, \theta' \in \Theta_v$, each parent $l$ satisfies $\|I_{v, l}(b, \theta) - I_{v, l}(b, \theta')\| \le \diam(K) \sum_{h \in \mathcal{E}_{v, l}} |\theta_h - \theta'_h|$. By~\eqref{eq:sens},
+\begin{equation}\label{eq:Qv-lip}
+  \|Q_v(b, \theta) - Q_v(b, \theta')\| \le \diam(K) \sum_{l, h} |\theta_h - \theta'_h|
+\end{equation}
+uniformly over $b \in \Omega$. Weak lower semicontinuity of the norm transfers this estimate to the limit:
+\begin{equation}\label{eq:Qvbar-lip}
+  \|\overline{Q}_v(\theta) - \overline{Q}_v(\theta')\| \le \diam(K) \sum_{l, h} |\theta_h - \theta'_h| \qquad (\theta, \theta' \in \Theta_v).
+\end{equation}
+Thus $\overline{Q}_v(\Theta_v) \subseteq K$ is norm-compact. In Proposition~\ref{prop:adaptive} we prescribe for $v$ the compact set $E_v := \overline{Q}_v(\Theta_v) \cup \mathcal{R}_{k-1}$, the tail $c'_v S$, and the tolerance $\delta_v := e_v$.
+
+\medskip
+At each parent $u$, Proposition~\ref{prop:adaptive} gives finitely many candidates $v$, with pairs $(t_v, x_v)$ such that $x_v \in D_{p_u t_v}$, unit functionals $f_v \in S_{X^*}$ satisfying
+\begin{equation}\label{eq:fv-det}
+  f_v(a_v - z) \ge 1 - e_v \qquad \text{for all } z \in \overline{Q}_v(\Theta_v) \cup \mathcal{R}_{k-1},
+\end{equation}
+together with~\eqref{eq:demand1-sib}--\eqref{eq:demand1-R}, and weights $\alpha_v$ satisfying
+\begin{equation}\label{eq:child-approx}
+  \left\| \sum_{\hat{v}=u} \alpha_v y_v - x_u \right\| \le \tau_{k-1}.
+\end{equation}
+We retain in $\mathcal{V}$ only the candidates with $\alpha_v > 0$. Since the weights at $u$ have sum one, at least one child is retained.
+
+\subsection{Switching the Leaves}\label{subsec:switching}
+
+When level $N \ge 1$ is complete, put $\delta_N := 2^{-N - 10}$. For each nonroot node $v \in \mathcal{V}$ of depth $1 \le k \le N$, let $\theta^{(v)} \in \Theta_v$ record the actual weights assigned to earlier candidates in $\mathcal{E}_{v, l}$: actual $\alpha_h$ for retained candidates and $0$ for discarded ones. At parent $\hat{v}$, the sum over earlier siblings of $v$ equals $1 - \sum_{\hat{h}=\hat{v},\, h \ge v} \alpha_h \le 1$, so $\theta^{(v)} \in \Theta_v$.
+
+\begin{lemma}[Choosing the switched values]\label{lem:terminal}
+There exists a single assignment $b^{(N)} = (b_w) \in \Omega$ simultaneously satisfying:
+\begin{enumerate}
+\item $b_{w_u} = T_{t_v}(b_{w_v})$ for every nonroot node $v \in \mathcal{V}$ with $1 \le |v| \le N$ and parent $u = \hat{v}$;
+\item $f_v\bigl(a_v - Q_v(b^{(N)}, \theta^{(v)})\bigr) \ge 1 - 2 e_v$ for every nonroot node $v \in \mathcal{V}$ with $1 \le |v| \le N$;
+\item $\|a_{v, l} - b_{w_l}\| \le 1 + e_v$ for every nonroot node $v \in \mathcal{V}$ ($1 \le |v| \le N$) and every ancestor $l$ strictly above $v$;
+\item $\|y_s - b_{w_{\hat{s}}}\| \le 1 + \delta_N$ for every leaf $s \in \mathcal{V}$ at depth $|s| = N$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Each identity in~(1) defines a set in $\mathcal{U}$ by Proposition~\ref{prop:ultra}(1). For each fixed $v$, weak continuity of $f_v \in X^*$ gives
+\begin{equation}\label{eq:fv-ultra}
+  \lim_{b \to \mathcal{U}} f_v\bigl(a_v - Q_v(b, \theta^{(v)})\bigr)
+  = f_v\bigl(a_v - \overline{Q}_v(\theta^{(v)})\bigr) \ge 1 - e_v
+\end{equation}
+by~\eqref{eq:fv-det}, so condition~(2) belongs to $\mathcal{U}$. Conditions~(3) and~(4) lie in $\mathcal{U}$ by Proposition~\ref{prop:ultra}(3). Because only finitely many conditions appear, their intersection belongs to $\mathcal{U}$ and is nonempty.
+\end{proof}
+
+We take the values $b_l := b_{w_l}$ from this assignment. By part~(1) they satisfy the condition $T_{t_c}(b_c) = b_l$ of Section~\ref{sec:tree}. The root outputs $R_r^{(N)}$, $U_v^{(N)}$ and $V_v^{(N)}$ are defined as there: the rightmost $r$ leaves take the switched values $b_{w_{\hat{s}}}$, the other leaves keep the values $y_s$, and~\eqref{eq:upward-prop} with cutoff level $N$ gives the output at the root.
+
+\begin{lemma}[Untouched and fully switched subtrees]\label{lem:subtrees}
+While the leaves at depth $N$ are switched, the following holds.
+\begin{enumerate}
+\item If all depth-$N$ leaves below a nonroot node $h \in \mathcal{V}$ of depth $j \in \{1, \dots, N\}$ are untouched, then the actual output $H_h$ of $h$ satisfies
+\begin{equation}\label{eq:untouched}
+  \|H_h - y_h\| \le \sum_{i=j}^{N-1} \tau_i \le 2^{-j} \varepsilon_j \le \varepsilon_j.
+\end{equation}
+\item If all depth-$N$ leaves below $h$ are switched, then $H_h = b_{w_{\hat{h}}}$ identically.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(1), induct downward from $j = N$ (where $H_h = y_h$ and the sum is empty) to $j = 1$. By nonexpansiveness of $T_{t_h}$ and~\eqref{eq:child-approx},
+\begin{equation}\label{eq:untouched-ind}
+  \|H_h - y_h\|
+  = \left\| T_{t_h}\!\left(\sum_{\hat{c}=h} \alpha_c H_c\right) - T_{t_h}(x_h) \right\|
+  \le \sum_{\hat{c}=h} \alpha_c \|H_c - y_c\| + \left\| \sum_{\hat{c}=h} \alpha_c y_c - x_h \right\|
+  \le \sum_{i=j+1}^{N-1} \tau_i + \tau_j.
+\end{equation}
+Because $\varepsilon_i \le \varepsilon_j$ for $i \ge j \ge 1$, we obtain $\sum_{i=j}^{N-1} \tau_i \le \varepsilon_j \sum_{i=j}^\infty 2^{-i-1} = 2^{-j} \varepsilon_j \le \varepsilon_j$.
+
+For~(2), induct downward from $j = N$ (the definition of switched leaf values) to $j = 1$. Every child $c$ of $h$ outputs $b_{w_h}$, so $\sum_{\hat{c}=h} \alpha_c = 1$ and Lemma~\ref{lem:terminal}(1) yield $H_h = T_{t_h}(b_{w_h}) = b_{w_{\hat{h}}}$.
+\end{proof}
+
+\begin{proposition}[The block estimate]\label{thm:block}
+For every depth $N \ge 1$ and every nonroot node $v \in \mathcal{V}$ of depth $k \in \{1, \dots, N\}$:
+\begin{align}
+  \bigl\|V_v^{(N)} - Q_v(b^{(N)}, \theta^{(v)})\bigr\| &\le \varepsilon_k \le e_v, \label{eq:V-est} \\
+  \bigl\|U_v^{(N)} - a_v\bigr\| &\le 1 - W_v + 2 e_v. \label{eq:U-est}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+At the step when $V_v^{(N)}$ is formed, every depth-$k$ node $h$ at or right of $v$ is fully switched and outputs $b_{w_{\hat{h}}}$ by Lemma~\ref{lem:subtrees}(2). By contrast, every depth-$k$ node $h$ strictly left of $v$ is untouched and outputs within $\varepsilon_k$ of $y_h$ by Lemma~\ref{lem:subtrees}(1). At every depth-$(k-1)$ parent $l$, the convex combination of child outputs therefore lies within $\varepsilon_k$ of $I_{v, l}(b^{(N)}, \theta^{(v)})$, and~\eqref{eq:sens} gives~\eqref{eq:V-est}.
+
+Next we inspect the instant when $U_v^{(N)}$ is formed; this is the situation in Figure~\ref{fig:tree}. Let $\varnothing = v_0, v_1, \dots, v_k = v$ be the path to $v$, and write $H_w$ for the actual outputs at that step. Fix $j \in \{0, \dots, k - 1\}$ and set $l := v_j$:
+\begin{itemize}
+\item Every sibling $h$ of $v_{j+1}$ strictly right of $v_{j+1}$ is fully switched, so $H_h = b_{w_l}$. Lemma~\ref{lem:terminal}(3) gives $\|H_h - a_{v, l}\| \le 1 + e_v$.
+\item Every sibling $h$ of $v_{j+1}$ strictly left of $v_{j+1}$ is untouched, so every level-$k$ descendant $w$ of $h$ satisfies $\|H_w - y_w\| \le \varepsilon_k$ by Lemma~\ref{lem:subtrees}(1). By sensitivity~\eqref{eq:sens} inside $h$'s subtree, we have $\|H_h - Y_{h, k}\| \le \varepsilon_k \le e_v$ (or directly $\|H_h - y_h\| \le \varepsilon_k$ when $j = k - 1$). Demand~1~\eqref{eq:demand1-sib} then yields $\|H_h - a_{v, l}\| \le 1 + 2 e_v$.
+\end{itemize}
+Because $v$ itself is untouched, we also have $\|H_v - a_{v, v_{k-1}}\| = \|H_v - y_v\| \le \varepsilon_k$. We now prove by downward induction on $j = k - 1, \dots, 0$ that
+\begin{equation}\label{eq:U-ind}
+  \left\| \sum_{\hat{h} = v_j} \alpha_h H_h - a_{v, v_j} \right\|
+  \le \Bigl(\prod_{r=j+1}^k \alpha_{v_r}\Bigr) \varepsilon_k + \Bigl(1 - \prod_{r=j+1}^k \alpha_{v_r}\Bigr)(1 + 2 e_v).
+\end{equation}
+At $j = k - 1$, the triangle inequality at $v_{k-1}$ gives $\alpha_v \|H_v - y_v\| + (1 - \alpha_v)(1 + 2 e_v)$, which establishes~\eqref{eq:U-ind}. Now let $j \ge 1$ and assume~\eqref{eq:U-ind} at $j$. Since $T_{t_{v_j}}$ is nonexpansive and sends $a_{v, v_j}$ to $a_{v, v_{j-1}}$, the distance $\|H_{v_j} - a_{v, v_{j-1}}\|$ is bounded by the right-hand side of~\eqref{eq:U-ind}. We average across the children of $v_{j-1}$ to obtain~\eqref{eq:U-ind} at $j - 1$.
+
+At $j = 0$, the root average equals $U_v^{(N)}$ directly and $a_{v, \varnothing} = a_v$. Since $\varepsilon_k \le e_v \le 2 e_v$, this yields
+\begin{equation}\label{eq:U-root}
+  \bigl\|U_v^{(N)} - a_v\bigr\| \le W_v \varepsilon_k + (1 - W_v)(1 + 2 e_v) \le 1 - W_v + 2 e_v,
+\end{equation}
+which proves~\eqref{eq:U-est}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tree}]
+Every node of $\mathcal{V}$ has at least one and only finitely many children, and the values $b_l$ exist for every $N$ by Lemma~\ref{lem:terminal}. Part~(1) is the bound after~\eqref{eq:ev-def}.
+
+For part~(2), put $z := Q_v(b^{(N)}, \theta^{(v)}) \in K$. Then~\eqref{eq:U-near} is~\eqref{eq:U-est}, and~\eqref{eq:V-far} follows from~\eqref{eq:V-est} and Lemma~\ref{lem:terminal}(2). The computation~\eqref{eq:gap-calc} gives~\eqref{eq:block-gap}.
+
+For part~(3), the root outputs $U_s^{(N)}$ and $V_s^{(N)}$ differ only in the input at the leaf $s$, which is $y_s$ before and $b_{w_{\hat{s}}}$ after the switch. So Lemma~\ref{lem:terminal}(4) and~\eqref{eq:sens} yield~\eqref{eq:leaf-step}.
+
+For part~(4), let $k := |v|$, $u := \hat{v}$ and $r \in \mathcal{R}_{k-1}$. Since $a_v = T_{p_u t_v}(x_v)$ and $t_v \in c'_v S$, the bounds~\eqref{eq:demand1-R} and~\eqref{eq:fv-det} give
+\begin{equation}\label{eq:fv-both}
+  1 - e_v \le f_v(a_v - r) \le \|a_v - r\| \le 1 + e_v.
+\end{equation}
+For $r_1, r_2 \in \mathcal{R}_{k-1}$ we obtain $|f_v(r_1 - r_2)| = |f_v(a_v - r_2) - f_v(a_v - r_1)| \le 2 e_v$.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+
+\medskip
+{\footnotesize\linespread{0.94}\selectfont
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0.5pt plus 0.2pt}
+\setlength{\parskip}{0pt}
+\raggedright
+
+\bibitem{Als81}
+D.~E.~Alspach, \emph{A fixed point free nonexpansive map}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{82} (1981), no.~3, 423--424.
+
+\bibitem{Bar26}
+C.~S.~Barroso, \emph{Every Banach space isomorphic to $c_0$ has the weak fixed point property}, Dec.~5, 2026; \url{https://arxiv.org/abs/2612.09234v1}
+
+\bibitem{Bor26}
+S.~Borzdy\'nski, \emph{Lau's fixed point problem for elementary amenable groups and finite left amenable semigroups}, Nov.~14, 2026; \url{https://arxiv.org/abs/2611.19666v1}
+
+\bibitem{Bou83}
+R.~D.~Bourgin, \emph{Geometric aspects of convex sets with the Radon--Nikod\'ym property}, Lecture Notes in Math.\ \textbf{993}, Springer, Berlin, 1983.
+
+\bibitem{BM48}
+M.~S.~Brodskii and D.~P.~Milman, \emph{On the center of a convex set}, Dokl.\ Akad.\ Nauk SSSR \textbf{59} (1948), 837--840 (in Russian).
+
+\bibitem{Bru73}
+R.~E.~Bruck, Jr., \emph{Nonexpansive projections on subsets of Banach spaces}, Pacific J.\ Math.\ \textbf{47} (1973), no.~2, 341--355.
+
+\bibitem{Bru73b}
+R.~E.~Bruck, Jr., \emph{Properties of fixed-point sets of nonexpansive mappings in Banach spaces}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{179} (1973), 251--262.
+
+\bibitem{Bru74}
+R.~E.~Bruck, Jr., \emph{A common fixed point theorem for a commuting family of nonexpansive mappings}, Pacific J.\ Math.\ \textbf{53} (1974), no.~1, 59--71.
+
+\bibitem{Dav74}
+W.~J.~Davis, \emph{The Radon--Nikod\'ym property}, S\'eminaire Maurey--Schwartz 1973--1974, \'Ecole Polytechnique, Expos\'e~0, pp.~0.1--0.12.
+
+\bibitem{DP74}
+W.~J.~Davis and R.~R.~Phelps, \emph{The Radon--Nikod\'ym property and dentable sets in Banach spaces}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{45} (1974), no.~1, 119--122.
+
+\bibitem{DeM63}
+R.~DeMarr, \emph{Common fixed points for commuting contraction mappings}, Pacific J.\ Math.\ \textbf{13} (1963), no.~4, 1139--1141.
+
+\bibitem{DU77}
+J.~Diestel and J.~J.~Uhl, Jr., \emph{Vector measures}, Math.\ Surveys \textbf{15}, Amer.\ Math.\ Soc., Providence, RI, 1977.
+
+\bibitem{Egg80}
+L.~Egghe, \emph{The Radon--Nikod\'ym property, $\sigma$-dentability and martingales in locally convex spaces}, Pacific J.\ Math.\ \textbf{87} (1980), no.~2, 313--322.
+
+\bibitem{ELOS83}
+J.~Elton, P.-K.~Lin, E.~Odell, and S.~Szarek, \emph{Remarks on the fixed point problem for nonexpansive maps}, Contemp.\ Math.\ \textbf{18} (1983), 87--120.
+
+\bibitem{Gar69}
+F.~A.~Garside, \emph{The braid group and other groups}, Quart.\ J.\ Math.\ Oxford Ser.~(2) \textbf{20} (1969), 235--254.
+
+\bibitem{Gri85}
+R.~I.~Grigorchuk, \emph{Degrees of growth of finitely generated groups, and the theory of invariant means}, Math.\ USSR-Izv.\ \textbf{25} (1985), no.~2, 259--300.
+
+\bibitem{Hsu85}
+R.~Hsu, \emph{Topics on weakly almost periodic functions}, Ph.D.\ thesis, State University of New York at Buffalo, 1985.
+
+\bibitem{Kar76}
+L.~A.~Karlovitz, \emph{Existence of fixed points of nonexpansive mappings in a space without normal structure}, Pacific J.\ Math.\ \textbf{66} (1976), no.~1, 153--159.
+
+\bibitem{Kir65}
+W.~A.~Kirk, \emph{A fixed point theorem for mappings which do not increase distances}, Amer.\ Math.\ Monthly \textbf{72} (1965), no.~9, 1004--1006.
+
+\bibitem{Lau76}
+A.~T.-M.~Lau, \emph{Some fixed point theorems and $W^*$-algebras}, in: S.~Swaminathan (ed.), Fixed Point Theory and Its Applications, Academic Press, New York, 1976, pp.~121--129.
+
+\bibitem{Lau10}
+A.~T.-M.~Lau, \emph{Normal structure and common fixed point properties for semigroups of nonexpansive mappings in Banach spaces}, Fixed Point Theory Appl.\ (2010), Art.\ ID~580956; \url{https://doi.org/10.1155/2010/580956}
+
+\bibitem{LZ20}
+A.~T.-M.~Lau and Y.~Zhang, \emph{Algebraic and analytic properties of semigroups related to fixed point properties of non-expansive mappings}, Semigroup Forum \textbf{100} (2020), no.~1, 77--102; \url{https://arxiv.org/abs/2001.08149}
+
+\bibitem{Lim74}
+T.-C.~Lim, \emph{A fixed point theorem for families of nonexpansive mappings}, Pacific J.\ Math.\ \textbf{53} (1974), no.~2, 487--493.
+
+\bibitem{Lim74b}
+T.-C.~Lim, \emph{Characterizations of normal structure}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{43} (1974), 313--319.
+
+\bibitem{Lin08}
+P.-K.~Lin, \emph{There is an equivalent norm on $\ell_1$ that has the fixed point property}, Nonlinear Anal.\ \textbf{68} (2008), 2303--2308.
+
+\bibitem{Mau81}
+B.~Maurey, \emph{Points fixes des contractions de certains faiblement compacts de $L^1$}, S\'eminaire d'analyse fonctionnelle, \'Ecole Polytechnique, 1980--1981, Expos\'e~VIII.
+
+\bibitem{Mit70}
+T.~Mitchell, \emph{Fixed points of reversible semigroups of nonexpansive mappings}, K\=odai Math.\ Sem.\ Rep.\ \textbf{22} (1970), 322--323.
+
+\bibitem{Nad17}
+F.~Naderi, \emph{An ultraproduct method via left reversible semigroups to study Bruck's generalized conjecture}, Jan.~29, 2017; \url{https://arxiv.org/abs/1702.00274v1}
+
+\bibitem{Ope26}
+OpenAI, \emph{Fixed points of nonexpansive maps in reflexive Banach spaces}, OpenAI Math Release, September 24, 2026; \url{https://github.com/openai/math/tree/main/preprints/Fixed-Points-of-Nonexpansive-Maps-in-Reflexive-Banach-Spaces-September-24-2026}
+
+\bibitem{RN67}
+C.~Ryll-Nardzewski, \emph{On fixed points of semigroups of endomorphisms of linear spaces}, in: Proc.\ Fifth Berkeley Sympos.\ Math.\ Statist.\ and Probability, Vol.~II, Part~1, Univ.\ California Press, Berkeley, 1967, pp.~55--61.
+
+\bibitem{Sae12}
+S.~Saeidi, \emph{Nonexpansive retractions and fixed point properties}, J.\ Math.\ Anal.\ Appl.\ \textbf{391} (2012), 99--106.
+
+\bibitem{Tak69}
+W.~Takahashi, \emph{Fixed point theorem for amenable semigroup of nonexpansive mappings}, K\=odai Math.\ Sem.\ Rep.\ \textbf{21} (1969), no.~4, 383--386.
+
+\bibitem{Tan26}
+Exact Mathematics with AI (publication responsibility: R.~Tanaka), \emph{Reading OpenAI's fixed-point argument in reflexive Banach spaces: Ordered trees, finite switching, and an RNP extension}, Expository Note, Version~1 (October 16, 2026); \url{https://exactmathematics.org/topics/fixed-points-reflexive-banach-spaces/index.html}
+
+\bibitem{Wis19}
+A.~Wi\'snicki, \emph{Around the nonlinear Ryll-Nardzewski theorem}, Math.\ Ann.\ \textbf{377} (2020), 267--279.
+
+\bibitem{Wis24}
+A.~Wi\'snicki, \emph{Radon--Nikod\'ym property and Lau's conjecture}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{152} (2024), 3971--3976.
+
+\bibitem{Wis26}
+A.~Wi\'snicki, \emph{Minimizing the variance: from invariant measures to fixed points}, Dec.~15, 2026; \url{https://arxiv.org/abs/2612.23513v1}
+
+\end{thebibliography}}
+
+\end{document}
