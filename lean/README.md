@@ -1,3 +1,18 @@
+<!-- LIVE-LINKS-START -->
+**Checked by three separate proof checkers: Lean 4, nanoda and con-ron. Statements compared with Comparator. Registered on Palomar: [PALOMAR-2026-12-24-000053](https://palomar-registry.org/entry?id=PALOMAR-2026-12-24-000053&version=1).**
+
+All main theorems of the paper are proved using only Lean's three standard axioms, with no external results assumed.
+
+| Check | What it tells the reader | Result |
+|---|---|---|
+| Lean 4 | every step of the proofs is correct | passed |
+| nanoda and con-ron | two other proof checkers, written independently, agree with Lean | passed |
+| Comparator | the theorems that are proved are exactly the ones we state | passed |
+| Palomar | a public registry of Lean proofs, which ran these checks again | registered December 24, 2026 |
+
+Blog & proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_bruck-left-reversibility-radon-nikodym/
+<!-- LIVE-LINKS-END -->
+
 # Bruck's (1974) Common Fixed Point Problem Solved in Reflexive Banach Spaces: Lean 4 proofs
 
 The paper's link is on the [front page of this repository](https://github.com/david44hello/paper_bruck-left-reversibility-radon-nikodym).
