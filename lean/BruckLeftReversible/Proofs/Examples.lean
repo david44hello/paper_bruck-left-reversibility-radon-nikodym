@@ -37,11 +37,11 @@ private theorem rz_no_mean (m : lp (fun _ : RightZero2 => ℝ) ⊤ →ₗ[ℝ] �
     (hm : IsRightInvariantMean RightZero2 m) : False := by
   have h₂ : m 0 = m rzDelta := hm.2 RightZero2.s₂ rzDelta 0 (fun x => by
     show (0 : ℝ) = if RightZero2.s₂ = RightZero2.s₁ then 1 else 0
-    rw [if_neg rz_ne])
+    rw [ite_eq_right rz_ne])
   have h₁ : m 1 = m rzDelta := hm.2 RightZero2.s₁ rzDelta 1 (fun x => by
     rw [lp.infty_coeFn_one]
     show (1 : ℝ) = if RightZero2.s₁ = RightZero2.s₁ then 1 else 0
-    rw [if_pos rfl])
+    rw [ite_eq_left rfl])
   have hone : m 1 = 1 := hm.1.2 1 (fun x => by rw [lp.infty_coeFn_one]; rfl)
   rw [map_zero] at h₂
   linarith
@@ -109,15 +109,15 @@ public theorem thm_1_4_1_proof :
   refine ⟨fun a _ => ⟨a, a, rfl⟩, fun ⟨m, hm⟩ => rz_no_mean m hm, ⟨fun s => ?_, ?_⟩,
     ⟨nonexp_first, mapsF₁, fixF₁⟩, ⟨nonexp_max, mapsF₂, fixF₂⟩, ?_, ?_⟩
   · by_cases hs : s = RightZero2.s₁
-    · dsimp only; rw [if_pos hs]; exact nonexp_first
-    · dsimp only; rw [if_neg hs]; exact nonexp_max
+    · dsimp only; rw [ite_eq_left hs]; exact nonexp_first
+    · dsimp only; rw [ite_eq_right hs]; exact nonexp_max
   · intro p u x hx
     -- `p * u = u` in the right-zero band; `T p` fixes `T u x ∈ F`
     have hux : (if u = RightZero2.s₁ then (fun p : ℝ × ℝ => (p.1, (0 : ℝ)))
         else (fun p : ℝ × ℝ => (max p.1 p.2, (0 : ℝ)))) x ∈ Set.Icc (0 : ℝ) 1 ×ˢ ({0} : Set ℝ) := by
       by_cases hu : u = RightZero2.s₁
-      · rw [if_pos hu]; exact mapsF₁ hx
-      · rw [if_neg hu]; exact mapsF₂ hx
+      · rw [ite_eq_left hu]; exact mapsF₁ hx
+      · rw [ite_eq_right hu]; exact mapsF₂ hx
     show (if u = RightZero2.s₁ then (fun p : ℝ × ℝ => (p.1, (0 : ℝ)))
         else (fun p : ℝ × ℝ => (max p.1 p.2, (0 : ℝ)))) x =
       (if p = RightZero2.s₁ then (fun p : ℝ × ℝ => (p.1, (0 : ℝ)))
@@ -125,21 +125,21 @@ public theorem thm_1_4_1_proof :
         ((if u = RightZero2.s₁ then (fun p : ℝ × ℝ => (p.1, (0 : ℝ)))
           else (fun p : ℝ × ℝ => (max p.1 p.2, (0 : ℝ)))) x)
     by_cases hp : p = RightZero2.s₁
-    · rw [if_pos hp]; exact (fixF₁ _ hux).symm
-    · rw [if_neg hp]; exact (fixF₂ _ hux).symm
+    · rw [ite_eq_left hp]; exact (fixF₁ _ hux).symm
+    · rw [ite_eq_right hp]; exact (fixF₂ _ hux).symm
   · ext x
     constructor
     · rintro ⟨hx, h⟩
       have h₁ := h RightZero2.s₁
       dsimp only at h₁
-      rw [if_pos rfl] at h₁
+      rw [ite_eq_left rfl] at h₁
       rw [← h₁]
       exact mapsF₁ hx
     · intro hx
       refine ⟨FsubC hx, fun s => ?_⟩
       by_cases hs : s = RightZero2.s₁
-      · dsimp only; rw [if_pos hs]; exact fixF₁ x hx
-      · dsimp only; rw [if_neg hs]; exact fixF₂ x hx
+      · dsimp only; rw [ite_eq_left hs]; exact fixF₁ x hx
+      · dsimp only; rw [ite_eq_right hs]; exact fixF₂ x hx
   · rintro ⟨P, _, hPfix, hP⟩
     have h := hP ((0 : ℝ), (1 : ℝ)) ⟨⟨le_rfl, zero_le_one⟩, ⟨zero_le_one, le_rfl⟩⟩
     simp only at h
@@ -189,7 +189,9 @@ public theorem thm_1_5_1_proof :
           FixSet (Set.Icc 0 1) T = ∅) ∧
       (∀ (α : Type*) [Nontrivial α], ∃ π : FreeSemigroup α →ₙ* LeftZero2, Function.Surjective π) ∧
       (∀ (α : Type*) [Nontrivial α], ∃ T : FreeMonoid α → ℝ → ℝ, IsNonexpRep (Set.Icc 0 1) T ∧
-        T 1 = id ∧ (∀ w, ∃ f : ℝ →ᵃ[ℝ] ℝ, ⇑f = T w) ∧ FixSet (Set.Icc 0 1) T = ∅) := by
+        T 1 = id ∧ (∀ w, ∃ f : ℝ →ᵃ[ℝ] ℝ, ⇑f = T w) ∧
+        (∀ w, Continuous (fun y : WeakSpace ℝ ℝ => toWeakSpace ℝ ℝ (T w ((toWeakSpace ℝ ℝ).symm y)))) ∧
+        FixSet (Set.Icc 0 1) T = ∅) := by
   classical
   refine ⟨⟨fun a _ => ⟨a, a, rfl⟩, ⟨lzMean, ⟨fun f hf => hf _, fun f hf => hf _⟩, ?_⟩, ?_⟩,
     ?_, ?_, ?_⟩
@@ -235,7 +237,7 @@ public theorem thm_1_5_1_proof :
       simp only [T, h, extendOne, WithOne.recOneCoe_one]
     have hTz : ∀ w x (z : LeftZero2), φ w = z → T w x = lzVal z := fun w x z h => by
       simp only [T, h, extendOne, WithOne.recOneCoe_coe]
-    refine ⟨T, ⟨fun w => ?_, fun p u x hx => ?_⟩, ?_, fun w => ?_, ?_⟩
+    refine ⟨T, ⟨fun w => ?_, fun p u x hx => ?_⟩, ?_, fun w => ?_, fun w => ?_, ?_⟩
     · rcases withOne_cases (φ w) with hw | ⟨z, hw⟩
       · exact ⟨fun x hx => by rw [hT1 w x hw]; exact hx, fun x _ y _ => by
           rw [hT1 w x hw, hT1 w y hw]⟩
@@ -256,6 +258,11 @@ public theorem thm_1_5_1_proof :
     · rcases withOne_cases (φ w) with hw | ⟨z, hw⟩
       · exact ⟨AffineMap.id ℝ ℝ, funext fun x => (hT1 w x hw).symm⟩
       · exact ⟨AffineMap.const ℝ ℝ (lzVal z), funext fun x => (hTz w x z hw).symm⟩
+    · rcases withOne_cases (φ w) with hw | ⟨z, hw⟩
+      · rw [show T w = id from funext fun x => hT1 w x hw]
+        exact continuous_id
+      · rw [show T w = fun _ => lzVal z from funext fun x => hTz w x z hw]
+        exact continuous_const
     · ext x
       simp only [FixSet, Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, not_and]
       intro _ hx

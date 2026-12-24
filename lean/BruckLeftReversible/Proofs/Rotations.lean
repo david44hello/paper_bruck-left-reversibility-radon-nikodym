@@ -79,10 +79,15 @@ theorem dense_right_ideal (S : Set (Matrix n n ℝ))
 
 
 private abbrev Mat := Matrix (Fin 3) (Fin 3) ℝ
+
 private abbrev words : Subsemigroup Mat := Subsemigroup.closure {rotA, rotB}
+
 private abbrev Integral := Matrix (Fin 3) (Fin 3) ℤ
+
 private abbrev Residue := Matrix (Fin 3) (Fin 3) (ZMod 5)
+
 private abbrev realM : Integral →+* Mat := (Int.castRingHom ℝ).mapMatrix
+
 private abbrev modM : Integral →+* Residue := (Int.castRingHom (ZMod 5)).mapMatrix
 
 private def column : Bool → Fin 3 → ZMod 5

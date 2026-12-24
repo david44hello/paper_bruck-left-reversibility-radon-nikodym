@@ -77,8 +77,9 @@ In 1974 Bruck asked whether his common fixed point theorem for commuting nonexpa
 \begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]
 \item \textbf{2026-12-17, 21:12 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25345269}{doi:10.5281/zenodo.25345269} (latest \href{https://doi.org/10.5281/zenodo.25345268}{25345268}) $\cdot$ \href{https://github.com/david44hello/paper_bruck-left-reversibility-radon-nikodym/tree/v1}{GitHub v1} $\cdot$ \href{https://mathpreprints.org/ESMMM.AIPBO/mv1/}{MathPreprints} $\cdot$ \href{https://hexagonmath.org/2612.03668}{Hexagon 2612.03668}
 \item \textbf{\detokenize{2026-12-23, 01:45} UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25548482}{\detokenize{doi:10.5281/zenodo.25548482}} $\cdot$ \href{https://github.com/david44hello/paper_bruck-left-reversibility-radon-nikodym/tree/v2}{GitHub v2}
+\item \textbf{2026-12-24, 04:54 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25565869}{doi:10.5281/zenodo.25565869} $\cdot$ \href{https://github.com/david44hello/paper_bruck-left-reversibility-radon-nikodym/tree/v3}{GitHub v3}
 \end{itemize}}
-\footnotetext[2]{Lean~4 source: \url{https://github.com/david44hello/paper_bruck-left-reversibility-radon-nikodym/tree/v1/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32). All 27 checked statements (covering Propositions~3.1, 4.2, 4.3, and~5.1 and Lemmas~3.2 and~4.1 for a minimal invariant set of Chebyshev radius one, the Section~8 and Appendix~\ref{app:retraction} retraction step, Theorems~1.4(1), 1.5(1), and~1.5(4), and algebraic and reduction steps listed in the linked folder) are proved using only Lean's three standard axioms. The retraction step is an implication: it assumes the common fixed points that Theorem~1.1(1) provides. Beyond these 27 statements, nothing in the paper is formalized, in particular not Theorem~1.1 and the results deduced from it, Sections~6 and~7 (including Theorem~7.3), and Appendix~\ref{app:tree}.}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean~4 source: \url{https://github.com/david44hello/paper_bruck-left-reversibility-radon-nikodym/tree/main/lean}}
 
 \section{Introduction}\label{sec:intro}
 
@@ -1333,7 +1334,7 @@ For $r_1, r_2 \in \mathcal{R}_{k-1}$ we obtain $|f_v(r_1 - r_2)| = |f_v(a_v - r_
 \end{proof}
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
 \medskip
 {\footnotesize\linespread{0.94}\selectfont

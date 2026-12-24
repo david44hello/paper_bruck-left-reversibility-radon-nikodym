@@ -57,7 +57,9 @@ variable [NormedAddCommGroup X] [NormedSpace ℝ X]
 variable {R : List A → A → Prop} {out : A → X} {K : Set X}
 
 private def points (out : A → X) (L : List A) : Set X := out '' {a | a ∈ L}
+
 private def hull (out : A → X) (L : List A) : Set X := convexHull ℝ (points out L)
+
 private def reach (R : List A → A → Prop) (out : A → X) (H : List A) : Set X :=
   {x | ∃ L, valid R H L ∧ x ∈ hull out L}
 

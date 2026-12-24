@@ -86,4 +86,15 @@ public theorem lemma_2_1_3_proof (X : Type*) [NormedAddCommGroup X] [NormedSpace
       simp only [Set.mem_ofPred_eq, hre]
     exact ⟨StrongDual.extendRCLike f, a, hset ▸ hne, hset ▸ hdiam⟩
 
+/-- The norm of a scalar is at most the sum of the absolute values of its two parts. -/
+public theorem norm_le_abs_re_add_abs_im {𝕜 : Type*} [RCLike 𝕜] (z : 𝕜) :
+    ‖z‖ ≤ |RCLike.re z| + |RCLike.im z| := by
+  have h := RCLike.norm_sq_eq_def (z := z)
+  have h1 := sq_abs (RCLike.re z)
+  have h2 := sq_abs (RCLike.im z)
+  have h3 := mul_nonneg (abs_nonneg (RCLike.re z)) (abs_nonneg (RCLike.im z))
+  refine le_of_not_gt fun hlt => ?_
+  have h4 := mul_self_lt_mul_self (by positivity) hlt
+  nlinarith
+
 end BruckLeftReversible

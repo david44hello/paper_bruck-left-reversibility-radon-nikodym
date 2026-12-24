@@ -1,80 +1,93 @@
 # What to read
 
-This folder proves in Lean 4 steps of the paper's proofs that Lean's mathematical library (Mathlib) can state. The paper's main result, Theorem 1.1, and the results deduced from it are not formalized.
+## The short way
 
-The paper's claims are listed in [CLAIM_MAP.tsv](CLAIM_MAP.tsv): the Lean theorem for each formalized claim, or the reason a claim is outside the formalization. The statements are in [BruckLeftReversible/Paper/Statements.lean](BruckLeftReversible/Paper/Statements.lean), and the shared definitions are in [BruckLeftReversible/Defs.lean](BruckLeftReversible/Defs.lean). [AUDIT.md](AUDIT.md) lists the axioms Lean reports for each theorem: only `propext`, `Classical.choice` and `Quot.sound`. The Lean files contain no axioms of their own, and no theorem takes a cited result as a hypothesis.
+1. `BruckLeftReversible/Paper/MainTheorems.lean` holds the 17 compared statements.
+2. `BruckLeftReversible/Defs.lean` and `BruckLeftReversible/Spaces.lean` hold every definition that these statements use.
+3. `CLAIM_MAP.tsv` gives for each result of the paper the Lean name, the class (`PROVED` or `NOT FORMALIZED`) and a note on its form.
 
-## The definitions
+`BruckLeftReversible/Paper/Supporting.lean` holds 24 steps of the proofs, with the numbers of the paper. The folders `BruckLeftReversible/Proofs/` and `BruckLeftReversible/Tree/` hold the proofs. All numbers are those of version 2 of the paper.
 
-- `IsLeftReversible S`: any two principal right ideals meet, `aS ∩ bS ≠ ∅` (1.3). `IsRightReversible S`: any two principal left ideals meet.
-- Maps are functions `X → X` on a metric space `X`. `NonexpansiveOn C T`: `T` maps `C` into `C` and `dist (T x) (T y) ≤ dist x y` on `C` (1.1). `IsNonexpRep C T`: each `T s` is nonexpansive on `C` and `T (p * u) x = T p (T u x)` for `x ∈ C` (1.2).
-- `FixSet C T`: the common fixed points in `C`. `IsInvariant M T`: every `T s` maps `M` into `M`. `IsNonexpRetraction C F P`: `P` is nonexpansive on `C`, maps `C` into `F`, and fixes every point of `F`.
-- `extendOne T`: the action of `S¹ = S ∪ {1}` of Lemma 2.2, with `1` acting as the identity.
-- `LeftZero2` and `RightZero2`: the two-element semigroups with `xy = x` and `xy = y`.
-- Means on `ℓ^∞(S)` (`lp (fun _ : S => ℝ) ⊤` in Lean): linear functionals, nonnegative on nonnegative functions, equal to `1` at the constant `1`; left or right invariant under translation by elements of `S`.
-- `l1Simplex`: the positive probability simplex of `ℓ¹(ℕ)`. `rotA`, `rotB`: the rotations (1.5).
-- Weak compactness is compactness of the image in Lean's weak topology `WeakSpace ℝ X`.
+## What is proved
 
-## Proved
+| Paper | Lean |
+| --- | --- |
+| Theorem 1.1 (1), (2), (3) | `thm_1_1` |
+| Theorem 1.1, bounded closed convex subsets of reflexive spaces | `thm_1_1_reflexive` |
+| Section 1.1, conditions (a) to (d) | `sec1_conditions` |
+| Theorem 1.2, groups | `thm_1_2` |
+| Theorem 1.3, directed families of retracts | `thm_1_3` |
+| Theorem 1.4 (1) | `thm_1_4_1` |
+| Theorem 1.4 (2), and the semigroups named there | `thm_1_4_2`, `thm_1_4_2_examples` |
+| Theorem 1.5 (1), (2), (3), (4) | `thm_1_5_1`, `thm_1_5_2`, `thm_1_5_3`, `thm_1_5_4` |
+| Corollary 1.6 | `cor_1_6` |
+| Theorem 7.3, and its form in the abstract | `thm_7_3`, `thm_7_3_abstract` |
+| Section 7, last remark | `sec7_nowhere` |
+| Proposition B.1 (1), (2) | `prop_B_1` |
 
-Section 1 and Lemma 2.2:
-- Every commutative semigroup, every semigroup with a left invariant mean, and every group is algebraically left reversible.
-- Lemma 2.2: adjoining an identity keeps left reversibility, the representation, the fixed points and the invariant sets; finite intersections of tails contain a tail; the tail transport of part (3).
+No theorem has a result of another author as a hypothesis, and none has an open step of the paper as a hypothesis. The library also proves these results, which the paper cites or proves in its appendices:
 
-Lemma 2.1, for a complex normed space `X`:
-- `φ ↦ Re φ` is an isometric real-linear isomorphism from the complex dual onto the real dual.
-- The weak topologies over `ℂ` and over `ℝ` coincide, so weak compactness is the same. The other properties listed in Lemma 2.1(2) have no separate Lean statements.
-- A bounded set has a nonempty complex slice of diameter below `ε` if and only if it has a nonempty real slice of diameter below `ε`.
+| Result | Lean |
+| --- | --- |
+| Theorem 6.1, the switching tree | `exists_switchTree_of_minimal` |
+| Davis–Phelps theorem: dentability and the Radon–Nikodým property are equivalent | `hasRNP_of_isDentable`, `HasRNP.isDentable` |
+| Separable dual spaces have the Radon–Nikodým property | `hasRNP_of_separable_dual` |
+| `ℓ¹(Γ)` has the Radon–Nikodým property, for every set `Γ` | `hasRNP_ellOne` |
+| A space with a countable unconditional basis and no copy of `c₀` is a separable dual space, up to a linear homeomorphism | `exists_equiv_dual_of_unconditional` |
+| Bounded closed convex subsets of reflexive spaces are weakly compact | `isWeaklyCompact_of_isReflexive` |
 
-Theorem 1.2, the isometry clauses: for a nonexpansive representation of a group on `D`, if the identity acts as the identity map then every `T_g` is a surjective isometry of `D`; in general `T_e` is a nonexpansive retraction of `D` onto `D₀ = T_e(D)`, and every `T_g` restricts to a surjective isometry of `D₀`.
+Not formalized: the second proofs of Theorem 1.1 (1) in Appendices B.1 to B.3, which the paper does not need, the monoid of positive braids in Section 1, the action of the free group in Appendix C.8, and the discussion in Section 10. Remark 1.7 names special cases of Theorems 1.1 and 1.2 and has no statement of its own. The case of a single map is `single_map_fix`.
 
-The reductions in the proofs of Theorems 1.3 and 1.1(3):
-- For a downward-directed family of nonexpansive retracts of `C`, the semigroup of self-maps of `C` generated by chosen retractions is algebraically left reversible and nonexpansive, its common fixed points are the intersection of the family, and a subset is invariant under it exactly when it is invariant under every chosen retraction.
-- For a nonexpansive retraction `R` of `C` onto `D`, the maps `x ↦ T_s(R x)` form a nonexpansive representation on `C` with the same fixed points, `D = {x ∈ C : R x = x}`, and invariant subsets of `D` stay invariant.
+## How the statements express the paper
 
-Section 8: on a nonempty convex weakly compact subset `C` of a real normed space, if every nonempty closed convex invariant subset of `C` contains a common fixed point (a hypothesis of the theorem), then there is a nonexpansive retraction of `C` onto the common fixed points that maps every closed convex invariant subset into itself.
+- **Maps.** A map of `C` is a function `X → X` on the whole space, of which only the values on `C` matter. `NonexpansiveOn C T` says that `T` maps `C` into `C` and does not increase distances on `C`. `IsNonexpRep C T` is a nonexpansive representation (1.2). Nothing is said about continuity in the weak topology, affine maps or values outside `C`.
+- **Semigroups.** `IsLeftReversible S` is (1.3), for principal right ideals `aS`. A semigroup is a nonempty type with an associative product. No identity is assumed, and if there is one, it need not act as the identity map.
+- **Retractions.** `IsNonexpRetraction C F P` says that `P` is nonexpansive on `C`, maps `C` into `F` and fixes every point of `F`. For `F ⊆ C`, which holds in all theorems, this is a nonexpansive retraction of `C` onto `F`. In the theorems that speak of invariant sets, one retraction serves all closed convex invariant sets `M` at the same time.
+- **Scalars.** The space `X` is a Banach space over `𝕜`, which is `ℝ` or `ℂ`, and also a real space by restriction of scalars. Weak compactness and reflexivity are over `𝕜`. Convexity, the closed span, slices and derivatives are real, as in the paper.
+- **Weak compactness.** `IsWeaklyCompact 𝕜 C` is compactness of `C` in Mathlib's weak topology `WeakSpace 𝕜 X`.
+- **The conditions on the space.** `IsReflexive`, `IsDentable`, `HasRNP` and `HasCurveDerivatives` are the conditions (a) to (d) of Section 1.1, as printed. The slices in (b) are nonempty, given by real functionals with a strict inequality, and taken of bounded sets. In (c) the density is Bochner integrable. In (d) the set of positive measure is measurable, and derivatives at 0 and 1 are one-sided.
+- **Universes.** `HasRNP.{w}` speaks about the probability spaces in the universe `w`. As a hypothesis the theorems use the lowest universe, which contains `[0,1]`. This is the weakest form. By `sec1_conditions` all these forms are equivalent for the spans in the theorems.
+- **Means.** A mean is a linear functional on `ℓ^∞(S)` that is nonnegative on nonnegative functions and has the value 1 at the constant function 1. An amenable group is a group with a left invariant mean.
+- **Theorem 1.5 (3).** The elements of `L¹[0,1]` are classes of functions, so the bounds and the formula for Alspach's map hold almost everywhere.
+- **Theorem 1.5 (4).** The semigroup is the set of all nonempty words in two matrices, inside the matrices with their usual topology.
+- **Corollary 1.6.** The unconditional basis is Mathlib's `UnconditionalSchauderBasis` over a countable index set. `ContainsC0` asks for a bounded linear map from `c₀` into `X` that is bounded below, over the scalars of `X`.
+- **Theorem 7.3.** The curve is a function on the real line that is 1-Lipschitz on `[0,1]`. It has no derivative within `[0,1]` at almost every point of `[0,1]`. Completeness of the space is not needed.
+- **Equivalence of the two forms.** `thm_7_3_abstract` gives a curve if there is no common fixed point. With `prop_B_1` (1) this is impossible if the closed span has the Radon–Nikodým property, which gives back the fixed points of `thm_1_1`.
+- **Values that Lean fills in.** The diameter of an unbounded set, the integral of a function that is not integrable and the sum of a series that does not converge are `0` in Lean. None of these cases occurs in the statements: slices are taken of bounded sets, the density in (c) is integrable, and elements of `L¹` and `ℓ¹` are integrable and summable.
 
-Sections 3, 4 and 5, in the paper's own context: `K` an inclusion-minimal nonempty closed convex invariant set, weakly compact, of Chebyshev radius `1`, for a nonexpansive representation of a left reversible monoid:
-- Proposition 3.1: `R_D(y) = 1` for every prefix-decreasing family `D` of nonempty subsets of `K` and every `y ∈ K`.
-- Lemma 3.2: the uniform tail upper bound, the barycenter detector, and far transported outputs.
-- Lemma 4.1 and Proposition 4.2: the operator `D ↦ F(D)` keeps prefix-decreasing families of closed convex sets and is monotone, and it has a fixed family `D_p = clco(B_p(D))`.
-- Proposition 4.3: adaptive finite selection.
-- Proposition 5.1: an ultrafilter on the assignments `K^{Σ^{<ω}}` that contains the exact-lift, range and ball conditions.
+## The structure of the proof
 
-Theorem 1.4(1): the right-zero band `S_r` is algebraically left reversible and has no right invariant mean; on `[0,1]²` with the sup norm, `R₁(x,y) = (x,0)` and `R₂(x,y) = (max(x,y),0)` are nonexpansive retractions onto `[0,1] × {0}` and form a representation with these fixed points; no map `P` of the square into `[0,1] × {0}` that fixes `[0,1] × {0}` satisfies `P R₁ = P R₂`.
+1. A minimal invariant set `K` without a fixed point exists by Zorn's lemma. It is scaled to Chebyshev radius 1 (`Proofs/Core.lean`). Propositions 3.1, 4.2, 4.3 and 5.1 are proved for it (`Proofs/Radius.lean`, `Anchor.lean`, `Adaptive.lean`, `Terminal.lean`).
+2. The tree of Theorem 6.1 is built from them (`Tree/`).
+3. The curve of Theorem 7.3 is a weak limit of piecewise linear curves through the outputs of the tree (`Proofs/CurveOfTree.lean`).
+4. Condition (d) excludes such a curve, which gives the fixed point. The retraction follows from the fixed points in the invariant subsets (`Proofs/Retraction.lean`).
+5. The relations between (a), (b), (c) and (d) are in `Proofs/Conditions.lean`, the classes of spaces in `Proofs/SeparableDual.lean`, `EllOne.lean` and `Unconditional.lean`, and the remaining theorems of Section 1 in `Proofs/Consequences.lean`.
 
-Theorem 1.5:
-- (1) `S₀` is right reversible and has a right invariant mean, but is not left reversible; every semigroup with a surjective homomorphism onto `S₀` has a weakly continuous affine nonexpansive representation on `[0,1]` without common fixed point; every free semigroup on at least two generators maps onto `S₀`; every free monoid on at least two generators has such a representation with `1` acting as the identity.
-- (2) The simplex of `ℓ¹(ℕ)` is nonempty, norm-closed, bounded and convex, and not weakly compact; the right shift is a linear isometry that maps it into itself with no fixed point there.
-- (3) The pointwise identities for `φ₁(u) = min(2, 2u)` and `φ₂(u) = max(0, 2u − 2)` on `[0,2]` behind Alspach's map.
-- (4) `A` and `B` lie in `SO(3)`; in the semigroup `S` they generate, `AS ∩ BS = ∅`; every principal right ideal is dense in `S`; every nonempty right ideal of `S` closed in `S` equals `S`; and `S` has an affine nonexpansive representation on `[0,1]` without common fixed point.
+## Where a proof takes another route
 
-## Not formalized
+In these places other steps replace those of the paper. The theorems are the same.
 
-Theorem 1.1 and its proof's closing arguments in Section 7 under (a)–(d), Theorem 7.3, the fixed-point conclusions of Theorems 1.2 and 1.3, Theorem 1.4(2), Corollaries 1.6 and 1.7, Section 6 (the tree construction and block switching), the Zorn and rescaling steps at the start of Section 3, the inheritance of (a)–(d) at the start of Section 8, the separable-dual clause of Theorem 1.5(2), the `L¹[0,1]` statements of Theorem 1.5(3), and Appendix A. Lean's library has no theory of the Radon–Nikodým property, dentability or reflexive Banach spaces that the closing arguments use. The reasons are in [CLAIM_MAP.tsv](CLAIM_MAP.tsv).
+- **Theorem 6.1.** A node is the list of the child numbers on its path. The children are chosen by recursion along the breadth-first order of all nodes (`Tree/Build.lean`), and separate lemmas say on which nodes each output depends (`Tree/Congr.lean`). Nodes of weight zero are kept. The errors of finitely many conditions are bounded by a product of small numbers instead of a minimum.
+- **Theorem 7.3.** That almost every point lies on a good branch follows from the fact that almost every point lies in only finitely many of the bad intervals, whose lengths have a finite sum. The set `K` is rescaled, not the norm.
+- **Proposition B.1 (2).** Every point is almost a plain average, with repetitions, of far points. So all intervals of one level have the same length (`Proofs/NowhereCurve.lean`).
+- **Conditions (b) and (c).** That (b) implies (c) is proved with averages `ν(E)/μ(E)` on small slices (`Proofs/Rieffel.lean`). That (c) implies (b) follows from Proposition B.1: a space that is not dentable contains a Lipschitz curve without derivatives.
+- **Condition (a).** A Lipschitz curve lies in a separable closed subspace, which is reflexive and therefore a separable dual space.
+- **Corollary 1.6, `ℓ¹(Γ)`.** The Radon–Nikodým property is proved for every set `Γ` by adding the densities of the coordinates in `L¹`. The Schur property is not used.
+- **Corollary 1.6, unconditional bases.** The blocks that span a copy of `c₀` are sums over disjoint finite sets of indices, not over consecutive ones, and norming functionals replace the multipliers.
+- **Theorem 1.4 (2), commutative semigroups.** Averages over the powers of finitely many translations are almost invariant, and an ultrafilter limit gives the mean.
+- **Theorem 1.5 (3).** The set is the image of a weakly compact set in `L²[0,1]`. For a fixed point `f` the function `d(x) = ∫₀ˣ f - x` satisfies `|d(x)| = |d(y)|/2` for some `y`, so it is zero. This replaces the induction over dyadic intervals.
+- **Theorem 1.5 (4).** Density uses an idempotent in the compact closure of a principal right ideal instead of a convergent subsequence of powers.
+- **Proposition 3.1.** Every nonempty sublevel set of the asymptotic radius equals `K` by minimality, so no minimizer is needed.
+- **Proposition 4.3.** Each target is separated weakly from the hulls of the unsuccessful choices, and a weak cluster point gives the contradiction. This replaces the growing family of norming functionals of the paper.
+- **Proposition 5.1.** For each finite set of labels and each depth one assignment satisfies all conditions, and an ultrafilter over these pairs is taken.
+- **Section 8.** Zorn's lemma is applied to the maps themselves, ordered by the distances of their values, instead of a quotient.
 
-## Where Lean takes another route
+## Checks
 
-- Proposition 3.1: the text takes a minimizer of `R_D` and uses minimality of `K` for its sublevel set. The Lean proof shows that every nonempty sublevel set equals `K` by minimality, without the minimizer, and for the reverse inequality intersects the weak closures of whole tails of outputs.
-- Proposition 5.1: the text assigns elements to a finite labelled tree from the leaves up. The Lean proof, for each finite set of labels and each depth, builds one assignment that satisfies every edge with a label in the set and parent depth below the bound, and takes an ultrafilter over increasing pairs (depth, set); each range condition follows by lifting one more edge.
-- Theorem 1.5(4), density: the text takes a convergent subsequence of powers in `SO(3)`. The Lean proof uses an idempotent in the compact closure of the principal right ideal.
-- Theorem 1.5(4), `AS ∩ BS = ∅`: the text compares column spaces modulo 5. The Lean proof tests the two given column directions modulo 5 and their nonzero images, which separates the first letters.
-- Section 8: the text applies Zorn's lemma to the quotient poset of distance profiles. The Lean proof applies it to the distance preorder directly, which is equivalent.
-- Proposition 4.2: as printed; where a finite test set must be nonempty, one point of `K` is added.
-- Proposition 4.3: the text cycles through targets with a growing finite family of norming functionals and applies Mazur's theorem. The Lean proof separates one target weakly from each unsuccessful prefix hull thickened by a fixed norm ball, keeps the later choices in nested closed weak neighbourhoods of the target, and concludes because a weak cluster point would lie in the norm closure of the union of the prefix hulls; runs for the several targets are concatenated with their actual histories.
+- `scripts/check.sh` compares the hashes of the statement files, scans the sources for open proofs, added axioms and unsafe constructs, builds everything, and compares Lean's axiom report for the 48 declarations of `CLAIM_MAP.tsv` with `AUDIT.md`.
+- `lake comparator` takes the 17 statements from a file with open proofs and checks with Lean's kernel and with independent checkers that the library proves exactly these statements from the three standard axioms.
+- `lake env lean PrintAxioms.lean` prints the 17 statements and their axioms.
 
-## Comparing the statements
+None of these checks can tell whether a statement says what the paper says. For that, compare `Paper/MainTheorems.lean`, `Defs.lean` and `Spaces.lean` with the paper.
 
-The folder [comparator](../comparator) holds `Challenge.lean`, which states the theorems of `BruckLeftReversible/Paper/Statements.lean` with their proofs left open, and `comparator.json`, which lists them and permits only the axioms `propext`, `Classical.choice` and `Quot.sound`. `lake comparator` checks that each listed theorem is proved in the library with exactly the challenge's statement and only those axioms. It does not check that the statements match the paper. [comparator/README.md](../comparator/README.md) gives the commands.
-
-## How this release was checked
-
-All checks below ran on the same Lean files, with Lean 4.35.0 and Mathlib for Lean 4.35.0.
-
-- `bash scripts/check.sh` from an empty build of the project: exit 0, with the three lines given in [README.md](README.md), and a clean working tree afterwards.
-- `#print axioms` for each of the 27 theorems: only `propext`, `Classical.choice` and `Quot.sound`, as in [AUDIT.md](AUDIT.md). 23 theorems use all three, 3 use `propext` and `Quot.sound` only, and 1 uses none. [PrintAxioms.lean](PrintAxioms.lean) repeats eight of them.
-- The Lean kernel replayed the 15 modules containing declarations. The root module contains imports only.
-- The export of all 283 declarations of the library, which include the 27 theorems, with all their dependencies (30,033 export records) was checked by Lean's kernel checkers `leanchecker` and `leanchecker-paranoid` (export mode), by Lean4Lean, by con-leche and con-ron, and by NanoDa, both the version bundled with the comparator and NanoDa 0.4.32 (two runs of one checker). All seven checker runs passed.
-- `lake comparator` in standard mode and in `--paranoid` mode, each with NanoDa 0.4.32 as described in [comparator/README.md](../comparator/README.md): both runs accepted the 27 statements, ending with `Your solution is okay!`. The two runs used the same exports, checked by SHA-256. The `--paranoid` mode also runs the bundled NanoDa among its kernels.
-
-Copyright (C) Dave Goel 2026–now. Licensed under the Apache License 2.0; see [LICENSE](../LICENSE).
+Copyright (C) Dave Goel 2026–now. Licensed under the Apache License 2.0; see LICENSE.

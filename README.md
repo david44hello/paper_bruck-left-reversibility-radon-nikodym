@@ -1,64 +1,45 @@
 # Bruck's (1974) Common Fixed Point Problem Solved in Reflexive Banach Spaces
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Release:** `v2` (December 23, 2026). Version 1 (`v1`, December 17, 2026) had the title *Bruck's (1974) Left-Reversibility Problem Solved on Reflexive and Radon–Nikodým Spaces*.
+**Version:** `v3` (2026-12-24)  
+**Permanent record:** https://mathpreprints.org/ESMMM.AIPBO  
+**Preprint (Zenodo, v3):** https://doi.org/10.5281/zenodo.25565869  
+**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25345268  
+**Hexagon Math:** https://hexagonmath.org/2612.03668
 
-This repository contains the manuscript (PDF and LaTeX source) and a partial Lean 4 formalization (`lean/` and `comparator/`).
+## Abstract
 
-## Summary
-
-In 1974 Bruck asked whether his common fixed point theorem for commuting nonexpansive maps extends to left reversible semigroups, in which any two right ideals intersect. We prove that it does on every weakly compact convex set `C` whose closed span has the Radon–Nikodým property, in particular in any reflexive space. So every group, amenable or not, that acts on `C` by nonexpansive maps has a common fixed point. The maps need not be affine or weakly continuous. Some nonexpansive retraction onto the common fixed points maps every closed convex invariant subset of `C` into itself.
-
-## Repository Contents
-
-| Path | Description |
-| --- | --- |
-| `paper/bruck_left_reversibility_v2.pdf` | Manuscript, version 2 (35 pages) |
-| `paper/bruck_left_reversibility_v2.tex` | LaTeX source of version 2, with the two figures as PDF files |
-| `lean/` | Lean 4 formalization of 27 statements, unchanged since version 1 |
-| `comparator/` | Files and guide for the check with `lake comparator` |
-| `SHA256SUMS` | SHA-256 checksums |
+In 1974 Bruck asked whether his common fixed point theorem for commuting nonexpansive maps extends to left reversible semigroups, in which any two right ideals intersect. We prove that it does on every weakly compact convex set C whose closed span has the Radon–Nikodým property, in particular in any reflexive space. So every group, amenable or not, that acts on C by nonexpansive maps has a common fixed point, which answers a question of Borzdyński on these sets. The maps need not be affine or weakly continuous. Some nonexpansive retraction onto the common fixed points maps every closed convex invariant subset of C into itself. The fixed-point theorem has an equivalent form in any Banach space: if a left reversible semigroup of nonexpansive maps of a weakly compact convex set has no common fixed point, then the set contains a 1-Lipschitz curve that is norm-differentiable almost nowhere. Left reversibility, weak compactness and the condition on the span cannot be dropped in general.
 
 ## Lean 4 Verification
 
-Lean 4 source: https://github.com/david44hello/paper_bruck-left-reversibility-radon-nikodym/tree/v1/lean (checked with `lake comparator` using `nanoda` 0.4.32). All 27 checked statements (covering Propositions 3.1, 4.2, 4.3, and 5.1 and Lemmas 3.2 and 4.1 for a minimal invariant set of Chebyshev radius one, the Section 8 and Appendix C.6 retraction step, Theorems 1.4(1), 1.5(1), and 1.5(4), and algebraic and reduction steps listed in the linked folder) are proved using only Lean's three standard axioms. The retraction step is an implication: it assumes the common fixed points that Theorem 1.1(1) provides. Beyond these 27 statements, nothing in the paper is formalized, in particular not Theorem 1.1 and the results deduced from it, Sections 6 and 7 (including Theorem 7.3), and Appendix D.
+Lean 4 source: https://github.com/david44hello/paper_bruck-left-reversibility-radon-nikodym/tree/main/lean (Theorems 1.1–1.5 and 7.3, Corollary 1.6, Proposition B.1, and the relations between conditions (a)–(d), stated as 17 theorems and checked with lake comparator using nanoda 0.4.32). They are proved using only Lean's three standard axioms, and no result from the literature is assumed. The switching tree of Theorem 6.1 is a step of the proof and not one of the 17 statements. Of the special cases in Remark 1.7, Lean states only the one of a single map, and it is not one of the 17 statements. Not formalized are the second proofs in Appendices B.1–B.3, the example of the monoid B_3^+, the action of the free group in Appendix C.8, Section 10, and the earlier results in Table 1. The file lean/CLAIM_MAP.tsv lists every compared theorem with its conditions.
 
-So 26 of the 27 checked statements are proved unconditionally, and one, the retraction step, is an implication assuming the common fixed points of Theorem 1.1(1).
+Theorem numbers as in version 3 of the paper.
 
-**Numbers.** The Lean files cite the numbers of version 1. The numbers they cite are the same in version 2, with five exceptions:
+Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_bruck-left-reversibility-radon-nikodym/
 
-| Version 1 | Version 2 |
-| --- | --- |
-| equation (1.5), the two rotations | equation (C.14) |
-| Corollary 1.7 | Remark 1.7 |
-| Section 6, Lemmas 6.1 and 6.2, Theorem 6.3 | Section 6 (Theorem 6.1) and Appendix D (Lemmas D.1 and D.2, Proposition D.3) |
-| Section 7, closing arguments under (a), (b), (c) | Appendix B |
-| Appendix A, the spaces `ℓ¹(Γ)` | Section 9, proof of Corollary 1.6 |
+## Contents
 
-See [`lean/README.md`](lean/README.md), [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv), [`lean/WHAT_TO_READ.md`](lean/WHAT_TO_READ.md), and [`comparator/README.md`](comparator/README.md).
+- `paper/bruck_left_reversibility_v3.pdf`: the paper (v3, 35 pages).
+- `paper/bruck_left_reversibility_v3.tex`: its LaTeX source.
+- `paper/fig1_semigroup_classes.pdf, paper/fig2_switching_tree.pdf`: the figures.
+- `lean/`: the Lean 4 formalization.
+- `SHA256SUMS`: checksums of the files.
 
-## How to Verify
-
-From the repository root:
-
-```bash
-sha256sum -c lean/FROZEN_STATEMENTS_SHA256SUMS
-(cd lean && bash scripts/check.sh)
-```
-
-For the sandboxed comparator check, see [`comparator/README.md`](comparator/README.md).
+Earlier versions remain available at their tags.
 
 ## License
 
-- Manuscript (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
-- Lean 4 formalization companion, comparator configuration, and repository documentation (`lean/`, `comparator/`, and root documentation): Copyright (C) Dave Goel 2026–now. Licensed under the Apache License, Version 2.0; see [`LICENSE`](LICENSE) and [`LICENSE-APACHE`](LICENSE-APACHE).
+- The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now. Apache License, Version 2.0.
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
-- **`v2`** — [`timestamps/v2/TIMESTAMP_PROOF.md`](timestamps/v2/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v2/SHA256SUMS.txt`](timestamps/v2/SHA256SUMS.txt) (2 files: PDF, source archive) | RFC 3161 (DigiCert): `2026-12-23 01:45:27 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981260** (`2026-12-23 02:16:05 UTC`)
+- **`v2`** — [`timestamps/v2/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_bruck-left-reversibility-radon-nikodym/blob/main/timestamps/v2/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v2/SHA256SUMS.txt`](https://github.com/david44hello/paper_bruck-left-reversibility-radon-nikodym/blob/main/timestamps/v2/SHA256SUMS.txt) (2 files: PDF, source archive) | RFC 3161 (DigiCert): `2026-12-23 01:45:27 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981260** (`2026-12-23 02:16:05 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 

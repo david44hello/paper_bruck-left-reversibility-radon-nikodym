@@ -1,0 +1,214 @@
+version: v0.4
+project:
+  name: >-
+    Common fixed points of left reversible semigroups of nonexpansive maps
+  description: >-
+    Seventeen compared theorems on common fixed points of nonexpansive maps, that is, maps with Lipschitz constant at
+    most one. In 1974 R. E. Bruck asked whether his common fixed point theorem for commuting families extends to left
+    reversible semigroups, those in which any two principal right ideals meet. Here C is a nonempty weakly compact
+    convex subset of a real or complex Banach space, and Z is its closed real span. (thm_1_1) If Z has the
+    Radon-Nikodym property, every action of a left reversible semigroup on C by nonexpansive maps has a common fixed
+    point, and some nonexpansive retraction of C onto the common fixed points maps every closed convex invariant
+    subset of C into itself. The same holds for actions on a nonempty nonexpansive retract of C. (thm_1_1_reflexive)
+    This applies to every nonempty bounded closed convex subset of a reflexive space. (sec1_conditions) The
+    Radon-Nikodym property of Z, dentability of Z, and derivatives of Lipschitz curves in C at the points of a set of
+    positive measure are equivalent, and reflexivity of Z implies them. (thm_1_2) If Z has the Radon-Nikodym property,
+    every group, amenable or not, that acts on C or on a nonempty nonexpansive retract of C by nonexpansive maps has a
+    common fixed point. (thm_1_3) If Z has this property, a nonempty downward directed family of nonempty nonexpansive
+    retracts of C has a nonempty intersection, which is again a nonexpansive retract. (thm_1_4_2) If Z has this
+    property and the left reversible semigroup also has a right invariant mean, some retraction Q as in thm_1_1
+    satisfies Q T_s = T_s Q = Q for all s. (thm_1_4_2_examples) Amenable groups and commutative semigroups have such a
+    mean, and (thm_1_4_1) an action of a semigroup with two elements shows that Q need not exist without one.
+    (thm_1_5_1 to thm_1_5_4) Four examples show that left reversibility, weak compactness and the condition on the
+    space cannot be dropped in general, and that a topological form of left reversibility does not suffice; the third
+    one is Alspach's map on L^1[0,1]. (cor_1_6) Every nonempty closed convex subset of C contains common fixed points
+    of the actions on it if C is a bounded closed convex subset of a reflexive space, or a weakly compact convex
+    subset of a separable dual space, of l^1(Gamma), or of a space with a countable unconditional Schauder basis and
+    no copy of c_0. (thm_7_3, thm_7_3_abstract) In every normed space, an action of a left reversible semigroup on C
+    without a common fixed point forces a 1-Lipschitz curve in C that is differentiable almost nowhere, and
+    (sec7_nowhere) in a Banach space a Lipschitz curve in C that is differentiable at no point of [0,1). (prop_B_1)
+    For a nonempty bounded closed convex set in a real Banach space, the Radon-Nikodym property of the space or of the
+    closed span gives derivatives almost everywhere for all Lipschitz curves in the set, and without this property of
+    the closed span some Lipschitz curve in the set has no derivative at any point of [0,1).
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.FA]
+  msc2020: [47H09, 47H10, 47H20, 46B20, 46B22]
+sources:
+- title: "Bruck's (1974) Common Fixed Point Problem Solved in Reflexive Banach Spaces"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25345268
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25345268
+  relationship: formalizes
+  note: >-
+    Preprint, version 2 (10.5281/zenodo.25548482). 10.5281/zenodo.25345268 is the concept DOI for all versions. The
+    numbers of the compared statements are those of version 2.
+- title: "A common fixed point theorem for a commuting family of nonexpansive mappings"
+  authors: [Ronald E. Bruck]
+  id: 10.2140/pjm.1974.53.59
+  type: paper
+  location: https://doi.org/10.2140/pjm.1974.53.59
+  relationship: background
+  note: >-
+    Pacific J. Math. 53 (1974), 59-71. The question about left reversible semigroups stands at the end of this paper,
+    in Remark 3. It is not a hypothesis.
+- title: "The Radon-Nikodym property and dentable sets in Banach spaces"
+  authors: [William J. Davis, Robert R. Phelps]
+  id: 10.1090/S0002-9939-1974-0344852-7
+  type: paper
+  location: https://doi.org/10.1090/S0002-9939-1974-0344852-7
+  relationship: background
+  note: >-
+    Proc. Amer. Math. Soc. 45 (1974), 119-122. The equivalence of dentability and the Radon-Nikodym property is proved
+    in the library and is not a hypothesis.
+- title: "A fixed point free nonexpansive map"
+  authors: [Dale E. Alspach]
+  id: 10.1090/S0002-9939-1981-0612733-0
+  type: paper
+  location: https://doi.org/10.1090/S0002-9939-1981-0612733-0
+  relationship: background
+  note: >-
+    Proc. Amer. Math. Soc. 82 (1981), 423-424. The map of Theorem 1.5 (3). Its properties are proved in the library.
+related_formalizations:
+- id: https://github.com/david44hello/paper_bruck-left-reversibility-radon-nikodym/tree/65444ae215317836ed890fc2acaed479e54a01f4/lean
+  relationship: builds-on
+  note: >-
+    The Lean files published with version 1 of the same paper. They prove 27 steps and examples, and not the main
+    theorem. This package keeps them, with one more clause in Theorem 1.5 (1), and adds the switching tree, the curve
+    of Theorem 7.3, the theory of the Radon-Nikodym property that the paper needs, and all theorems of the
+    introduction. RegistryChallenge.lean is new.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Common fixed points of left reversible semigroups of nonexpansive maps
+  abstract: >-
+    Machine-checked proofs of all theorems of the source paper. Every left reversible semigroup of nonexpansive maps
+    of a nonempty weakly compact convex set whose closed real span has the Radon-Nikodym property has a common fixed
+    point, and a nonexpansive retraction onto the common fixed points preserves all closed convex invariant subsets.
+    This covers all nonempty bounded closed convex sets in reflexive spaces and all groups. In any normed space,
+    such an action without a common fixed point gives a 1-Lipschitz curve in the set that is differentiable almost
+    nowhere. The examples that show the need of the hypotheses are proved too, among them Alspach's map. No result
+    of another author is assumed: the Davis-Phelps theorem, the Radon-Nikodym property of separable dual spaces and
+    of l^1(Gamma), and the duality for spaces with an unconditional basis and no copy of c_0 are proved in the
+    library.
+status:
+  scope: >-
+    The seventeen compared theorems state Theorems 1.1 to 1.5, Corollary 1.6, Theorem 7.3 and Proposition B.1 of the
+    paper, the equivalence of the conditions on the space in Section 1.1, the form of the theorem in the abstract and
+    the last remark of Section 7. No result of another author is assumed. The library also proves the steps of the
+    proof and the cited theorems that it needs, among them the Davis-Phelps theorem and the Radon-Nikodym property of
+    separable dual spaces. Not formalized are the second proofs in Appendices B.1 to B.3, the example of the braid
+    monoid, the action of the free group in Appendix C.8, and the discussion in Section 10. Remark 1.7, on
+    special cases of Theorems 1.1 and 1.2, has no statement of its own. CLAIM_MAP.tsv lists all of this.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    The Radon-Nikodym property in the hypotheses is asked for probability spaces in the lowest universe only, which is
+    weaker than the printed hypothesis. Theorem 7.3 is stated without completeness of the space, and its form in the
+    abstract and the last remark of Section 7 are stated for every weakly compact convex set. Theorem 1.5 (3) also
+    says that the closed span of its set does not have the Radon-Nikodym property. The tree of Theorem 6.1 may have
+    weights that are zero. Several proofs take another route than the printed ones. WHAT_TO_READ.md has the details.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: BruckLeftReversible
+  statements:
+  - source: "Theorem 1.1 (1), (2), (3), common fixed points of left reversible semigroups, Section 1.1. Real and complex Banach spaces. One retraction P serves all closed convex invariant sets M. The Radon-Nikodym property of the closed real span is asked for probability spaces in the lowest universe only, which is the weakest form of the hypothesis."
+    lean: BruckLeftReversible.thm_1_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.1, the example in its statement: bounded closed convex subsets of reflexive spaces, Section 1.1. Weak compactness of C and all three parts. The space may be nonseparable."
+    lean: BruckLeftReversible.thm_1_1_reflexive
+    module: RegistryChallenge
+    status: proved
+  - source: "Section 1.1, conditions (b), (c), (d) are equivalent and (a) implies them, Section 1.1. For the closed real span of a nonempty weakly compact convex set. The theorem of Davis and Phelps, (b) if and only if (c), is proved here and not assumed."
+    lean: BruckLeftReversible.sec1_conditions
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.2, groups of nonexpansive maps, Section 1.1. All parts: the fixed point, the retraction, the case that the identity acts as the identity map, and the general case."
+    lean: BruckLeftReversible.thm_1_2
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.3, directed families of retracts, Section 1.3. The family is indexed by a nonempty type, with a chosen retraction for each member."
+    lean: BruckLeftReversible.thm_1_3
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.4 (1), an example without a retraction with P R_1 = P R_2, Section 1.3. It excludes every map P of C into the fixed-point set that fixes this set, nonexpansive or not. It also says that the right-zero semigroup has no right invariant mean."
+    lean: BruckLeftReversible.thm_1_4_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.4 (2), a retraction with Q T_s = T_s Q = Q from a right invariant mean, Section 1.3."
+    lean: BruckLeftReversible.thm_1_4_2
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.4 (2), amenable groups and commutative semigroups have a right invariant mean, Section 1.3. An amenable group is a group with a left invariant mean. For commutative semigroups this is a classical fact, proved here. For two-sided amenable semigroups the right invariant mean is part of the definition."
+    lean: BruckLeftReversible.thm_1_4_2_examples
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.5 (1), without left reversibility, Section 1.3. Every free semigroup on at least two generators and every free monoid on at least two generators, of any cardinality. Affine means the restriction of an affine map of the real line."
+    lean: BruckLeftReversible.thm_1_5_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.5 (2), without weak compactness, Section 1.3. The Radon-Nikodym property is proved for l^1(N) and for the closed real span of C."
+    lean: BruckLeftReversible.thm_1_5_2
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.5 (3), without the Radon-Nikodym property: Alspach's map, Section 1.3. The theorem also says that the closed real span of C does not have the Radon-Nikodym property."
+    lean: BruckLeftReversible.thm_1_5_3
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.5 (4), topological left reversibility is not enough, Section 1.3. The two rotations are the matrices (C.14), with entries 0, 1, 3/5 and 4/5 up to sign."
+    lean: BruckLeftReversible.thm_1_5_4
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 1.6, fixed points in closed convex subsets for four classes of spaces, Section 1.3. A copy of c_0 is taken over the scalars of the space. An action on C and an action on a closed convex subset only are both covered."
+    lean: BruckLeftReversible.cor_1_6
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 7.3, a Lipschitz curve that is differentiable almost nowhere, Section 7. In every real or complex normed space. Completeness is not needed."
+    lean: BruckLeftReversible.thm_7_3
+    module: RegistryChallenge
+    status: proved
+  - source: "Abstract, the equivalent form of the fixed-point theorem in any Banach space, Abstract; Section 7. For every nonempty weakly compact convex set, not only for a minimal one. Together with prop_B_1 (1) it gives the fixed points of Theorem 1.1 back."
+    lean: BruckLeftReversible.thm_7_3_abstract
+    module: RegistryChallenge
+    status: proved
+  - source: "Section 7, last remark: a curve that is differentiable at no point of [0,1), Section 7. For every nonempty weakly compact convex set, not only for a minimal one."
+    lean: BruckLeftReversible.sec7_nowhere
+    module: RegistryChallenge
+    status: proved
+  - source: "Proposition B.1 (1) and (2), conditions (c) and (d), Appendix B. For nonempty bounded closed convex sets, as printed. The set need not be weakly compact."
+    lean: BruckLeftReversible.prop_B_1
+    module: RegistryChallenge
+    status: proved

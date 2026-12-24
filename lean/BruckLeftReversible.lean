@@ -2,4 +2,6 @@
 module
 
 public import BruckLeftReversible.Defs
-public import BruckLeftReversible.Paper.Statements
+public import BruckLeftReversible.Spaces
+public import BruckLeftReversible.Paper.MainTheorems
+public import BruckLeftReversible.Paper.Supporting

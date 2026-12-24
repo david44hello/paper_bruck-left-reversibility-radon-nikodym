@@ -12,7 +12,7 @@ The notions that the formalized statements name, as the paper defines them in Se
 algebraic left reversibility (1.3), nonexpansive self-maps of a set (1.1), nonexpansive
 representations of a semigroup (1.2), common fixed-point sets, invariant subsets, nonexpansive
 retractions, the two-element left-zero and right-zero semigroups of Theorems 1.4 and 1.5, left
-and right invariant means on `ℓ^∞(S)`, the simplex of `ℓ¹(ℕ)`, and the two rotations (1.5).
+and right invariant means on `ℓ^∞(S)`, the simplex of `ℓ¹(ℕ)`, and the two rotations (C.14).
 
 Maps are unbundled maps `X → X` restricted to a set `C` through `Set.MapsTo` and distance bounds
 on `C`, so that a map of `C` into itself is any function that sends `C` into `C`.
@@ -49,8 +49,8 @@ def FixSet {S X : Type*} (C : Set X) (T : S → X → X) : Set X :=
 def IsInvariant {S X : Type*} (M : Set X) (T : S → X → X) : Prop :=
   ∀ s, Set.MapsTo (T s) M M
 
-/-- A nonexpansive retraction of `C` onto `F`: `P` is nonexpansive on `C`, maps `C` into `F`, and
-fixes every point of `F`. -/
+/-- `P` is nonexpansive on `C`, maps `C` into `F`, and fixes every point of `F`. For `F ⊆ C`, as in
+all theorems, this says that `P` is a nonexpansive retraction of `C` onto `F`. -/
 def IsNonexpRetraction {X : Type*} [PseudoMetricSpace X] (C F : Set X) (P : X → X) : Prop :=
   NonexpansiveOn C P ∧ Set.MapsTo P C F ∧ ∀ x ∈ F, P x = x
 
@@ -80,10 +80,13 @@ instance : Fintype RightZero2 := inferInstanceAs (Fintype (Fin 2))
 
 /-- The element `e₁` of `S₀`. -/
 def LeftZero2.e₁ : LeftZero2 := (0 : Fin 2)
+
 /-- The element `e₂` of `S₀`. -/
 def LeftZero2.e₂ : LeftZero2 := (1 : Fin 2)
+
 /-- The element `s₁` of `S_r`. -/
 def RightZero2.s₁ : RightZero2 := (0 : Fin 2)
+
 /-- The element `s₂` of `S_r`. -/
 def RightZero2.s₂ : RightZero2 := (1 : Fin 2)
 
@@ -106,11 +109,11 @@ def IsRightInvariantMean (S : Type*) [Mul S] (m : lp (fun _ : S => ℝ) ⊤ →�
 def l1Simplex : Set (lp (fun _ : ℕ => ℝ) 1) :=
   {x | (∀ n, 0 ≤ x n) ∧ ∑' n, x n = 1}
 
-/-- The rotation `A` of (1.5). -/
+/-- The rotation `A` of (C.14). -/
 def rotA : Matrix (Fin 3) (Fin 3) ℝ :=
   !![3 / 5, -4 / 5, 0; 4 / 5, 3 / 5, 0; 0, 0, 1]
 
-/-- The rotation `B` of (1.5). -/
+/-- The rotation `B` of (C.14). -/
 def rotB : Matrix (Fin 3) (Fin 3) ℝ :=
   !![1, 0, 0; 0, 3 / 5, -4 / 5; 0, 4 / 5, 3 / 5]
 

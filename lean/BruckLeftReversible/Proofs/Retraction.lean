@@ -26,6 +26,7 @@ private abbrev WMap (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] :=
   E → WeakSpace ℝ E
 
 private def val (P : WMap X) (x : X) : X := (toWeakSpace ℝ X).symm (P x)
+
 private def lift (P : X → X) : WMap X := fun x => toWeakSpace ℝ X (P x)
 
 @[simp] private lemma val_lift (P : X → X) (x : X) :
